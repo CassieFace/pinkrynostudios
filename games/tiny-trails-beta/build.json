@@ -4,11 +4,11 @@
   "pack": "space",
   "channel": "staging",
   "template": "custom",
-  "commit": "cbff528f5728abd206ed8a1d8c2d2cb1a057f1a2",
+  "commit": "adbd48c7cda9671554a50c92c186485cec9105c5",
   "dirty": false,
-  "built_utc": "2026-11-23T02:33:14Z",
+  "built_utc": "2026-12-02T04:51:45Z",
   "site_path": "games/tiny-trails-beta",
-  "first_load_gzip_bytes": 5822101,
+  "first_load_gzip_bytes": 5769309,
   "files": [
     {
       "name": "hazard-kit-extras.pck",
@@ -33,7 +33,7 @@
     {
       "name": "index.html",
       "bytes": 7824,
-      "sha256": "b19331191ec00bbac6ea33004ee51270519519effa6752df4abe46e1fedbee22"
+      "sha256": "ce9236c78889ea68ed567c3900959c1b478e660aa29089ab5254d2fbe982d8e0"
     },
     {
       "name": "index.icon.png",
@@ -52,8 +52,8 @@
     },
     {
       "name": "index.pck",
-      "bytes": 1345108,
-      "sha256": "893604b017a9ea4632fff20148d74e5818ca6f2c6eda9b0b001a0e1b312eb20e"
+      "bytes": 1290768,
+      "sha256": "405cd04bcfe84fa9b54f6bdd18bfd2ff68ecda8f16d1100f8cf938c25c0a9f2a"
     },
     {
       "name": "index.wasm",
@@ -61,9 +61,19 @@
       "sha256": "e3f2c4a493fadddc0a5f815a9b1818c3d2c718886cc5d985bf9d3f4e5891dd54"
     },
     {
+      "name": "menu-extras.pck",
+      "bytes": 153932,
+      "sha256": "568f8abbc54bc587e677c157b27dfca98e6d5ab78b59850f2c222185cd766d58"
+    },
+    {
       "name": "music-earth.pck",
       "bytes": 319880,
       "sha256": "765c87e317b2f65e66cd2057393690b086da38c063278033f775a879dad661b9"
+    },
+    {
+      "name": "music-mars.pck",
+      "bytes": 247780,
+      "sha256": "fdabe3170351669891b8385f9bb934aeec78cc69a32e40bda1415c4087cbf32e"
     },
     {
       "name": "music-menu.pck",
@@ -86,9 +96,14 @@
       "sha256": "05963c63ab6c7fe422629907b7a697f5d9f2ce0642ae8840424351493b43eecf"
     },
     {
+      "name": "world-mars.pck",
+      "bytes": 176728,
+      "sha256": "924371d5671ee6ede5361f45adab263257f3b38d80eec9fd4052dae64b716247"
+    },
+    {
       "name": "world-moon.pck",
-      "bytes": 181796,
-      "sha256": "6cdf129c1f467675b11c14361a9413f71a5fbb7771038bf9049cbdb4f919ac35"
+      "bytes": 204736,
+      "sha256": "4732a476ee3c0086321a7e09d3bd66b10f7e917e1b9e4785bc6724a70aaef0d4"
     },
     {
       "name": "world-sun-extras.pck",
