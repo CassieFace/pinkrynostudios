@@ -4,12 +4,42 @@
   "pack": "space",
   "channel": "staging",
   "template": "custom",
-  "commit": "adbd48c7cda9671554a50c92c186485cec9105c5",
+  "commit": "4975b39d2d89f4c23c1547b96e54fcbf3bcf8ae0",
   "dirty": false,
-  "built_utc": "2026-12-02T04:51:45Z",
+  "built_utc": "2026-12-02T07:27:17Z",
   "site_path": "games/tiny-trails-beta",
-  "first_load_gzip_bytes": 5769309,
+  "first_load_gzip_bytes": 5781959,
   "files": [
+    {
+      "name": "character-bolt.pck",
+      "bytes": 75588,
+      "sha256": "6f325003d2c3350183f44d89e696bb2a133832abd4c51fa18e7211095ba2a06a"
+    },
+    {
+      "name": "character-comet.pck",
+      "bytes": 123624,
+      "sha256": "6196f752a2b0981ad436f27acc452b0ef1b7f69156cf671cd8e5d0e6a5e443bd"
+    },
+    {
+      "name": "character-luna.pck",
+      "bytes": 119012,
+      "sha256": "426199cc4176da9f76e5e281320bf9fac3b17e30ae6ff7e95ab8e27514f1597f"
+    },
+    {
+      "name": "character-rover.pck",
+      "bytes": 96200,
+      "sha256": "755322fe97489a2ce5f2fe2e408ea7b0c57d1fb6bb0665b7dd860c10b0fa3ad6"
+    },
+    {
+      "name": "character-ziggy.pck",
+      "bytes": 134604,
+      "sha256": "8f4ec06bdaaea2119d93b8f78f405790ee681a82707e64cfa974106e952b7198"
+    },
+    {
+      "name": "character-zippy.pck",
+      "bytes": 73576,
+      "sha256": "a75d5029dd0d3f985da16a3cc155e180703a08876958098c51426ed9aea159e0"
+    },
     {
       "name": "hazard-kit-extras.pck",
       "bytes": 18240,
@@ -33,7 +63,7 @@
     {
       "name": "index.html",
       "bytes": 7824,
-      "sha256": "ce9236c78889ea68ed567c3900959c1b478e660aa29089ab5254d2fbe982d8e0"
+      "sha256": "f41789cd2dfc5e93a676f387cc30a78ad6210d0ac13b389a87f008afcb8c1af3"
     },
     {
       "name": "index.icon.png",
@@ -52,8 +82,8 @@
     },
     {
       "name": "index.pck",
-      "bytes": 1290768,
-      "sha256": "405cd04bcfe84fa9b54f6bdd18bfd2ff68ecda8f16d1100f8cf938c25c0a9f2a"
+      "bytes": 1292360,
+      "sha256": "3f44b81763d494dab3230ef60742e9ae4dcd332608bad88aa9ebcfc44b1ecf1d"
     },
     {
       "name": "index.wasm",
@@ -62,13 +92,18 @@
     },
     {
       "name": "menu-extras.pck",
-      "bytes": 153932,
-      "sha256": "568f8abbc54bc587e677c157b27dfca98e6d5ab78b59850f2c222185cd766d58"
+      "bytes": 287424,
+      "sha256": "38685ab8a4b97b8fe7b0e236c9d85021b1a2449f680245b2e1f77153a051abdd"
     },
     {
       "name": "music-earth.pck",
       "bytes": 319880,
       "sha256": "765c87e317b2f65e66cd2057393690b086da38c063278033f775a879dad661b9"
+    },
+    {
+      "name": "music-jupiter.pck",
+      "bytes": 280264,
+      "sha256": "6a0b98bed0f96561875584688b8c455d62bb76bc79521e9ccb236236c46c5adc"
     },
     {
       "name": "music-mars.pck",
@@ -81,6 +116,11 @@
       "sha256": "8d6f80678b6aa224cd909b739a3d00374a59791d93faa252d3480621db684596"
     },
     {
+      "name": "music-mercury.pck",
+      "bytes": 279304,
+      "sha256": "82ecc069ca40b5bbea2ffe9c7e885a1ba246bf2b8a780f1050c0685991640223"
+    },
+    {
       "name": "music-moon.pck",
       "bytes": 242884,
       "sha256": "d34b60e542f4dc51a73fda9456b98847a33c99ed9407623abac3b9dc38914fc5"
@@ -91,14 +131,29 @@
       "sha256": "f42a808da140b8a4370ccb26b136fb28a8ea986a8672b2721c0176612b6636cd"
     },
     {
+      "name": "music-venus.pck",
+      "bytes": 230792,
+      "sha256": "1a3b246ea317af1ebd3c1004030cf5d84589001d8527847e581bc3ef7561897e"
+    },
+    {
       "name": "world-earth.pck",
       "bytes": 219260,
       "sha256": "05963c63ab6c7fe422629907b7a697f5d9f2ce0642ae8840424351493b43eecf"
     },
     {
+      "name": "world-jupiter.pck",
+      "bytes": 175308,
+      "sha256": "c5d4dc5eb1c93fffa9f5424853881a29da69df6a1c40e48e59d7d2e15fab66a0"
+    },
+    {
       "name": "world-mars.pck",
       "bytes": 176728,
       "sha256": "924371d5671ee6ede5361f45adab263257f3b38d80eec9fd4052dae64b716247"
+    },
+    {
+      "name": "world-mercury.pck",
+      "bytes": 167912,
+      "sha256": "c32e150a5d79776e66a1d94f9bd8b179919e2a45055a299f8c3f864f0cb9f588"
     },
     {
       "name": "world-moon.pck",
@@ -109,6 +164,11 @@
       "name": "world-sun-extras.pck",
       "bytes": 45336,
       "sha256": "203101708276232c947ee726e1ec79e76af0d5fc3ff21d3c4e9aa1c376811473"
+    },
+    {
+      "name": "world-venus.pck",
+      "bytes": 173900,
+      "sha256": "dfef7c2690bd02a8147a26d073f580abf877fbea183e5d1102d62281d802c98f"
     }
   ]
 }
