@@ -2,10 +2,13 @@
    The hills are one wide strip that scrolls sideways (touch, trackpad, or a
    mouse drag). Picking a character walks the camera along the hills to it,
    past the others, with a gentle pull-back, then shows the sign beside it (its
-   game's stop) and says where it is. Arrow keys move between characters, Enter
-   or Space walks, and Escape or Home walks back to the start. Under reduced
-   motion every move is an instant jump. Without this file the strip still
-   scrolls and its links work. It fetches nothing and stores nothing. */
+   game's stop) and says where it is. The shy friend behind the bush at the end
+   is an Easter egg: pressing it only makes it wiggle (a still peek under
+   reduced motion) and say peekaboo, with no walk and no link. Arrow keys move
+   between characters, Enter or Space walks (or wiggles), and Escape or Home
+   walks back to the start. Under reduced motion every move is an instant jump.
+   Without this file the strip still scrolls and its links work. It fetches
+   nothing and stores nothing. */
 (function () {
   "use strict";
 
@@ -16,7 +19,8 @@
   var status = land.querySelector(".land-status");
   var back = land.querySelector(".land-back");
   var hint = land.querySelector(".land-hint");
-  var walkers = [].slice.call(land.querySelectorAll(".walker"));
+  // Every character in trail order: Rosie and each game's character walk; the peeker only wiggles.
+  var walkers = [].slice.call(land.querySelectorAll(".walker, .peeker"));
   var depths = [].slice.call(land.querySelectorAll(".land-depth"));
   var still = window.matchMedia("(prefers-reduced-motion: reduce)");
   // site.css moves the far layers with a scroll-driven animation where it can; this file does it elsewhere.
@@ -85,7 +89,7 @@
     var id = ++run;
     var from = scroller.scrollLeft;
     var distance = x - from;
-    var time = Math.min(1800, Math.max(900, 700 + Math.abs(distance) * 0.55));
+    var time = Math.min(1800, Math.max(1050, 750 + Math.abs(distance) * 0.55));
     var start = performance.now();
     if (still.matches || Math.abs(distance) < 2) {
       scroller.scrollLeft = x;
@@ -157,6 +161,19 @@
     });
   }
 
+  // The Easter egg: a wiggle, or a still peek under reduced motion. Never a walk, a sign, or a link.
+  function peekaboo(button) {
+    var pose = still.matches ? "is-peeking" : "is-wiggling";
+    button.classList.remove("is-wiggling", "is-peeking");
+    void button.offsetWidth;
+    button.classList.add(pose);
+    clearTimeout(button.peekTimer);
+    button.peekTimer = setTimeout(function () {
+      button.classList.remove(pose);
+    }, still.matches ? 1200 : 950);
+    say(button.getAttribute("data-say"));
+  }
+
   function home() {
     var first = walkers[0];
     current(first);
@@ -175,7 +192,8 @@
         return;
       }
       button.focus({ preventScroll: true });
-      walk(button);
+      if (button.classList.contains("peeker")) peekaboo(button);
+      else walk(button);
     });
   });
   if (back) back.addEventListener("click", home);

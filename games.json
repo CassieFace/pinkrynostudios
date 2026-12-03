@@ -36,6 +36,11 @@
         "height": 1194,
         "alt": "A smiling little astronaut in a bubble helmet waves from a glowing trail among little planets."
       },
+      "trail": {
+        "name": "Astro",
+        "src": "/assets/games/tiny-trails-space/explorers/astro-180.webp",
+        "src2x": "/assets/games/tiny-trails-space/explorers/astro-360.webp"
+      },
       "card": null,
       "icon": null,
       "og": {

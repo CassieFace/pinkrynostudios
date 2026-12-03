@@ -420,14 +420,16 @@ a:hover { color: var(--coral-ink); }
    the screen, that scrolls sideways edge to edge. Back to front: clouds, far
    hills, near hills (each moving slower than the ground, by --lag), the butter
    ground with its dotted trail, flowers and grass, then everyone standing on
-   the ground: Rosie, each game's signpost and critters, and the friends.
+   the ground: Rosie, each game's signpost with its one trail character, and
+   the shy friend behind a bush at the far end, with a meadow between each.
    assets/js/hills.js walks the camera along it. */
 .land {
   --land-h: 410px;
   --feet: 46px;
-  --crew-h: 134px;
+  --crew-h: 150px;
   --rosie-h: 220px;
   --land-pad: calc((100cqw - min(var(--wrap), 100cqw - 64px)) / 2);
+  --meadow: max(120px, 30cqw);
   position: relative;
   z-index: 1;
 }
@@ -517,19 +519,20 @@ a:hover { color: var(--coral-ink); }
 
 .spot-rosie { --spot-w: 280px; --spot-h: var(--rosie-h); }
 
-.spot-stop { --spot-w: 280px; }
+/* A game's stop: its trail character standing at its signpost, as one spot. */
+.spot-stop { --spot-w: auto; flex-direction: row; align-items: flex-end; gap: 30px; padding-inline: 24px; }
 
-.spot-critter + .spot-stop { margin-left: 90px; }
+.spot-peek { --spot-w: 240px; --spot-h: calc(var(--crew-h) * 0.9); }
 
-.spot-critter + .spot-friend { margin-left: 110px; }
-
-.spot-hill { --spot-w: 230px; --spot-h: calc(var(--crew-h) * 0.91); }
-
-.spot-pond { --spot-w: 300px; --spot-h: calc(var(--crew-h) * 0.8); }
+/* A meadow between stations (Rosie, each game, the peeker), so the strip stays
+   wider than the screen and a walk passes the others. */
+.spot + .spot-stop,
+.spot + .spot-peek { margin-left: var(--meadow); }
 
 /* A soft shadow on the grass under each character. */
 .spot-rosie::before,
-.spot-critter::before {
+.spot-stop .walker::before,
+.spot-peek::before {
   content: "";
   position: absolute;
   left: 50%;
@@ -539,6 +542,10 @@ a:hover { color: var(--coral-ink); }
   transform: translateX(-50%);
   background: radial-gradient(closest-side, rgba(120, 86, 40, 0.24), rgba(120, 86, 40, 0));
 }
+
+.spot-stop .walker::before { z-index: -1; bottom: -14px; width: 130%; }
+
+.spot-peek::before { width: min(190px, 90%); }
 
 /* A character is a button: no box, just the character standing there. */
 .walker {
@@ -585,47 +592,66 @@ a:hover { color: var(--coral-ink); }
   75% { transform: translate3d(0, -5px, 0); }
 }
 
-/* The friends. The giraffe peeks over its own little hill (.mound), which hides
-   its neck; it ducks behind it now and then. */
-.friend { display: block; }
+/* The Easter egg: one shy friend half hidden behind a leafy bush. Now and then
+   it ducks behind the bush and peeks up again. Pressed, it wiggles and the bush
+   rustles (hills.js adds .is-wiggling); under reduced motion it only peeks up a
+   little, still (.is-peeking). It never walks, links, or shows a sign. */
+.peeker {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: calc(var(--crew-h) * 1.15);
+  margin: 0 0 calc(var(--crew-h) * -0.04);
+  padding: 0;
+  border: 0;
+  border-radius: 40px;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
 
-.friend svg { display: block; width: 100%; height: auto; }
+.peeker:disabled { cursor: inherit; }
 
-.spot-hill .walker { overflow: hidden; width: calc(var(--crew-h) * 0.68); border-radius: 40px 40px 0 0; }
+.peeker:focus-visible { outline: 3px solid var(--ink); outline-offset: 6px; }
 
-.friend-hill { transform-origin: 50% 100%; animation: peek 11s ease-in-out infinite; }
+.peek-art,
+.peek-art svg { display: block; width: 100%; height: auto; }
+
+/* Room above the bush for the wiggle; the clip still hides the friend below the bush. */
+.peek-art svg { overflow: visible; }
+
+.peek-giraffe,
+.peek-bush { transform-box: fill-box; transform-origin: 50% 100%; }
+
+.peek-giraffe { animation: peek 9s ease-in-out infinite; }
+
+.peeker.is-wiggling .peek-giraffe { animation: wiggle 0.9s ease-in-out; }
+
+.peeker.is-wiggling .peek-bush { animation: rustle 0.3s ease-in-out 3; }
+
+.peeker.is-peeking .peek-giraffe { transform: translate3d(0, -10%, 0); }
 
 @keyframes peek {
-  0%, 52%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
-  60%, 70% { transform: translate3d(0, 40%, 0) rotate(0deg); }
-  80% { transform: translate3d(0, 0, 0) rotate(-6deg); }
-  88% { transform: translate3d(0, 0, 0) rotate(4deg); }
+  0%, 55%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  63%, 72% { transform: translate3d(0, 40%, 0) rotate(0deg); }
+  82% { transform: translate3d(0, 0, 0) rotate(-6deg); }
+  90% { transform: translate3d(0, 0, 0) rotate(4deg); }
 }
 
-.mound {
-  position: absolute;
-  z-index: 2;
-  left: 50%;
-  bottom: calc(var(--feet) - 22px);
-  width: calc(var(--crew-h) * 1.5);
-  height: calc(var(--crew-h) * 0.44);
-  transform: translateX(-50%);
-  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
-  background: radial-gradient(ellipse 60% 70% at 50% 0, #b6e5cf, #a2d9c2);
-  box-shadow: inset 0 4px 0 rgba(255, 255, 255, 0.4);
-  pointer-events: none;
+@keyframes wiggle {
+  20% { transform: translate3d(0, -20%, 0) rotate(-9deg); }
+  40% { transform: translate3d(0, -20%, 0) rotate(9deg); }
+  60% { transform: translate3d(0, -16%, 0) rotate(-6deg); }
+  80% { transform: translate3d(0, -8%, 0) rotate(3deg); }
 }
 
-.spot-pond .walker { width: calc(var(--crew-h) * 1.55); margin-bottom: calc(var(--crew-h) * -0.16); border-radius: 50%; }
+@keyframes rustle {
+  25% { transform: rotate(-2.5deg); }
+  75% { transform: rotate(2.5deg); }
+}
 
-.friend-pond .fish { animation: fish-bob 3.6s ease-in-out infinite alternate; }
-
-.friend-pond .ripple { transform-origin: 50% 50%; transform-box: fill-box; animation: ripple 3.6s ease-in-out infinite alternate; }
-
-@keyframes fish-bob { to { transform: translate3d(0, 7px, 0) rotate(3deg); } }
-@keyframes ripple { to { transform: scale(1.12, 1); } }
-
-/* A game's stop: its signpost, planted on the ground at the start of its critters. */
+/* A game's signpost, planted on the ground beside its trail character. Arriving
+   at the character pops the sign: the stop's link. */
 .signpost {
   position: relative;
   z-index: 1;
@@ -678,6 +704,13 @@ a:hover { color: var(--coral-ink); }
 
 .signpost:hover .sign { transform: rotate(1deg) translateY(-3px); }
 
+.spot-stop.is-here .sign { animation: sign-pop 0.6s cubic-bezier(0.2, 1.4, 0.4, 1); }
+
+@keyframes sign-pop {
+  from { transform: rotate(-9deg) scale(0.86); }
+  to { transform: rotate(-3deg) scale(1); }
+}
+
 .signpost:focus-visible { outline: none; }
 
 .signpost:focus-visible .sign { outline: 3px solid var(--ink); outline-offset: 9px; }
@@ -706,8 +739,8 @@ a:hover { color: var(--coral-ink); }
 /* The theme's emblem (a little planet for Space), stuck on the sign's corner. */
 .sign .sign-emblem { width: 56px; height: 56px; margin: -18px 0 -18px -30px; transform: rotate(-8deg); }
 
-/* The sign a character reveals on arrival: its name and its game's stop. It
-   rises from behind the character on a post, above its head. */
+/* The sign Rosie reveals on arrival (she has no signpost of her own): her name
+   and a link to the studio. It rises from behind her on a post, above her head. */
 .arrive {
   position: absolute;
   z-index: 3;
@@ -748,10 +781,8 @@ a:hover { color: var(--coral-ink); }
 
 .arrive-link:hover { color: var(--coral-ink); }
 
-.arrive-link .sign-emblem { width: 40px; height: 40px; margin: -6px 0; }
-
 /* The post the sign stands on, behind the character, down to its feet. */
-.spot.is-here::after {
+.has-arrive.is-here::after {
   content: "";
   position: absolute;
   z-index: 0;
@@ -768,13 +799,6 @@ a:hover { color: var(--coral-ink); }
 }
 
 @keyframes post { from { transform: scaleY(0); } }
-
-/* The friends only say hello: big storybook words, no plank and no post. */
-.spot-friend .arrive { border: 0; background: none; box-shadow: none; }
-
-.spot-friend .arrive-name { font-style: italic; font-size: 1.7rem; color: var(--coral-ink); text-shadow: 0 0 6px var(--cream), 0 0 2px var(--cream); }
-
-.spot-friend.is-here::after { display: none; }
 
 /* The hint before anyone moves, then the way back. */
 .land-ui { position: absolute; z-index: 3; top: 4px; left: 0; right: 0; pointer-events: none; }
@@ -1530,13 +1554,11 @@ body.gate-open { overflow: hidden; }
 /* Narrower desktops ----------------------------------------------------- */
 
 @media (max-width: 1199px) {
-  .land { --crew-h: 120px; --rosie-h: 200px; }
-
-  .spot { --spot-w: 152px; }
+  .land { --crew-h: 140px; --rosie-h: 200px; }
 
   .spot-rosie { --spot-w: 250px; }
 
-  .spot-stop { --spot-w: 260px; }
+  .spot-stop { gap: 24px; }
 
   .sign { font-size: 1.18rem; }
 
@@ -1572,17 +1594,13 @@ body.gate-open { overflow: hidden; }
 
   .home-world .cta-row { justify-content: center; }
 
-  .land { --land-h: 370px; --crew-h: 106px; --rosie-h: 172px; }
-
-  .spot { --spot-w: 134px; }
+  .land { --land-h: 370px; --crew-h: 124px; --rosie-h: 172px; }
 
   .spot-rosie { --spot-w: 210px; }
 
-  .spot-stop { --spot-w: 236px; }
+  .spot-stop { gap: 20px; padding-inline: 16px; }
 
-  .spot-hill { --spot-w: 190px; }
-
-  .spot-pond { --spot-w: 240px; }
+  .spot-peek { --spot-w: 200px; }
 
   .land-ui { text-align: center; }
 
@@ -1665,21 +1683,15 @@ body.gate-open { overflow: hidden; }
 
   .home-world h1 { max-width: 10.5ch; }
 
-  .land { --land-h: 300px; --feet: 30px; --crew-h: 88px; --rosie-h: 140px; --land-pad: 16px; }
+  .land { --land-h: 300px; --feet: 30px; --crew-h: 100px; --rosie-h: 140px; --land-pad: 16px; }
 
-  .spot { --spot-w: 104px; }
+  .land { --meadow: max(80px, 26cqw); }
 
   .spot-rosie { --spot-w: 150px; }
 
-  .spot-stop { --spot-w: 200px; }
+  .spot-stop { gap: 14px; padding-inline: 10px; }
 
-  .spot-critter + .spot-stop { margin-left: 40px; }
-
-  .spot-critter + .spot-friend { margin-left: 56px; }
-
-  .spot-hill { --spot-w: 150px; }
-
-  .spot-pond { --spot-w: 200px; }
+  .spot-peek { --spot-w: 150px; }
 
   .land-clouds { height: 30%; }
 

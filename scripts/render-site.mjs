@@ -30,9 +30,10 @@
  * An entry that is set must point to a real file, in every build mode.
  *
  * A game with "theme": "<id>" gets that world on its page (a sky band with the
- * theme's colours, decor, and critters) and its critters at its stop on the home
- * hills. themes.css holds each enabled theme's colours as custom properties
- * scoped to [data-game-theme="<id>"]; site.css draws every world from them.
+ * theme's colours, decor, and critters). On the home trail each game has
+ * exactly one character, its games.json art.trail, at its signpost. themes.css
+ * holds each enabled theme's colours as custom properties scoped to
+ * [data-game-theme="<id>"]; site.css draws every world from them.
  *
  * The build also stops if a rendered page links to a missing local file or uses
  * a relative URL (404.html is served at any depth, so every URL must be absolute).
@@ -64,9 +65,9 @@ let art;
 let studio;
 let privacyLine;
 let year;
-// site.json themes: id -> theme (enabled and disabled), and homeFriends.
+// site.json themes: id -> theme (enabled and disabled), and homePeeker (a PEEKERS key or null).
 let themes = new Map();
-let homeFriends = [];
+let homePeeker = null;
 // Paths from site.json art.retired: off-model art that stays in the repo but no page may use.
 let retired = new Set();
 // Empty art slots, reported as a warning after a successful build.
@@ -263,83 +264,73 @@ const WAVE_DOWN = `<svg class="wave wave-down" viewBox="0 0 1440 70" preserveAsp
    stand on (site.css, .world-ground::after). */
 const WORLD_HILLS = `<svg class="world-hills" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="world-hill-far" d="M0 160V62C160 30 330 22 500 44C660 64 760 92 930 80C1110 66 1230 24 1360 26C1400 27 1424 32 1440 36V160Z"/><path class="world-hill-near" d="M0 160V100C200 78 380 74 560 92C760 112 920 118 1120 100C1260 88 1380 82 1440 84V160Z"/></svg>`;
 
-/* The home page's "coming soon" friends (site.json homeFriends): unnamed, drawn
-   in the explorers' sticker style (plum ink line, cream die-cut edge). The
-   .edge group repeats each outer shape in cream under the drawing. Each stands
-   on the home landscape as a character button, whose text names it. "hill" is
-   a little giraffe peeking over a hill; "pond" is a fish peeking out of a pond. */
+/* The home page's one "coming soon" Easter egg (site.json homePeeker): a shy,
+   unnamed friend in the explorers' sticker style (plum ink line, cream die-cut
+   edge), half hidden behind a leafy bush at the far end of the trail. It is a
+   button whose text calls it a shy friend; pressing it makes it wiggle (or peek
+   up, still, under reduced motion) and says "Peekaboo!" in the live region. It
+   never walks, links, or names a game. The bush is drawn ink first, then cream,
+   then the fills, so only its outer edge is outlined. */
 const INK = "#3A2833";
-const FRIEND_HILL = `<span class="friend friend-hill" aria-hidden="true">
-      <svg viewBox="0 0 120 160" width="120" height="160" focusable="false">
-        <g class="edge" fill="#FFF8EA" stroke="#FFF8EA" stroke-width="10" stroke-linejoin="round">
-          <path d="M44 80C42 110 40 136 38 162H82C80 136 78 110 76 80Z"/>
-          <ellipse cx="25" cy="54" rx="15" ry="7.5" transform="rotate(-24 25 54)"/>
-          <ellipse cx="95" cy="54" rx="15" ry="7.5" transform="rotate(24 95 54)"/>
-          <path d="M42 40L38 14M78 40L82 14" stroke-width="18" stroke-linecap="round"/>
-          <path d="M60 30C84 30 95 46 95 62C95 81 80 93 60 93C40 93 25 81 25 62C25 46 36 30 60 30Z"/>
-        </g>
-        <g stroke="${INK}" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
-          <path fill="#FFCF5C" d="M44 80C42 110 40 136 38 162H82C80 136 78 110 76 80Z"/>
-          <path fill="#F0A04B" stroke="none" d="M50 102c5-5 13-2 12 5s-10 8-13 3-2-5 1-8ZM66 120c4-4 11-1 10 5s-9 6-11 2-1-4 1-7ZM48 136c4-3 10 0 9 5s-8 6-10 2 0-5 1-7Z"/>
-          <ellipse fill="#FFCF5C" cx="25" cy="54" rx="15" ry="7.5" transform="rotate(-24 25 54)"/>
-          <ellipse fill="#FFCF5C" cx="95" cy="54" rx="15" ry="7.5" transform="rotate(24 95 54)"/>
-          <ellipse fill="#FFB3A2" stroke="none" cx="27" cy="54" rx="8" ry="3.4" transform="rotate(-24 27 54)"/>
-          <ellipse fill="#FFB3A2" stroke="none" cx="93" cy="54" rx="8" ry="3.4" transform="rotate(24 93 54)"/>
-          <path fill="none" stroke-width="7" d="M42 40L38 16M78 40L82 16"/>
-          <path fill="none" stroke="#FFCF5C" stroke-width="2.4" d="M42 40L38 16M78 40L82 16"/>
-          <circle fill="#C9773E" cx="38" cy="14" r="6"/>
-          <circle fill="#C9773E" cx="82" cy="14" r="6"/>
-          <path fill="#FFCF5C" d="M60 30C84 30 95 46 95 62C95 81 80 93 60 93C40 93 25 81 25 62C25 46 36 30 60 30Z"/>
-          <path fill="#F0A04B" stroke="none" d="M52 34c3-6 13-6 16 0-4 5-12 5-16 0Z"/>
-          <ellipse fill="#FFE7B0" cx="60" cy="79" rx="22" ry="13"/>
-          <ellipse fill="${INK}" stroke="none" cx="53" cy="77" rx="2.3" ry="3"/>
-          <ellipse fill="${INK}" stroke="none" cx="67" cy="77" rx="2.3" ry="3"/>
-          <path fill="none" stroke-width="2.6" d="M54 85Q60 89 66 85"/>
-          <ellipse fill="${INK}" stroke="none" cx="47" cy="59" rx="5.4" ry="6.6"/>
-          <ellipse fill="${INK}" stroke="none" cx="73" cy="59" rx="5.4" ry="6.6"/>
-          <circle fill="#FFFFFF" stroke="none" cx="49" cy="56.5" r="2"/>
-          <circle fill="#FFFFFF" stroke="none" cx="75" cy="56.5" r="2"/>
-          <ellipse fill="#FF9F8A" stroke="none" opacity="0.75" cx="35" cy="70" rx="6" ry="3.6"/>
-          <ellipse fill="#FF9F8A" stroke="none" opacity="0.75" cx="85" cy="70" rx="6" ry="3.6"/>
-        </g>
-      </svg>
-    </span>`;
-const FRIEND_POND = `<span class="friend friend-pond" aria-hidden="true">
-      <svg viewBox="0 0 220 124" width="220" height="124" focusable="false">
-        <defs><clipPath id="pond-fish-clip"><path d="M0 0H220V88C190 92 150 94 110 94S30 92 0 88Z"/></clipPath></defs>
-        <ellipse fill="#FFF8EA" stroke="#FFF8EA" stroke-width="10" cx="110" cy="88" rx="101" ry="29"/>
-        <ellipse fill="#8FD6E0" stroke="${INK}" stroke-width="3.2" cx="110" cy="88" rx="100" ry="28"/>
-        <ellipse fill="#B7E8EE" cx="104" cy="92" rx="70" ry="15"/>
-        <g clip-path="url(#pond-fish-clip)">
-          <g class="fish">
-            <path fill="#FFF8EA" stroke="#FFF8EA" stroke-width="10" stroke-linejoin="round" d="M98 52Q110 30 126 50Q140 60 138 82Q136 104 112 104Q88 104 86 82Q85 62 98 52Z"/>
-            <g stroke="${INK}" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
-              <path fill="#FF6F4F" d="M98 54Q110 30 126 52"/>
-              <path fill="#FF8A65" d="M112 50C128 50 138 62 138 82C138 100 126 104 112 104C98 104 86 100 86 82C86 62 96 50 112 50Z"/>
-              <ellipse fill="#FFC6AC" stroke="none" cx="112" cy="88" rx="15" ry="10"/>
-              <circle fill="#FFFFFF" cx="102" cy="70" r="7"/>
-              <circle fill="#FFFFFF" cx="122" cy="70" r="7"/>
-              <circle fill="${INK}" stroke="none" cx="103" cy="71" r="3.8"/>
-              <circle fill="${INK}" stroke="none" cx="123" cy="71" r="3.8"/>
-              <circle fill="#FFFFFF" stroke="none" cx="104.4" cy="69.2" r="1.4"/>
-              <circle fill="#FFFFFF" stroke="none" cx="124.4" cy="69.2" r="1.4"/>
-              <path fill="none" stroke-width="2.6" d="M107 82Q112 86 117 82"/>
-              <ellipse fill="#FF9F8A" stroke="none" opacity="0.8" cx="94" cy="80" rx="4.5" ry="2.6"/>
-              <ellipse fill="#FF9F8A" stroke="none" opacity="0.8" cx="130" cy="80" rx="4.5" ry="2.6"/>
+const BUSH_LOBES = [[100, 108, 36], [58, 112, 32], [142, 110, 34], [26, 128, 24], [174, 128, 24]];
+const bushShapes = (attrs, grow) => BUSH_LOBES.map(([cx, cy, r]) => `<circle ${attrs} cx="${cx}" cy="${cy}" r="${r + grow}"/>`).join("") + `<rect ${attrs} x="${8 - grow}" y="${118 - grow}" width="${184 + 2 * grow}" height="${34 + 2 * grow}" rx="${16 + grow}"/>`;
+const PEEK_GIRAFFE = `<span class="peek-art" aria-hidden="true">
+      <svg viewBox="0 0 200 160" width="200" height="160" focusable="false">
+        <defs><clipPath id="peek-clip"><rect x="-40" y="-90" width="280" height="240"/></clipPath></defs>
+        <g clip-path="url(#peek-clip)">
+          <g class="peek-giraffe">
+            <g transform="translate(40 0)">
+              <g class="edge" fill="#FFF8EA" stroke="#FFF8EA" stroke-width="10" stroke-linejoin="round">
+                <path d="M44 80C42 110 40 136 38 162H82C80 136 78 110 76 80Z"/>
+                <ellipse cx="25" cy="54" rx="15" ry="7.5" transform="rotate(-24 25 54)"/>
+                <ellipse cx="95" cy="54" rx="15" ry="7.5" transform="rotate(24 95 54)"/>
+                <path d="M42 40L38 14M78 40L82 14" stroke-width="18" stroke-linecap="round"/>
+                <path d="M60 30C84 30 95 46 95 62C95 81 80 93 60 93C40 93 25 81 25 62C25 46 36 30 60 30Z"/>
+              </g>
+              <g stroke="${INK}" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+                <path fill="#FFCF5C" d="M44 80C42 110 40 136 38 162H82C80 136 78 110 76 80Z"/>
+                <path fill="#F0A04B" stroke="none" d="M50 102c5-5 13-2 12 5s-10 8-13 3-2-5 1-8ZM66 120c4-4 11-1 10 5s-9 6-11 2-1-4 1-7ZM48 136c4-3 10 0 9 5s-8 6-10 2 0-5 1-7Z"/>
+                <ellipse fill="#FFCF5C" cx="25" cy="54" rx="15" ry="7.5" transform="rotate(-24 25 54)"/>
+                <ellipse fill="#FFCF5C" cx="95" cy="54" rx="15" ry="7.5" transform="rotate(24 95 54)"/>
+                <ellipse fill="#FFB3A2" stroke="none" cx="27" cy="54" rx="8" ry="3.4" transform="rotate(-24 27 54)"/>
+                <ellipse fill="#FFB3A2" stroke="none" cx="93" cy="54" rx="8" ry="3.4" transform="rotate(24 93 54)"/>
+                <path fill="none" stroke-width="7" d="M42 40L38 16M78 40L82 16"/>
+                <path fill="none" stroke="#FFCF5C" stroke-width="2.4" d="M42 40L38 16M78 40L82 16"/>
+                <circle fill="#C9773E" cx="38" cy="14" r="6"/>
+                <circle fill="#C9773E" cx="82" cy="14" r="6"/>
+                <path fill="#FFCF5C" d="M60 30C84 30 95 46 95 62C95 81 80 93 60 93C40 93 25 81 25 62C25 46 36 30 60 30Z"/>
+                <path fill="#F0A04B" stroke="none" d="M52 34c3-6 13-6 16 0-4 5-12 5-16 0Z"/>
+                <ellipse fill="#FFE7B0" cx="60" cy="79" rx="22" ry="13"/>
+                <ellipse fill="${INK}" stroke="none" cx="53" cy="77" rx="2.3" ry="3"/>
+                <ellipse fill="${INK}" stroke="none" cx="67" cy="77" rx="2.3" ry="3"/>
+                <path fill="none" stroke-width="2.6" d="M54 85Q60 89 66 85"/>
+                <ellipse fill="${INK}" stroke="none" cx="47" cy="59" rx="5.4" ry="6.6"/>
+                <ellipse fill="${INK}" stroke="none" cx="73" cy="59" rx="5.4" ry="6.6"/>
+                <circle fill="#FFFFFF" stroke="none" cx="49" cy="56.5" r="2"/>
+                <circle fill="#FFFFFF" stroke="none" cx="75" cy="56.5" r="2"/>
+                <ellipse fill="#FF9F8A" stroke="none" opacity="0.75" cx="35" cy="70" rx="6" ry="3.6"/>
+                <ellipse fill="#FF9F8A" stroke="none" opacity="0.75" cx="85" cy="70" rx="6" ry="3.6"/>
+              </g>
             </g>
           </g>
         </g>
-        <path class="ripple" fill="none" stroke="#FFF8EA" stroke-width="3.4" stroke-linecap="round" d="M78 92Q112 100 146 92"/>
-        <path fill="none" stroke="#FFF8EA" stroke-width="2.6" stroke-linecap="round" d="M58 96Q66 99 74 97M150 97Q158 99 166 96"/>
-        <g stroke="${INK}" stroke-width="2.6"><circle fill="#E9FAFB" cx="150" cy="50" r="5"/><circle fill="#E9FAFB" cx="160" cy="36" r="3.2"/></g>
-        <g stroke="${INK}" stroke-width="3" stroke-linejoin="round"><path fill="#FFF8EA" stroke="#FFF8EA" stroke-width="9" d="M30 92C30 84 44 80 56 82S72 92 60 96 30 100 30 92Z"/><path fill="#6CC59A" d="M30 92C30 84 44 80 56 82L48 90 64 88C68 94 58 97 50 97S30 98 30 92Z"/></g>
+        <g class="peek-bush">
+          ${bushShapes('fill="#FFF8EA"', 6)}
+          ${bushShapes(`fill="${INK}"`, 3.2)}
+          ${bushShapes('fill="#79C99A"', 0)}
+          <g fill="#9AD9B2"><ellipse cx="86" cy="90" rx="14" ry="8"/><ellipse cx="46" cy="98" rx="10" ry="6"/><ellipse cx="132" cy="92" rx="12" ry="7"/></g>
+          <g fill="none" stroke="#4FAE80" stroke-width="2.6" stroke-linecap="round"><path d="M70 122q9-9 18 0M112 128q9-9 18 0M34 136q7-7 14 0M152 138q7-7 14 0M96 140q7-7 14 0"/></g>
+          <g fill="#FF9F8A" stroke="${INK}" stroke-width="2"><circle cx="52" cy="104" r="4"/><circle cx="128" cy="98" r="4"/><circle cx="162" cy="122" r="4"/><circle cx="78" cy="132" r="3.4"/></g>
+        </g>
       </svg>
     </span>`;
-// Each friend's drawing, its button text, what the live region says when the
-// camera arrives, and the little sign that pops up (no names, no promises).
-const FRIENDS = {
-  hill: { picture: FRIEND_HILL, label: "Walk to the giraffe peeking over the hill", say: "You walked to the giraffe. It is just peeking over the hill.", sign: "Peekaboo!" },
-  pond: { picture: FRIEND_POND, label: "Walk to the fish peeking out of the pond", say: "You walked to the fish. It is just peeking out of the pond.", sign: "Blub blub!" }
+// The Easter-egg drawings site.json homePeeker can pick: the button's text, and what the live region says.
+const PEEKERS = {
+  giraffe: {
+    picture: PEEK_GIRAFFE,
+    label: "Say peekaboo to the shy friend peeking out from behind the bush",
+    say: "Peekaboo! The shy friend ducks behind the bush, then peeks out again."
+  }
 };
 
 /* One rolling ridge for a home hills layer, as an SVG path in a viewBox `width`
@@ -604,6 +595,8 @@ function loadGames(file) {
     must(game.art_alt === undefined, `${game.id}: art_alt is gone. Put each picture's alt text inside its art entry, like "hero": { "src": "...", "alt": "..." }.`);
     game.art = loadGameArt(game);
   }
+  const trailHeights = [...new Set(games.map((game) => game.art.trail && game.art.trail.height).filter(Boolean))];
+  must(trailHeights.length <= 1, `games.json art.trail pictures must all be cut to one frame (the same pixel height), so every game's trail character stands at one scale. Heights found: ${trailHeights.join(", ")}.`);
   games.sort((a, b) => a.order - b.order || a.title.localeCompare(b.title));
   return games;
 }
@@ -856,7 +849,21 @@ function loadArt(map) {
   };
 }
 
-const GAME_ART_KEYS = ["hero", "stand", "card", "icon", "og", "screenshots"];
+const GAME_ART_KEYS = ["hero", "stand", "trail", "card", "icon", "og", "screenshots"];
+
+/* A game's trail character (art.trail): the one character that stands for the
+   game on the home trail, beside its signpost. Cut like a theme critter (one
+   frame for every game, the same pixel height), so the games' characters stand
+   at one scale. It sits inside a button whose text names it, so it needs a
+   name and no alt. */
+function trailPicture(entry, label) {
+  if (emptyEntry(entry, label)) return empty(label);
+  must(isObject(entry), `${label} must be null or an object like { "name": "...", "src": "/assets/...", "src2x": "/assets/..." }`);
+  const pic = picture(entry, label, { alt: false, formats: ["webp", "png"], keys: ["name"] });
+  pic.name = textOrNull(entry.name, label + ".name");
+  must(pic.name, `${label} needs the character's name (the home trail button says "Walk to <name>")`);
+  return pic;
+}
 
 // A game's "art" in games.json. Every picture is optional.
 function loadGameArt(game) {
@@ -869,6 +876,8 @@ function loadGameArt(game) {
     hero: scene(map.hero, label + ".hero"),
     // A transparent cutout of the game's key art, standing in its world band and its games index row.
     stand: scene(map.stand, label + ".stand", { formats: ["webp", "png"] }),
+    // The game's one character on the home trail: { name, src, src2x }, a transparent cutout.
+    trail: trailPicture(map.trail, label + ".trail"),
     card: picture(map.card, label + ".card", { alt: false }),
     icon: picture(map.icon, label + ".icon", { alt: false, formats: ["webp", "png"] }),
     og: sharePicture(map.og, label + ".og")
@@ -935,9 +944,11 @@ function contrast(a, b) {
 }
 
 /* A theme's own pictures: "decor" (sky pieces like planets, keyed by name) and
-   "critters" (the characters who live in the world, in order). Every critter
-   file is cut to one shared frame, so all of them are the same pixel height and
-   keep their sizes relative to each other when drawn at one CSS height. */
+   "critters" (the characters who live in the world, in order, shown on the
+   game's page). Every critter file is cut to one shared frame, so all of them
+   are the same pixel height and keep their sizes relative to each other when
+   drawn at one CSS height. The home trail does not use them: each game picks its
+   one trail character in games.json art.trail. */
 function loadThemeArt(value, label) {
   const map = value == null ? {} : value;
   must(isObject(map), `${label} must be an object`);
@@ -954,12 +965,11 @@ function loadThemeArt(value, label) {
   const critters = (map.critters || []).map((entry, index) => {
     const at = `${label}.critters[${index}]`;
     must(isObject(entry), `${at} must be an object like { "name": "...", "src": "/assets/...", "alt": "..." }`);
-    const pic = picture(entry, at, { formats: ["webp", "png"], keys: ["name", "home"] });
+    must(entry.home === undefined, `${at}.home is gone: the home trail shows only each game's games.json art.trail character. Remove "home".`);
+    const pic = picture(entry, at, { formats: ["webp", "png"], keys: ["name"] });
     if (!pic) return null;
     pic.name = textOrNull(entry.name, at + ".name");
     must(pic.name, `${at} needs a name (shown under it on the game page)`);
-    must(entry.home == null || typeof entry.home === "boolean", `${at}.home must be true or false`);
-    pic.home = entry.home !== false;
     return pic;
   }).filter(Boolean);
   const heights = [...new Set(critters.map((pic) => pic.height))];
@@ -1044,7 +1054,7 @@ function gameTheme(game) {
   return theme;
 }
 
-const FRIEND_NAMES = Object.keys(FRIENDS);
+const PEEKER_NAMES = Object.keys(PEEKERS);
 
 /* site.json ------------------------------------------------------------- */
 
@@ -1055,12 +1065,13 @@ function loadSite(file) {
   for (const [, label] of sitePaths({ ...site, art: null, themes: null })) {
     throw new Error(`site.json ${label} looks like a file path. Pictures go in site.json "art".`);
   }
-  onlyKeys(site, ["studio", "privacyLine", "mascot", "homeFriends", "themes", "art"], "site.json");
+  must(site.homeFriends === undefined, 'site.json homeFriends is gone: the home trail has one shy Easter-egg friend now. Use "homePeeker": "giraffe" (or null for none).');
+  onlyKeys(site, ["studio", "privacyLine", "mascot", "homePeeker", "themes", "art"], "site.json");
   art = loadArt(site.art);
   themes = loadThemes(site.themes);
-  must(site.homeFriends == null || (Array.isArray(site.homeFriends) && site.homeFriends.every((name) => FRIEND_NAMES.includes(name))),
-    `site.json homeFriends must be a list of ${FRIEND_NAMES.map((name) => `"${name}"`).join(", ")} (or empty)`);
-  homeFriends = [...new Set(site.homeFriends || [])];
+  must(site.homePeeker == null || PEEKER_NAMES.includes(site.homePeeker),
+    `site.json homePeeker must be ${PEEKER_NAMES.map((name) => `"${name}"`).join(" or ")}, or null for no Easter egg`);
+  homePeeker = site.homePeeker || null;
   const next = site.mascot;
   must(isObject(next), "site.json needs a mascot object");
   onlyKeys(next, ["name", "fullName", "pronouns", "species"], 'site.json mascot (pictures go in "art")');
@@ -1560,14 +1571,17 @@ function themeAttr(game) {
 }
 
 /* The home landscape: one wide, continuous strip of hills under the headline
-   that pans sideways, edge to edge. Along it, left to right: Rosie at the start
-   of the trail; then for each game, in games.json order, its stop (a signpost
-   that links to its page) and its theme's critters (those not marked
-   "home": false); then the "coming soon" friends (site.json homeFriends).
-   Every character is a button with a hidden sign beside it: its game's stop
-   (Rosie's leads to the studio; the friends' signs only say hello).
-   assets/js/hills.js enables the buttons, walks the camera to the one a visitor
-   picks, shows its sign, and says where it is in the live region. Without
+   that pans sideways, edge to edge. Along it, left to right, with a meadow
+   between each station: Rosie at the start of the trail (the studio's host);
+   then for each game, in games.json order, its stop: its one trail character
+   (games.json art.trail) standing at its signpost, which links to its page;
+   then the one shy Easter-egg friend (site.json homePeeker), half hidden behind
+   a bush. Rosie and each trail character are buttons. assets/js/hills.js
+   enables them, walks the camera to the one a visitor picks, and says where it
+   is in the live region: a game character's stop pops its signpost (the link,
+   next in the Tab order), and Rosie, who has no signpost, raises a sign that
+   leads to the studio. The peeker is a button too,
+   but it only wiggles and says peekaboo: no walk, no sign, no link. Without
    JavaScript the buttons stay disabled, the strip still scrolls (touch,
    trackpad, or arrow keys once it has focus), and the signposts and the plain
    list of game links under it work as links. The hills are drawn to the
@@ -1589,11 +1603,18 @@ function doodleTag(kind) {
   return `<img class="doodle ${kind}" src="${esc(ref.img)}" alt="" width="${width}" height="${height}">`;
 }
 
-// One character on the landscape: its button (named by its text) and the sign it reveals.
-function walkerSpot({ cls, attrs = "", picture, label, say, sign, extra = "" }) {
-  return `<li class="spot ${cls}"${attrs}>
-            <button class="walker" type="button" data-say="${esc(say)}" disabled>${picture}<span class="visually-hidden">${esc(label)}</span></button>${extra}
+// Rosie on the landscape: her button (named by its text) and the sign she reveals.
+function walkerSpot({ cls, attrs = "", picture, label, say, sign }) {
+  return `<li class="spot has-arrive ${cls}"${attrs}>
+            <button class="walker" type="button" data-say="${esc(say)}" disabled>${picture}<span class="visually-hidden">${esc(label)}</span></button>
             <p class="arrive" hidden>${sign}</p>
+          </li>`;
+}
+
+// The Easter-egg friend: a button that only wiggles (hills.js). No sign, no link.
+function peekerSpot(peeker) {
+  return `<li class="spot spot-peek">
+            <button class="peeker" type="button" data-say="${esc(peeker.say)}" disabled>${peeker.picture}<span class="visually-hidden">${esc(peeker.label)}</span></button>
           </li>`;
 }
 
@@ -1611,35 +1632,25 @@ function homeLand(visible) {
   }
   for (const game of visible) {
     const theme = game.theme;
-    spots.push(`<li class="spot spot-stop game-${esc(game.id)}"${themeAttr(game)}>
-            <a class="signpost" href="${esc(game.page)}"><span class="sign">${signEmblem(theme, 56)}<span class="sign-name">${esc(game.title)}</span></span></a>
+    const hero = game.art.trail;
+    // The game's stop: its trail character standing at its signpost. Arriving at the
+    // character lands on the stop, and the signpost (next in the Tab order) is its link.
+    const character = hero
+      ? `<button class="walker" type="button" data-say="${esc(`You walked to ${hero.name}, at the ${game.title} stop.`)}" disabled>${critterImg(hero)}<span class="visually-hidden">${esc(`Walk to ${hero.name}, from ${game.title}`)}</span></button>
+            `
+      : "";
+    spots.push(`<li class="spot spot-stop game-${esc(game.id)}${hero ? " has-hero" : ""}"${themeAttr(game)}>
+            ${character}<a class="signpost" href="${esc(game.page)}"><span class="sign">${signEmblem(theme, 56)}<span class="sign-name">${esc(game.title)}</span></span></a>
           </li>`);
-    for (const pic of theme ? theme.art.critters.filter((critter) => critter.home) : []) {
-      spots.push(walkerSpot({
-        cls: `spot-critter game-${esc(game.id)}`,
-        attrs: themeAttr(game),
-        picture: critterImg(pic),
-        label: `Walk to ${pic.name}, from ${game.title}`,
-        say: `You walked to ${pic.name}, at the ${game.title} stop.`,
-        sign: `<span class="arrive-name">${esc(pic.name)}</span> <a class="arrive-link" href="${esc(game.page)}">${signEmblem(theme, 40)}<span>${esc(game.title)}</span></a>`
-      }));
-    }
   }
-  for (const key of homeFriends) {
-    const friend = FRIENDS[key];
-    spots.push(walkerSpot({
-      cls: `spot-friend spot-${key}`,
-      picture: friend.picture,
-      label: friend.label,
-      say: friend.say,
-      sign: `<span class="arrive-name">${esc(friend.sign)}</span>`,
-      extra: key === "hill" ? `\n            <span class="mound" aria-hidden="true"></span>` : ""
-    }));
-  }
-  const width = Math.max(spots.length, 6) * LAND_UNIT;
+  if (homePeeker) spots.push(peekerSpot(PEEKERS[homePeeker]));
+  // The strip's length in hill units: each spot, plus a meadow between stations (Rosie, each game, the peeker).
+  const stations = (rosie ? 1 : 0) + visible.length + (homePeeker ? 1 : 0);
+  const units = Math.max(12, (rosie ? 3 : 0) + visible.reduce((sum, game) => sum + (game.art.trail ? 5 : 3), 0) + (homePeeker ? 3 : 0) + 4 * Math.max(0, stations - 1));
+  const width = units * LAND_UNIT;
   const layer = (cls, height, inner) => `<svg class="${cls}" viewBox="0 0 ${width} ${height}" preserveAspectRatio="none" aria-hidden="true" focusable="false">${inner}</svg>`;
-  const clouds = Array.from({ length: Math.ceil(spots.length / 3) + 1 }, (_, i) => doodleTag(i % 2 ? "cloud-sm" : "cloud")).filter(Boolean);
-  const flora = Array.from({ length: spots.length * 2 }, (_, i) => doodleTag(i % 3 === 1 ? "flower" : "tuft")).filter(Boolean);
+  const clouds = Array.from({ length: Math.ceil(units / 5) + 1 }, (_, i) => doodleTag(i % 2 ? "cloud-sm" : "cloud")).filter(Boolean);
+  const flora = Array.from({ length: Math.ceil(units * 0.9) }, (_, i) => doodleTag(i % 3 === 1 ? "flower" : "tuft")).filter(Boolean);
   const list = visible.length
     ? `
   <nav class="land-list" aria-labelledby="land-list-title">
@@ -1656,7 +1667,7 @@ function homeLand(visible) {
       <p class="land-hint" hidden>Tap a friend to walk over and say hi.</p>
       <button class="land-back" type="button" hidden>Back to the start</button>
     </div>
-    <div class="land-scroller" role="region" aria-label="The hills, with our friends and game stops" tabindex="0">
+    <div class="land-scroller" role="region" aria-label="The hills, with Rosie and our game stops" tabindex="0">
       <div class="land-camera">
         ${clouds.length ? `<div class="land-depth land-clouds" aria-hidden="true">${clouds.join("")}</div>` : ""}
         ${layer("land-depth land-far", 300, `<path fill="currentColor" d="${ridge(width, 300, 230, 40, 120, 190, 1)}"/>`)}

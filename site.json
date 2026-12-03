@@ -15,7 +15,7 @@
     },
     "species": "pink rhino"
   },
-  "homeFriends": ["hill", "pond"],
+  "homePeeker": "giraffe",
   "themes": {
     "space": {
       "enabled": true,
@@ -105,8 +105,7 @@
             "name": "Mystery",
             "src": "/assets/games/tiny-trails-space/explorers/mystery-180.webp",
             "src2x": "/assets/games/tiny-trails-space/explorers/mystery-360.webp",
-            "alt": "A dark flying saucer shape with a question mark: a mystery explorer, still a secret",
-            "home": false
+            "alt": "A dark flying saucer shape with a question mark: a mystery explorer, still a secret"
           }
         ]
       }
