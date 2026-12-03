@@ -4,31 +4,31 @@
   "pack": "space",
   "channel": "staging",
   "template": "custom",
-  "commit": "8733e34145b01a062f34e6ade775afd6986160e1",
+  "commit": "6553194acb478ce98c83df38115aa0d826763ccc",
   "dirty": false,
-  "built_utc": "2026-12-02T09:20:21Z",
+  "built_utc": "2026-12-03T05:41:48Z",
   "site_path": "games/tiny-trails-beta",
-  "first_load_gzip_bytes": 5779426,
+  "first_load_gzip_bytes": 5896206,
   "files": [
     {
       "name": "character-bolt.pck",
-      "bytes": 75588,
-      "sha256": "6f325003d2c3350183f44d89e696bb2a133832abd4c51fa18e7211095ba2a06a"
+      "bytes": 76744,
+      "sha256": "c6f7576b4c97f2506fa8c32f12460208612c423c451fa18ede605fffa9419f66"
     },
     {
       "name": "character-comet.pck",
-      "bytes": 123624,
-      "sha256": "6196f752a2b0981ad436f27acc452b0ef1b7f69156cf671cd8e5d0e6a5e443bd"
+      "bytes": 124972,
+      "sha256": "69bb133f42fb59ec5ef3a66abcb57458491aed631c9cc39e4636286203c4d36a"
     },
     {
       "name": "character-luna.pck",
-      "bytes": 119012,
-      "sha256": "426199cc4176da9f76e5e281320bf9fac3b17e30ae6ff7e95ab8e27514f1597f"
+      "bytes": 120264,
+      "sha256": "92cdb59a4debc361f609f00d178c97d82a3801941b8f0d84a17b9598e7f11b4d"
     },
     {
       "name": "character-rover.pck",
-      "bytes": 96200,
-      "sha256": "755322fe97489a2ce5f2fe2e408ea7b0c57d1fb6bb0665b7dd860c10b0fa3ad6"
+      "bytes": 97740,
+      "sha256": "a0397d768af89ca85ed8766a31cdb0596a3cb9115fdf783911662a0c2e9691fe"
     },
     {
       "name": "character-ziggy.pck",
@@ -37,8 +37,8 @@
     },
     {
       "name": "character-zippy.pck",
-      "bytes": 73576,
-      "sha256": "a75d5029dd0d3f985da16a3cc155e180703a08876958098c51426ed9aea159e0"
+      "bytes": 74508,
+      "sha256": "bfb8f52ca05014c60e75344471324b3fadeeef6fe6c52f65a0c682caa35e9a46"
     },
     {
       "name": "hazard-kit-extras.pck",
@@ -63,7 +63,7 @@
     {
       "name": "index.html",
       "bytes": 7824,
-      "sha256": "a40eede780480216879d3c7a36fe2da68fb920cbd608fd5c3165df3281cbc7ba"
+      "sha256": "e2d2d575c4bc47923940f14ab0e5cbe5b293d91911855db39cf6333836f33c7c"
     },
     {
       "name": "index.icon.png",
@@ -82,8 +82,8 @@
     },
     {
       "name": "index.pck",
-      "bytes": 1300700,
-      "sha256": "3ec567c1731efb7345af947fa39018ca128aef04b3783b3620ab38d298b13bfc"
+      "bytes": 1414376,
+      "sha256": "d8bafae976742aaa21bf0e57c4bc4b3111eb83fbee7ec0fa3faa07c3fad385cf"
     },
     {
       "name": "index.wasm",
@@ -92,8 +92,8 @@
     },
     {
       "name": "menu-extras.pck",
-      "bytes": 313732,
-      "sha256": "7ffff423a8593386978434b89063ddd5496074f25a12076df10ddc7209b04d50"
+      "bytes": 391104,
+      "sha256": "652981b14263de5199711017db1767a76c7d7c0cb2c7d59d57e3c13764f1de5e"
     },
     {
       "name": "music-earth.pck",
@@ -112,8 +112,8 @@
     },
     {
       "name": "music-menu.pck",
-      "bytes": 238660,
-      "sha256": "8d6f80678b6aa224cd909b739a3d00374a59791d93faa252d3480621db684596"
+      "bytes": 260548,
+      "sha256": "da92178fd5004b6b461503a4bd8938a7c1f344385f61873b1a84922c260821ff"
     },
     {
       "name": "music-mercury.pck",
