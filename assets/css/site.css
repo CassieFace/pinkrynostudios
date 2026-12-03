@@ -390,85 +390,261 @@ a:hover { color: var(--coral-ink); }
 @keyframes heart-bob { from { transform: translate3d(0, 0, 0) rotate(-6deg); } to { transform: translate3d(0, -10px, 0) rotate(6deg); } }
 @keyframes sway { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
 @keyframes glide { to { transform: translate3d(26px, -10px, 0); } }
+@keyframes float { to { transform: translate3d(0, -10px, 0); } }
 
-/* Home hero: a sunny meadow, Astro on his hill -------------------------- */
+/* Home: a sunny sky over rolling hills ----------------------------------- */
 
-.home-hero {
-  --hills-h: 170px;
+/* Back to front (z-index): the sky (1), two far hills (2, 3), each game stop's
+   hilltop (5), the hill friend (6, behind the front hill), the butter front hill
+   with its dotted trail (7), the flowers (8), then Rosie, the pond friend, the
+   copy, and each stop's signpost (9) and critters (10). Only .home-world makes a
+   stacking context, so these layers interleave across the grid. The hills
+   stretch to the screen width at fixed heights, so the pieces placed on them
+   stay on their crests. */
+.home-world {
   --under-header: 88px;
+  --far-h: 330px;
+  --front-h: 150px;
+  --crew-h: 140px;
+  --stop-rise: 168px;
   position: relative;
   isolation: isolate;
   overflow: hidden;
   margin-top: calc(-1 * var(--under-header));
   padding-top: var(--under-header);
-  background: radial-gradient(ellipse 46% 62% at 100% 0%, rgba(255, 210, 92, 0.45), transparent 70%);
+  background:
+    radial-gradient(ellipse 40% 58% at 100% 0%, rgba(255, 214, 102, 0.55), rgba(255, 214, 102, 0) 70%),
+    linear-gradient(180deg, #c9eaf1 0%, #e2f4ee 48%, #fff4d8 80%);
 }
 
-.home-hero-inner {
+.home-world .hero-sky { z-index: 1; }
+
+.far-hill { position: absolute; left: 0; bottom: 0; width: 100%; height: var(--far-h); pointer-events: none; }
+
+.far-back { z-index: 2; color: #d4efe2; }
+
+.far-front { z-index: 3; color: #bce5d1; }
+
+.front-hill { position: absolute; z-index: 7; left: 0; bottom: -1px; width: 100%; height: var(--front-h); color: var(--butter); pointer-events: none; }
+
+/* A dotted trail along the front hill, like the trail in the game. */
+.front-trail { stroke: var(--coral); stroke-width: 6px; stroke-linecap: round; stroke-dasharray: 0 15px; opacity: 0.7; }
+
+.ground-decor { position: absolute; z-index: 8; inset: auto 0 0; height: var(--front-h); pointer-events: none; }
+
+.home-world-inner {
   position: relative;
-  z-index: 2;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 520px);
-  align-items: end;
-  gap: 24px 40px;
-  min-height: 640px;
-  padding-top: 16px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 640px);
+  grid-template-areas: "copy stops" "front stops";
+  grid-template-rows: auto 1fr;
+  column-gap: 32px;
+  min-height: 732px;
 }
 
-.home-hero .hero-copy { align-self: center; padding-bottom: calc(var(--hills-h) - 10px); }
+/* Two or more games on wider screens: the stops get their own row across the
+   hills, under the copy. (Tablets and phones already stack every stop.) */
+@media (min-width: 961px) {
+  .home-world.stops-many { --crew-h: 112px; --stop-rise: 120px; }
 
-.home-hero h1 { max-width: 11.5ch; margin-bottom: 1.1rem; }
+  .stops-many .home-world-inner { grid-template-columns: minmax(0, 1fr); grid-template-areas: "copy" "stops" "front"; grid-template-rows: auto auto auto; min-height: 0; }
 
-.home-hero .lede { max-width: 32ch; }
+  .stops-many .stops { justify-content: space-around; row-gap: 40px; margin-top: 24px; }
 
-.hero-stage { position: relative; margin-bottom: 64px; }
+  .stops-many .home-front { margin-top: -96px; }
+}
 
-/* A soft shadow on the hill where the trail rests. */
-.hero-stage::after {
+.home-world .hero-copy { grid-area: copy; position: relative; z-index: 9; padding-top: 34px; }
+
+.home-world h1 { max-width: 11.5ch; margin-bottom: 1.1rem; }
+
+.home-world .lede { max-width: 32ch; }
+
+/* Rosie, the hill friend, and the pond on the front hill. No z-index here, so
+   the hill friend can sit behind the front hill while Rosie and the pond stand
+   in front of it. */
+.home-front { grid-area: front; position: relative; align-self: end; display: flex; align-items: flex-end; gap: 18px; padding-bottom: 24px; }
+
+.home-rosie { position: relative; z-index: 9; flex: none; }
+
+.home-rosie img { position: relative; z-index: 1; width: auto; height: 250px; }
+
+/* Her soft shadow on the grass. */
+.home-rosie::after,
+.stop-crew::after {
+  content: "";
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: -10px;
+  height: 28px;
+  background: radial-gradient(closest-side, rgba(120, 86, 40, 0.24), rgba(120, 86, 40, 0));
+}
+
+/* Game stops: one per game, each a signpost on its own hilltop with its critters. */
+.stops { grid-area: stops; align-self: end; display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 0 48px; margin: 0; padding: 0; list-style: none; }
+
+.stop { position: relative; display: flex; flex-direction: column; align-items: center; padding-bottom: var(--stop-rise); }
+
+/* The stop's hilltop: a broad mound whose crest sits just above the critters' feet. */
+.stop::before {
+  content: "";
+  position: absolute;
+  z-index: 5;
+  left: -60%;
+  right: -60%;
+  top: calc(100% - var(--stop-rise) - 20px);
+  bottom: -480px;
+  border-radius: 50% 50% 0 0 / 110px 110px 0 0;
+  background: radial-gradient(ellipse 70% 80px at 50% 0, #b6e5cf, #a2d9c2);
+  box-shadow: inset 0 4px 0 rgba(255, 255, 255, 0.35);
+}
+
+.signpost {
+  position: relative;
+  z-index: 9;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 6px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+/* The post, planted on the hilltop behind the critters, down to their feet. */
+.signpost::after {
   content: "";
   position: absolute;
   z-index: -1;
-  left: 6%;
-  right: 4%;
-  bottom: -6px;
-  height: 64px;
-  background: radial-gradient(closest-side, rgba(15, 92, 86, 0.28), transparent);
+  left: 50%;
+  top: 60%;
+  bottom: calc(-1 * var(--crew-h) + 2px);
+  width: 16px;
+  margin-left: -8px;
+  border: 3px solid var(--ink);
+  border-radius: 8px 8px 3px 3px;
+  background: linear-gradient(90deg, #e2ab72, #c98b55);
 }
 
-.hero-astro {
-  width: 520px;
-  filter: drop-shadow(0 2px 0 rgba(58, 40, 51, 0.16));
-  animation: float 6s ease-in-out infinite alternate;
+/* A stop with no critters stands its sign on a taller post. */
+.stop:not(.has-crew) .signpost { margin-bottom: 64px; }
+
+.stop:not(.has-crew) .signpost::after { bottom: -66px; }
+
+.signpost:hover { color: var(--ink); }
+
+/* The sign: a painted wooden plank with a cream sticker edge. */
+.sign {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 60px;
+  padding: 8px 22px 8px 12px;
+  border: 3px solid var(--ink);
+  border-radius: 20px 28px 22px 26px / 22px 26px 20px 28px;
+  background: linear-gradient(180deg, #fff6dc, #ffe6a6);
+  box-shadow: 0 0 0 5px var(--cream), 0 9px 0 4px rgba(58, 40, 51, 0.12);
+  font-family: var(--label);
+  font-weight: 800;
+  font-size: 1.3rem;
+  line-height: 1.1;
+  white-space: nowrap;
+  transform: rotate(-3deg);
+  transition: transform 0.25s ease;
 }
 
-@keyframes float { to { transform: translate3d(0, -10px, 0); } }
+.signpost:hover .sign { transform: rotate(1deg) translateY(-3px); }
 
-.hills { position: absolute; z-index: 1; left: 0; bottom: -1px; width: 100%; height: var(--hills-h); color: var(--butter); }
+.signpost:focus-visible { outline: none; }
 
-.hill-back { fill: var(--teal-soft); }
+.signpost:focus-visible .sign { outline: 3px solid var(--ink); outline-offset: 9px; }
+
+.sign-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  text-decoration: underline;
+  text-decoration-color: var(--accent, var(--coral));
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.22em;
+}
+
+.sign-name::after {
+  content: "";
+  flex: none;
+  width: 0.4em;
+  height: 0.4em;
+  border-top: 3px solid currentColor;
+  border-right: 3px solid currentColor;
+  border-radius: 2px;
+  transform: rotate(45deg);
+}
+
+/* The theme's emblem (a little planet for Space), stuck on the sign's corner. */
+.stop-emblem { width: 56px; height: 56px; margin: -18px 0 -18px -30px; transform: rotate(-8deg); }
+
+.stop-crew { position: relative; z-index: 10; display: flex; align-items: flex-end; justify-content: center; }
+
+.stop-crew::after { z-index: -1; left: 2%; right: 2%; bottom: -12px; height: 34px; background: radial-gradient(closest-side, rgba(15, 92, 86, 0.26), rgba(15, 92, 86, 0)); }
+
+.critter { width: auto; max-width: none; }
+
+.stop-crew .critter { height: var(--crew-h); margin-inline: calc(var(--crew-h) * -0.05); transform-origin: 50% 100%; animation: critter-bob 2.8s ease-in-out infinite alternate; }
+
+.stop-crew .critter:nth-child(2n) { animation-duration: 3.4s; animation-delay: -1.1s; }
+
+.stop-crew .critter:nth-child(3n) { animation-duration: 3.1s; animation-delay: -2s; }
+
+@keyframes critter-bob { to { transform: translate3d(0, -5px, 0); } }
+
+/* The "coming soon" friends: unnamed, decorative, in the explorers' sticker style. */
+.friend svg { width: 100%; height: auto; }
+
+/* The hill friend stands in the front row but behind the front hill, so only
+   its head and neck show over the crest. */
+.friend-hill { position: relative; z-index: 6; flex: none; width: 86px; margin: 0 -6px 46px; transform-origin: 50% 100%; animation: peek 11s ease-in-out infinite; }
+
+/* Up and peeking (the still pose), a slow duck behind the hill, back up with a tilt. */
+@keyframes peek {
+  0%, 52%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  60%, 70% { transform: translate3d(0, 46px, 0) rotate(0deg); }
+  80% { transform: translate3d(0, 0, 0) rotate(-6deg); }
+  88% { transform: translate3d(0, 0, 0) rotate(4deg); }
+}
+
+.friend-pond { position: relative; z-index: 9; flex: none; width: 210px; margin-bottom: 4px; }
+
+.friend-pond .fish { animation: fish-bob 3.6s ease-in-out infinite alternate; }
+
+.friend-pond .ripple { transform-origin: 50% 50%; transform-box: fill-box; animation: ripple 3.6s ease-in-out infinite alternate; }
+
+@keyframes fish-bob { to { transform: translate3d(0, 7px, 0) rotate(3deg); } }
+@keyframes ripple { to { transform: scale(1.12, 1); } }
 
 /* Hero sky, wide screens: offsets from the centre line, which the copy follows. */
 .hs1 { width: 190px; height: 190px; left: calc(100% - 128px); top: 30px; }
-.hs2 { left: calc(50% - 716px); top: 92px; width: 140px; height: 74px; }
-.hs3 { left: calc(50% - 70px); top: 360px; }
-.hs4 { left: calc(50% - 150px); top: 158px; }
-.hs5 { left: calc(50% - 96px); top: 192px; width: 22px; height: 10px; }
-.hs6 { left: calc(50% - 30px); top: 268px; }
-.hs7 { left: calc(50% - 650px); top: 388px; }
-.hs8 { left: calc(50% - 330px); top: 122px; }
-.hs9 { left: calc(50% + 600px); top: 338px; }
-.hs10 { left: calc(50% - 690px); top: 558px; }
-.hs11 { left: calc(50% + 560px); top: 448px; }
-.hs12 { left: calc(50% - 150px); top: 608px; }
-.hs13 { left: calc(50% + 10px); top: 648px; }
-.hs14 { left: calc(50% + 330px); top: 106px; }
-.hs15 { left: 91%; bottom: 112px; }
-.hs16 { left: 85%; bottom: 120px; }
-.hs17 { left: 61%; bottom: 52px; }
-.hs18 { left: 66%; bottom: 46px; width: 32px; height: 53px; }
+.hs2 { left: calc(50% - 716px); top: 100px; width: 140px; height: 74px; }
+.hs3 { left: calc(50% + 70px); top: 120px; }
+.hs4 { left: calc(50% - 40px); top: 210px; }
+.hs5 { left: calc(50% + 10px); top: 236px; width: 22px; height: 10px; }
+.hs6 { left: calc(50% + 330px); top: 190px; }
+.hs7 { left: calc(50% - 650px); top: 400px; }
+.hs8 { left: calc(50% - 330px); top: 132px; }
+.hs9 { left: calc(50% + 200px); top: 300px; }
+.hs10 { left: calc(50% - 90px); top: 400px; }
+.hs11 { left: calc(50% + 470px); top: 290px; width: 88px; height: 48px; }
+.hs12 { left: calc(50% + 560px); top: 120px; }
+
+/* Flowers and grass on the front hill. */
+.gd1 { left: calc(50% - 690px); bottom: 70px; }
+.gd2 { left: calc(50% - 620px); bottom: 40px; }
+.gd3 { left: calc(50% + 120px); bottom: 26px; }
+.gd4 { left: calc(50% + 650px); bottom: 66px; width: 32px; height: 53px; }
+.gd5 { left: calc(50% + 590px); bottom: 34px; }
 
 /* Below 1400px the margins are too narrow for the corner sun and the far-left
-   cloud: the sun moves down beside Saturn's ring, clear of the menu. */
+   cloud: the sun moves down, clear of the menu. */
 @media (max-width: 1399px) {
   .hs1 { width: 124px; height: 124px; left: calc(100% - 78px); top: 104px; }
   .hs2 { display: none; }
@@ -502,7 +678,7 @@ a:hover { color: var(--coral-ink); }
   align-items: center;
 }
 
-/* A game's hero scene in the home band (only when site.json art.hero is empty): a soft round crop. */
+/* A game's hero scene beside its title on a game page without a theme: a soft round crop. */
 .feature-art { width: min(100%, 460px); margin-bottom: 20px; border-radius: 48% 52% 46% 54% / 54% 48% 52% 46%; }
 
 /* A game icon (games.json art.icon) above the game title. */
@@ -633,8 +809,8 @@ a:hover { color: var(--coral-ink); }
 
 /* Meet Rosie, About: Rosie stands on the page ---------------------------- */
 
-/* Rosie's stage: a sunny wash behind her, a little hill under her feet, and her
-   doodles around. Her picture is never boxed. */
+/* Rosie's stage on About: a sunny wash behind her, a little hill under her feet,
+   and her doodles around. Her picture is never boxed. */
 .rosie-stage { position: relative; isolation: isolate; flex: none; display: flex; justify-content: center; padding: 20px 40px 28px; }
 
 .rosie-stage::before {
@@ -663,15 +839,12 @@ a:hover { color: var(--coral-ink); }
   background: radial-gradient(ellipse at 50% 40%, #bfe8dd, var(--teal-soft) 72%);
 }
 
-.rosie-stage > .meet-rosie-art,
-.rosie-stage > img,
-.rosie-stage > .meet-rosie-head { position: relative; z-index: 1; }
+.rosie-stage > img { position: relative; z-index: 1; }
 
-.meet-rosie { display: flex; align-items: center; justify-content: center; gap: 40px; }
+/* Home Meet Rosie: her head beside the line (she waves from the hills up top). */
+.meet-rosie { display: flex; align-items: center; justify-content: center; gap: 32px; }
 
-.meet-rosie-art img { width: auto; height: 300px; }
-
-.meet-rosie-head { width: 128px; height: 128px; flex: none; }
+.meet-rosie-head { width: 128px; height: 128px; flex: none; transform: rotate(-6deg); }
 
 .meet-rosie-copy h2 { margin-bottom: 0.5rem; }
 
@@ -679,14 +852,10 @@ a:hover { color: var(--coral-ink); }
 
 .meet-rosie-copy p:last-child { margin: 0; }
 
-.mr1 { right: 18px; top: 40px; }
-.mr2 { right: 54px; top: 2px; width: 22px; height: 21px; }
-.mr3 { left: 26px; top: 46px; }
-.mr4 { left: 22px; bottom: 26px; }
-.mr5 { left: 52px; bottom: 16px; }
-.mr6 { right: 34px; bottom: 18px; }
-.mr7 { left: 6px; top: 140px; }
-.mr8 { right: 14px; bottom: 26px; width: 32px; height: 53px; }
+/* The home page's one privacy line, under the grown-up facts. */
+.privacy-line { margin: 2.4rem 0 0; font-weight: 700; color: var(--ink-soft); }
+
+.privacy-line a { display: inline-flex; align-items: center; min-height: 44px; }
 
 /* Games index ----------------------------------------------------------- */
 
@@ -718,7 +887,7 @@ a:hover { color: var(--coral-ink); }
 
 .game-row-art img { width: 100%; }
 
-/* The featured game's character on its own hill. */
+/* The game's standing cutout on its own little hill, in its theme's ground colour. */
 .game-row-art.stand { isolation: isolate; display: flex; justify-content: center; padding: 10px 20px 34px; }
 
 .game-row-art.stand::before {
@@ -730,10 +899,10 @@ a:hover { color: var(--coral-ink); }
   bottom: 6px;
   height: 30%;
   border-radius: 50%;
-  background: radial-gradient(ellipse at 50% 36%, #bfe8dd, var(--teal-soft) 72%);
+  background: radial-gradient(ellipse at 50% 36%, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0) 70%) var(--world-ground, var(--teal-soft));
 }
 
-.game-row-art .row-astro { position: relative; z-index: 1; width: 440px; filter: drop-shadow(0 2px 0 rgba(58, 40, 51, 0.16)); }
+.game-row-art .row-stand { position: relative; z-index: 1; width: 440px; filter: drop-shadow(0 2px 0 rgba(58, 40, 51, 0.16)); }
 
 .gr1 { left: 6%; top: 20%; }
 .gr2 { left: 14%; top: 8%; }
@@ -901,18 +1070,29 @@ a:hover { color: var(--coral-ink); }
 .ls7 { left: calc(50% - 350px); top: 290px; }
 .ls8 { left: calc(50% + 310px); top: 176px; }
 
-/* Game page: a storybook night for Tiny Trails ---------------------------- */
+/* Game worlds: a themed sky band on the storybook page ------------------- */
 
-/* The band is the colour of the Tiny Trails art's sky, so the art meets it with no
-   seam; it fades in at its left edge. Puffy clouds hang from the cream header,
-   and a cream hill with a sunrise rim closes the band. heroSizes() in
-   render-site.mjs follows --hero-h. */
-.hero { --hero-h: 540px; --horizon-h: clamp(36px, 6.5vw, 96px); position: relative; overflow: hidden; isolation: isolate; display: flex; flex-direction: column; justify-content: center; min-height: var(--hero-h); background: var(--night); color: var(--cream); }
+/* Every colour comes from the game's theme (themes.css, scoped to
+   [data-game-theme]), so a new world is a new theme entry, not new CSS.
+   --world-glow-h is the band's foot, the hills and the critters, where the
+   theme's horizon glow sits behind them and no text goes. */
+[data-game-theme] { --world-glow-h: 250px; }
 
-.hero::before {
+.world-band {
+  --crew-h: 132px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: var(--world-night);
+  background-image: var(--world-sky);
+  color: var(--world-ink);
+}
+
+/* Puffy cream clouds hang from the header. */
+.world-band::before {
   content: "";
   position: absolute;
-  z-index: 1;
+  z-index: 3;
   top: -1px;
   left: 0;
   right: 0;
@@ -922,57 +1102,120 @@ a:hover { color: var(--coral-ink); }
     radial-gradient(circle at 50% 0, var(--cream) 15px, transparent 16px) 38px 0 / 76px 34px repeat-x;
 }
 
-.hero-art {
+.world-sky { position: absolute; z-index: 0; inset: 0; pointer-events: none; }
+
+/* Stars twinkle in place; the theme's decor (planets) floats. */
+.world-sky .star { animation: twinkle 3.4s ease-in-out infinite alternate; }
+
+.world-sky .star:nth-child(2n) { animation-duration: 4.6s; animation-delay: -1.7s; }
+
+.world-sky .star:nth-child(3n) { animation-duration: 2.7s; animation-delay: -0.9s; }
+
+@keyframes twinkle {
+  from { opacity: 0.4; transform: scale(0.78) rotate(-8deg); }
+  to { opacity: 1; transform: scale(1.06) rotate(8deg); }
+}
+
+.decor { position: absolute; max-width: none; animation: float 7s ease-in-out infinite alternate; }
+
+.decor.far { animation-duration: 9s; animation-delay: -3s; }
+
+.world-band .crumbs-row { position: relative; z-index: 2; padding-top: 40px; }
+
+.world-band .crumbs { margin: 0; color: var(--world-ink); }
+
+.world-band .crumbs a { color: var(--world-ink-soft); }
+
+.world-band .crumbs a:hover { color: var(--world-ink); }
+
+.world-band :focus-visible { outline-color: var(--world-ink-soft); }
+
+.world-inner {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 8px 48px;
+  min-height: 300px;
+  padding: 12px 0 8px;
+}
+
+.world-inner.has-art { grid-template-columns: minmax(0, 1fr) minmax(0, 500px); min-height: 0; }
+
+.world-copy h1 { max-width: 12ch; margin-bottom: 0.4rem; color: var(--world-ink); }
+
+.world-copy .feature-tagline { color: var(--world-ink-soft); }
+
+.world-stand { position: relative; display: flex; justify-content: center; }
+
+.world-stand-art { width: 500px; animation: float 6s ease-in-out infinite alternate; }
+
+/* The band's foot: the theme's far and near hills, then the cream page rising
+   in front, with the critters standing on its crest and their names below. */
+.world-ground { position: relative; z-index: 1; margin-top: 4px; padding-bottom: 18px; }
+
+.world-hills { position: absolute; z-index: 0; left: 0; top: calc(var(--crew-h) - 150px); width: 100%; height: 170px; }
+
+.world-hill-far { fill: var(--world-hill-far); }
+
+.world-hill-near { fill: var(--world-hill-near); }
+
+.world-ground::after {
+  content: "";
   position: absolute;
-  z-index: -2;
-  bottom: calc(var(--horizon-h) * 24 / 90);
-  right: max(0px, calc(50% - 720px));
-  width: auto;
-  max-width: none;
-  height: 100%;
-  object-fit: cover;
-  object-position: 100% 50%;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%);
-  mask-image: linear-gradient(90deg, transparent, #000 18%);
+  z-index: 0;
+  left: -12%;
+  right: -12%;
+  top: calc(var(--crew-h) - 20px);
+  bottom: -1px;
+  border-radius: 50% 50% 0 0 / 48px 48px 0 0;
+  background: var(--cream);
 }
 
-@media (min-width: 1200px) {
-  .hero { --hero-h: 620px; }
+.world-ground.no-crew { height: 120px; }
+
+.world-ground.no-crew .world-hills { top: 0; }
+
+.world-ground.no-crew::after { top: 70px; }
+
+.world-ground .wrap { position: relative; z-index: 1; }
+
+.crew { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 4px 26px; margin: 0; padding: 0; list-style: none; }
+
+.crew li { position: relative; display: flex; flex-direction: column; align-items: center; }
+
+.crew .critter { height: var(--crew-h); transform-origin: 50% 100%; animation: critter-bob 2.9s ease-in-out infinite alternate; }
+
+.crew li:nth-child(2n) .critter { animation-duration: 3.5s; animation-delay: -1.2s; }
+
+.crew li:nth-child(3n) .critter { animation-duration: 3.2s; animation-delay: -2.1s; }
+
+/* A soft shadow under each critter, on the cream. */
+.crew li::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--crew-h) - 16px);
+  left: 6%;
+  right: 6%;
+  height: 26px;
+  background: radial-gradient(closest-side, rgba(58, 40, 51, 0.2), rgba(58, 40, 51, 0));
 }
 
-/* Past 1440px the band also runs on past the art's right edge. */
-@media (min-width: 1441px) {
-  .hero-art {
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 96%, transparent);
-    mask-image: linear-gradient(90deg, transparent, #000 18%, #000 96%, transparent);
-  }
-}
+.crew-name { position: relative; margin-top: 6px; font-family: var(--label); font-weight: 800; font-size: 1.08rem; line-height: 1.2; color: var(--ink); }
 
-.hero-inner { position: relative; z-index: 1; padding-top: 40px; }
-
-.hero-copy { padding-bottom: 96px; }
-
-.hero h1 { max-width: 12ch; margin-bottom: 1rem; color: var(--cream); }
-
-.hero .feature-tagline { color: var(--butter); }
-
-.hero :focus-visible { outline-color: var(--sun); }
-
-.horizon { position: absolute; z-index: 0; left: 0; bottom: -1px; width: 100%; height: var(--horizon-h, clamp(36px, 6.5vw, 96px)); color: var(--cream); }
-
-.horizon path + path { stroke: var(--sun); stroke-opacity: 0.9; }
-
-.game-hero .crumbs-row { position: relative; z-index: 2; padding-top: 30px; }
-
-.game-hero .crumbs { margin: 0; color: var(--on-meadow); }
-
-.game-hero .crumbs a { color: var(--butter); }
-
-.game-hero .crumbs a:hover { color: #fff; }
-
-.game-hero .hero-inner { margin-block: auto; padding-top: 12px; }
-
-.game-hero h1 { max-width: 12ch; margin-bottom: 0.4rem; }
+/* World sky, wide screens: the same places for every theme. 7 and 8 sit low
+   on the horizon, behind the hills. */
+.wd1 { left: calc(50% - 30px); top: 74px; }
+.wd2 { left: calc(50% - 620px); top: 54px; }
+.wd3 { left: calc(50% - 260px); top: 128px; }
+.wd4 { left: calc(50% - 150px); top: 172px; }
+.wd5 { left: calc(50% + 650px); top: 150px; }
+.wd6 { left: calc(50% - 690px); top: 270px; }
+.wd7 { left: calc(50% - 600px); bottom: 98px; }
+.wd8 { left: calc(50% + 440px); bottom: 210px; }
+.wd9 { left: calc(50% + 620px); top: 380px; }
+.wd10 { left: calc(50% - 40px); top: 420px; }
 
 .feature { position: relative; padding: 28px 0 72px; }
 
@@ -1091,84 +1334,111 @@ body.gate-open { overflow: hidden; }
 
 .footer-notes a { display: inline-flex; align-items: center; min-height: 44px; }
 
-.footer-privacy { font-weight: 700; }
-
 .fine { font-size: 0.95rem; color: var(--on-meadow); }
 
 /* Narrower desktops ----------------------------------------------------- */
 
 @media (max-width: 1199px) {
-  .home-hero-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 440px); min-height: 580px; }
+  .home-world { --crew-h: 108px; --stop-rise: 140px; }
 
-  .hero-astro { width: 440px; }
+  .home-world-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 480px); column-gap: 24px; min-height: 700px; }
+
+  .home-rosie img { height: 220px; }
+
+  .friend-pond { width: 170px; }
+
+  .friend-hill { width: 74px; margin-bottom: 40px; }
+
+  .sign { font-size: 1.18rem; }
 
   .hs7 { left: 1%; }
-  .hs10 { left: 1%; }
-  .hs9, .hs11 { display: none; }
-  .hs14 { left: calc(50% + 250px); }
+  .hs6, .hs10, .hs12 { display: none; }
+  .hs11 { left: calc(50% + 330px); }
+  .gd1 { left: 1%; }
+  .gd2 { left: 6%; }
+  .gd4 { left: auto; right: 2%; }
+  .gd5 { left: auto; right: 7%; }
 
   .fb3, .fb5 { display: none; }
   .fb6 { left: 1%; }
+
+  .world-inner.has-art { grid-template-columns: minmax(0, 1fr) minmax(0, 440px); }
+
+  .world-stand-art { width: 440px; }
+
+  .world-band { --crew-h: 116px; }
+
+  .crew { gap: 4px 18px; }
+
+  .wd2 { left: 44%; top: 46px; }
+  .wd6 { left: 1%; }
+  .wd5, .wd9 { left: auto; right: 2%; }
+  .wd7 { left: 4%; }
 }
 
-/* Tablets: the hero stacks, copy first, Astro on his hill below. */
+/* Tablets: the home world stacks (copy, the stops on their hilltops, then Rosie
+   and the friends on the front hill), and a world band puts its art above the
+   centred title. */
 @media (max-width: 960px) {
-  .home-hero { --hills-h: 130px; }
+  .home-world { --far-h: 300px; --front-h: 220px; --stop-rise: 90px; }
 
-  .home-hero-inner { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-top: 24px; text-align: center; }
+  .home-world-inner {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "copy" "stops" "front";
+    grid-template-rows: auto auto auto;
+    min-height: 0;
+    text-align: center;
+  }
 
-  .home-hero .hero-copy { padding-bottom: 0; }
+  .home-world .hero-copy { padding-top: 24px; }
 
-  .home-hero h1,
-  .home-hero .lede { margin-inline: auto; }
+  .home-world h1,
+  .home-world .lede { margin-inline: auto; }
 
-  .home-hero .cta-row { justify-content: center; }
+  .home-world .cta-row { justify-content: center; }
 
-  .hero-stage { justify-self: center; margin-bottom: 40px; }
+  .stops { margin-top: 64px; }
 
-  .hero-astro { width: 420px; }
+  /* The hilltop runs past both screen edges, so only its gentle crest shows. */
+  .stop::before { left: calc(50% - 80vw); right: calc(50% - 80vw); }
+
+  .home-front { justify-content: center; margin-top: -40px; }
 
   .hero-sky .star,
   .hero-sky .doodle { display: none; }
 
-  .hero-sky :is(.hs1, .hs2, .hs3, .hs4, .hs6, .hs9, .hs12, .hs15, .hs16, .hs17) { display: block; }
+  .hero-sky :is(.hs1, .hs3, .hs4, .hs9, .hs11) { display: block; }
 
-  .hs1 { width: 130px; height: 130px; left: calc(100% - 84px); top: 70px; }
-  .hs2 { left: 3%; top: auto; bottom: 330px; }
-  .hs3 { left: auto; right: 4%; top: auto; bottom: 200px; }
-  .hs4 { left: 10%; top: auto; bottom: 450px; }
-  .hs6 { left: 12%; top: auto; bottom: 230px; }
-  .hs9 { left: auto; right: 10%; top: auto; bottom: 400px; }
-  .hs12 { left: auto; right: 14%; top: auto; bottom: 470px; }
-  .hs15 { left: 90%; bottom: 78px; }
-  .hs16 { left: 84%; bottom: 84px; }
-  .hs17 { left: 6%; bottom: 40px; }
+  .hs1 { width: 120px; height: 120px; left: calc(100% - 80px); top: 76px; }
+  .hs3 { left: 4%; top: auto; bottom: 470px; }
+  .hs4 { left: 18%; top: auto; bottom: 560px; }
+  .hs9 { left: auto; right: 12%; top: auto; bottom: 520px; }
+  .hs11 { left: auto; right: 3%; top: auto; bottom: 420px; }
 
-  /* The game page band: the art sits above the centred text and fades into the night. */
-  .hero { display: block; min-height: 0; }
+  .world-band { --crew-h: 86px; }
 
-  .hero-inner { padding-top: 20px; text-align: center; }
+  [data-game-theme] { --world-glow-h: 170px; }
 
-  .hero h1,
-  .hero .lede,
-  .hero .feature-tagline,
-  .hero .accent-title::after { margin-inline: auto; }
+  .world-ground { margin-top: 64px; }
 
-  .hero .cta-row { justify-content: center; }
+  .world-hills { top: calc(var(--crew-h) - 110px); height: 130px; }
 
-  .hero-art {
-    position: relative;
-    bottom: auto;
-    right: auto;
-    width: 100%;
-    height: min(75vw, 560px);
-    -webkit-mask-image: linear-gradient(180deg, transparent, #000 10%, #000 80%, transparent);
-    mask-image: linear-gradient(180deg, transparent, #000 10%, #000 80%, transparent);
-  }
+  .world-inner.has-art { grid-template-columns: minmax(0, 1fr); text-align: center; }
 
-  .hero.has-art .hero-inner { padding-top: 4px; }
+  .world-stand { order: -1; }
 
-  .game-hero .crumbs-row { padding-top: 34px; }
+  .world-stand-art { width: 420px; }
+
+  .world-copy h1,
+  .world-copy .feature-tagline,
+  .world-copy .accent-title::after { margin-inline: auto; }
+
+  .world-band .crumbs-row { padding-top: 34px; }
+
+  .wd1 { left: 8%; top: 90px; }
+  .wd3 { left: auto; right: 8%; top: 120px; }
+  .wd4 { left: 6%; top: 300px; }
+  .wd10 { left: auto; right: 6%; top: 360px; }
 }
 
 /* Phones ---------------------------------------------------------------- */
@@ -1215,24 +1485,37 @@ body.gate-open { overflow: hidden; }
 
   .nav-links a[aria-current="page"] { text-underline-offset: 7px; }
 
-  .home-hero { --hills-h: 100px; --under-header: 72px; }
+  .home-world { --under-header: 72px; --far-h: 230px; --front-h: 112px; --crew-h: 68px; --stop-rise: 62px; }
 
-  .home-hero h1 { max-width: 10.5ch; }
+  .home-world h1 { max-width: 10.5ch; }
 
-  .hero-stage { margin-bottom: 26px; }
+  .stops { margin-top: 56px; }
 
-  .hero-astro { width: min(78vw, 340px); }
+  .home-front { gap: 10px; margin-top: -30px; padding-bottom: 18px; }
 
-  .hs1 { width: 104px; height: 104px; left: calc(100% - 62px); top: 84px; }
-  .hs2 { width: 110px; height: 58px; left: -36px; bottom: 260px; }
-  .hs3 { width: 80px; height: 44px; right: -18px; bottom: 150px; }
-  .hs4 { left: 8%; bottom: 360px; }
-  .hs6 { left: 6%; bottom: 140px; }
-  .hs9 { right: 8%; bottom: 330px; }
-  .hs12 { right: 6%; bottom: 382px; width: 26px; height: 24px; }
-  .hs15 { left: 88%; bottom: 52px; width: 32px; height: 53px; }
-  .hs16 { left: 78%; bottom: 58px; width: 46px; height: 20px; }
-  .hs17 { left: 4%; bottom: 26px; width: 46px; height: 20px; }
+  .home-rosie img { height: 150px; }
+
+  .friend-pond { width: 146px; }
+
+  .friend-hill { width: 60px; margin: 0 -4px 30px; }
+
+  .sign { min-height: 52px; padding: 6px 16px 6px 10px; font-size: 1.08rem; }
+
+  .stop-emblem { width: 44px; height: 44px; margin: -14px 0 -14px -22px; }
+
+  .stop::before { border-radius: 50% 50% 0 0 / 40px 40px 0 0; }
+
+  .hs1 { width: 96px; height: 96px; left: calc(100% - 58px); top: 84px; }
+  .hs3 { width: 80px; height: 44px; left: -20px; bottom: 330px; }
+  .hs4 { left: 10%; bottom: 300px; }
+  .hs9 { right: 10%; bottom: 360px; }
+  .hs11 { width: 80px; height: 44px; right: -24px; bottom: 300px; }
+
+  .gd1 { left: 2%; bottom: 40px; width: 28px; height: 46px; }
+  .gd2 { left: 30%; bottom: 10px; width: 46px; height: 20px; }
+  .gd3 { left: 54%; bottom: 6px; width: 40px; height: 17px; }
+  .gd4 { right: 3%; bottom: 42px; width: 26px; height: 43px; }
+  .gd5 { display: none; }
 
   .feature-band { padding: 16px 0 76px; }
 
@@ -1244,6 +1527,42 @@ body.gate-open { overflow: hidden; }
   .fb2 { width: 44px; height: 44px; left: 166px; top: calc(100% - 82px); }
   .fb4 { left: auto; right: 10%; top: 24px; }
   .fb6 { left: auto; right: 4%; top: 64px; }
+
+  .world-band { --crew-h: 74px; }
+
+  [data-game-theme] { --world-glow-h: 270px; }
+
+  .world-band::before {
+    height: 26px;
+    background:
+      radial-gradient(circle at 50% 0, var(--cream) 16px, transparent 17px) 0 0 / 56px 26px repeat-x,
+      radial-gradient(circle at 50% 0, var(--cream) 11px, transparent 12px) 28px 0 / 56px 26px repeat-x;
+  }
+
+  .world-stand-art { width: min(78vw, 330px); }
+
+  .world-ground { margin-top: 60px; }
+
+  .world-hills { top: calc(var(--crew-h) - 110px); height: 130px; }
+
+  .world-ground::after { border-radius: 50% 50% 0 0 / 30px 30px 0 0; }
+
+  .crew { gap: 2px 8px; }
+
+  .crew li { flex: 0 0 calc(25% - 6px); }
+
+  .crew-name { margin-top: 4px; font-size: 0.98rem; }
+
+  .wd1 { left: 3%; top: 100px; width: 40px; height: 40px; }
+  .wd2 { left: 62%; top: 150px; }
+  .wd3 { right: 12%; top: 232px; }
+  .wd4 { left: auto; right: 4%; top: 150px; width: 42px; height: 42px; }
+  .wd5 { right: 3%; top: 300px; width: 22px; height: 22px; }
+  .wd6 { display: none; }
+  .wd7 { left: auto; right: -18px; bottom: 196px; width: 80px; height: 80px; }
+  .wd8 { right: 8%; bottom: 300px; }
+  .wd9 { display: none; }
+  .wd10 { right: 4%; top: 230px; }
 
   .feature { padding: 16px 0 56px; }
 
@@ -1276,9 +1595,9 @@ body.gate-open { overflow: hidden; }
 
   .split .icon + div h2 { margin-top: 8px; }
 
-  .meet-rosie { flex-direction: column; gap: 6px; text-align: center; }
+  .meet-rosie { flex-direction: column; gap: 10px; text-align: center; }
 
-  .meet-rosie-art img { height: 220px; }
+  .meet-rosie-head { width: 104px; height: 104px; }
 
   .meet-rosie-copy .lede { margin-inline: auto; }
 
@@ -1288,14 +1607,9 @@ body.gate-open { overflow: hidden; }
 
   .rosie-stage::after { width: 240px; height: 46px; bottom: 8px; }
 
-  .mr1 { right: 12px; top: 24px; }
-  .mr7 { top: 100px; }
-  .mr4 { left: 14px; bottom: 16px; width: 32px; height: 53px; }
-  .mr8 { right: 8px; bottom: 16px; }
-
   .game-row-art.stand { padding: 0 6px 26px; }
 
-  .game-row-art .row-astro { width: min(78vw, 340px); }
+  .game-row-art .row-stand { width: min(78vw, 340px); }
 
   .about { gap: 8px; }
 
@@ -1333,15 +1647,6 @@ body.gate-open { overflow: hidden; }
   .ls7 { left: 6%; top: 250px; }
   .ls8 { left: auto; right: 16%; top: 150px; }
 
-  .hero::before {
-    height: 26px;
-    background:
-      radial-gradient(circle at 50% 0, var(--cream) 16px, transparent 17px) 0 0 / 56px 26px repeat-x,
-      radial-gradient(circle at 50% 0, var(--cream) 11px, transparent 12px) 28px 0 / 56px 26px repeat-x;
-  }
-
-  .hero-copy { padding-bottom: 64px; }
-
   .site-footer { margin-top: 6.5rem; }
 
   .footer-rise { height: 32px; }
@@ -1378,6 +1683,8 @@ body.gate-open { overflow: hidden; }
 
   .btn:hover,
   .btn:active { transform: none; }
+
+  .signpost:hover .sign { transform: rotate(-3deg); }
 }
 
 @media (forced-colors: active) {
@@ -1394,11 +1701,13 @@ body.gate-open { overflow: hidden; }
 }
 
 @media print {
-  .site-header, .skip, .gate, .hero-art, .hero-sky, .band-sky, .rosie-sky, .row-sky, .top-sky, .lost-sky, .footer-stars, .horizon, .hills, .wave, .footer-rise { display: none !important; }
+  .site-header, .skip, .gate, .hero-sky, .ground-decor, .band-sky, .rosie-sky, .row-sky, .top-sky, .lost-sky, .world-sky, .footer-stars, .far-hill, .front-hill, .world-hills, .friend, .wave, .footer-rise { display: none !important; }
 
-  body, .hero, .band, .site-footer { background: #fff; color: #000; }
+  body, .home-world, .world-band, .band, .site-footer { background: #fff; color: #000; }
 
-  .site-footer::before, .site-footer::after, .hero::before, .rosie-stage::before, .rosie-stage::after { display: none; }
+  .world-copy h1, .world-copy .feature-tagline, .world-band .crumbs, .world-band .crumbs a { color: #000; }
+
+  .site-footer::before, .site-footer::after, .world-band::before, .world-ground::after, .stop::before, .rosie-stage::before, .rosie-stage::after { display: none; }
 
   .btn { box-shadow: none; }
 }

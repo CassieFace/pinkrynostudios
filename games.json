@@ -9,6 +9,7 @@
     "status": "live",
     "ages": "3–6",
     "page": "/games/tiny-trails-space/",
+    "theme": "space",
     "play_enabled": false,
     "play_size_note": "about 24 MB, best on Wi-Fi",
     "price": "$0.99",
@@ -28,6 +29,13 @@
         "height": 1350,
         "alt": "A smiling little astronaut in a bubble helmet waves from a glowing trail that loops past little planets."
       },
+      "stand": {
+        "src": "/assets/games/tiny-trails-space/astro-stand.webp",
+        "srcSmall": "/assets/games/tiny-trails-space/astro-stand-564.webp",
+        "width": 1128,
+        "height": 1194,
+        "alt": "A smiling little astronaut in a bubble helmet waves from a glowing trail among little planets."
+      },
       "card": null,
       "icon": null,
       "og": {
@@ -38,7 +46,6 @@
       },
       "screenshots": []
     },
-    "accent": "#8B7CFF",
     "order": 1,
     "highlights": [
       { "icon": "trace", "text": "Trace the path with a finger. The trail lights up as the explorer moves." },

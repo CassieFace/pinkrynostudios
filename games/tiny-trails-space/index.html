@@ -56,20 +56,46 @@
   </div>
 </header>
 <main id="main" tabindex="-1">
-<article class="game-page game-tiny-trails-space">
-  <section class="hero has-art game-hero" aria-labelledby="game-title">
+<article class="game-page game-tiny-trails-space has-world" data-game-theme="space">
+  <section class="world-band" aria-labelledby="game-title">
+    <div class="world-sky" aria-hidden="true">
+      <svg class="star near wd1" width="52" height="52" focusable="false"><use href="/assets/twinkle/twinkle-sprite.svg#twinkle-4pt-md-glow"/></svg>
+      <svg class="star far wd2" width="8" height="8" focusable="false"><use href="/assets/twinkle/twinkle-sprite.svg#dot-md"/></svg>
+      <svg class="star mid wd3" width="20" height="20" focusable="false"><use href="/assets/twinkle/twinkle-sprite.svg#twinkle-4pt-sm"/></svg>
+      <img class="decor planet-moon mid wd4" src="/assets/games/tiny-trails-space/planets/moon-120.webp" srcset="/assets/games/tiny-trails-space/planets/moon-120.webp 1x, /assets/games/tiny-trails-space/planets/moon-240.webp 2x" alt="" width="58" height="58">
+      <svg class="star mid wd5" width="30" height="30" focusable="false"><use href="/assets/twinkle/twinkle-sprite.svg#dot-lg-glow"/></svg>
+      <svg class="star mid wd6" width="32" height="32" focusable="false"><use href="/assets/twinkle/twinkle-sprite.svg#twinkle-4pt-md"/></svg>
+      <img class="decor planet-sun near wd7" src="/assets/games/tiny-trails-space/planets/sun-120.webp" srcset="/assets/games/tiny-trails-space/planets/sun-120.webp 1x, /assets/games/tiny-trails-space/planets/sun-240.webp 2x" alt="" width="116" height="116">
+      <svg class="star far wd8" width="6" height="6" focusable="false"><use href="/assets/twinkle/twinkle-sprite.svg#dot-sm"/></svg>
+      <svg class="star far wd9" width="20" height="20" focusable="false"><use href="/assets/twinkle/twinkle-sprite.svg#twinkle-4pt-sm"/></svg>
+      <svg class="star far wd10" width="8" height="8" focusable="false"><use href="/assets/twinkle/twinkle-sprite.svg#dot-md"/></svg>
+    </div>
     <div class="wrap crumbs-row"><nav class="crumbs" aria-label="Breadcrumb"><a href="/games/">Games</a> <span aria-hidden="true">/</span> <span aria-current="page">Tiny Trails: Space</span></nav></div>
-    <picture>
-      <source media="(max-width: 760px)" srcset="/assets/games/tiny-trails-space/astro-hero-1200.webp">
-      <img class="hero-art" src="/assets/games/tiny-trails-space/astro-hero-1200.webp" srcset="/assets/games/tiny-trails-space/astro-hero-1200.webp 1200w, /assets/games/tiny-trails-space/astro-hero.webp 2400w" sizes="(max-width: 960px) 996px, (max-width: 1199px) 960px, 1102px" alt="A smiling little astronaut in a bubble helmet waves from a glowing trail that loops past little planets." width="2400" height="1350" fetchpriority="high">
-    </picture>
-    <div class="wrap hero-inner">
-      <div class="hero-copy">
+    <div class="wrap world-inner has-art">
+      <div class="world-copy">
         <h1 id="game-title" class="feature-title accent-title">Tiny Trails: Space</h1>
         <p class="feature-tagline">Trace a twinkly trail from planet to planet.</p>
       </div>
+      <div class="world-stand">
+        <img class="world-stand-art" src="/assets/games/tiny-trails-space/astro-stand-564.webp" srcset="/assets/games/tiny-trails-space/astro-stand-564.webp 564w, /assets/games/tiny-trails-space/astro-stand.webp 1128w" sizes="(max-width: 760px) 78vw, (max-width: 960px) 420px, (max-width: 1199px) 440px, 500px" alt="A smiling little astronaut in a bubble helmet waves from a glowing trail among little planets." width="564" height="597" fetchpriority="high">
+      </div>
     </div>
-    <svg class="horizon" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path fill="currentColor" d="M0 90V66C250 22 500 4 720 4s470 18 720 62v24Z"/><path fill="none" stroke="#C9F6F4" stroke-width="3" stroke-opacity="0.75" vector-effect="non-scaling-stroke" d="M0 66C250 22 500 4 720 4s470 18 720 62"/></svg>
+    <div class="world-ground">
+      <svg class="world-hills" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="world-hill-far" d="M0 160V62C160 30 330 22 500 44C660 64 760 92 930 80C1110 66 1230 24 1360 26C1400 27 1424 32 1440 36V160Z"/><path class="world-hill-near" d="M0 160V100C200 78 380 74 560 92C760 112 920 118 1120 100C1260 88 1380 82 1440 84V160Z"/></svg>
+      <div class="wrap">
+        <h2 class="visually-hidden" id="crew-title">Meet the explorers</h2>
+        <ul class="crew" aria-labelledby="crew-title">
+          <li><img class="critter" src="/assets/games/tiny-trails-space/explorers/astro-180.webp" srcset="/assets/games/tiny-trails-space/explorers/astro-180.webp 1x, /assets/games/tiny-trails-space/explorers/astro-360.webp 2x" alt="A little astronaut with curly pink hair in a round glass helmet" width="107" height="180" loading="lazy"><span class="crew-name">Astro</span></li>
+          <li><img class="critter" src="/assets/games/tiny-trails-space/explorers/zog-180.webp" srcset="/assets/games/tiny-trails-space/explorers/zog-180.webp 1x, /assets/games/tiny-trails-space/explorers/zog-360.webp 2x" alt="A round green alien with two bobbly antennae" width="124" height="180" loading="lazy"><span class="crew-name">Zog</span></li>
+          <li><img class="critter" src="/assets/games/tiny-trails-space/explorers/zippy-180.webp" srcset="/assets/games/tiny-trails-space/explorers/zippy-180.webp 1x, /assets/games/tiny-trails-space/explorers/zippy-360.webp 2x" alt="A smiling white rocket with a round blue window" width="95" height="180" loading="lazy"><span class="crew-name">Zippy</span></li>
+          <li><img class="critter" src="/assets/games/tiny-trails-space/explorers/rover-180.webp" srcset="/assets/games/tiny-trails-space/explorers/rover-180.webp 1x, /assets/games/tiny-trails-space/explorers/rover-360.webp 2x" alt="A friendly moon buggy with a blue visor face" width="156" height="180" loading="lazy"><span class="crew-name">Rover</span></li>
+          <li><img class="critter" src="/assets/games/tiny-trails-space/explorers/bolt-180.webp" srcset="/assets/games/tiny-trails-space/explorers/bolt-180.webp 1x, /assets/games/tiny-trails-space/explorers/bolt-360.webp 2x" alt="A blue robot with a heart on its chest" width="103" height="180" loading="lazy"><span class="crew-name">Bolt</span></li>
+          <li><img class="critter" src="/assets/games/tiny-trails-space/explorers/comet-180.webp" srcset="/assets/games/tiny-trails-space/explorers/comet-180.webp 1x, /assets/games/tiny-trails-space/explorers/comet-360.webp 2x" alt="A puppy in a space helmet and a green suit" width="127" height="180" loading="lazy"><span class="crew-name">Comet</span></li>
+          <li><img class="critter" src="/assets/games/tiny-trails-space/explorers/luna-180.webp" srcset="/assets/games/tiny-trails-space/explorers/luna-180.webp 1x, /assets/games/tiny-trails-space/explorers/luna-360.webp 2x" alt="A grey tabby kitten in a space helmet and a lilac suit" width="118" height="180" loading="lazy"><span class="crew-name">Luna</span></li>
+          <li><img class="critter" src="/assets/games/tiny-trails-space/explorers/mystery-180.webp" srcset="/assets/games/tiny-trails-space/explorers/mystery-180.webp 1x, /assets/games/tiny-trails-space/explorers/mystery-360.webp 2x" alt="A dark flying saucer shape with a question mark: a mystery explorer, still a secret" width="170" height="180" loading="lazy"><span class="crew-name">Mystery</span></li>
+        </ul>
+      </div>
+    </div>
   </section>
   <div class="feature feature-after-hero">
     <div class="wrap">
@@ -141,7 +167,6 @@
       </nav>
     </div>
     <div class="footer-notes">
-      <p class="footer-privacy">No ads. No tracking. No accounts. <a class="nowrap" href="/privacy/">Privacy policy</a></p>
       <p class="footer-mail">Questions? <a href="mailto:support@pinkrynostudios.com" data-parent-gate>support@pinkrynostudios.com<span class="visually-hidden"> (opens your email app, a grown-up answers first)</span></a></p>
       <p class="fine">Made with care in Florida. © 2026 PinkRyno Studios.</p>
       <noscript><p class="fine">JavaScript is off. Every page still reads normally, and links that leave the site open directly.</p></noscript>

@@ -56,7 +56,7 @@
   </div>
 </header>
 <main id="main" tabindex="-1">
-<section class="home-hero has-art" aria-labelledby="hero-title">
+<section class="home-world has-rosie" aria-labelledby="hero-title">
     <div class="hero-sky" aria-hidden="true">
       <svg class="doodle sun near hs1" width="120" height="120" focusable="false"><use href="/assets/doodles/doodles-sprite.svg#sun"/></svg>
       <svg class="doodle cloud far hs2" width="160" height="84" focusable="false"><use href="/assets/doodles/doodles-sprite.svg#cloud"/></svg>
@@ -67,17 +67,21 @@
       <svg class="star mid hs7" width="20" height="20" focusable="false"><use href="/assets/twinkle/twinkle-sprite.svg#twinkle-4pt-sm"/></svg>
       <svg class="star far hs8" width="8" height="8" focusable="false"><use href="/assets/twinkle/twinkle-sprite.svg#dot-md"/></svg>
       <svg class="star mid hs9" width="12" height="12" focusable="false"><use href="/assets/twinkle/twinkle-sprite.svg#dot-lg"/></svg>
-      <svg class="star far hs10" width="6" height="6" focusable="false"><use href="/assets/twinkle/twinkle-sprite.svg#dot-sm"/></svg>
-      <svg class="star near hs11" width="78" height="78" focusable="false"><use href="/assets/twinkle/twinkle-sprite.svg#twinkle-4pt-lg-glow"/></svg>
-      <svg class="doodle heart mid hs12" width="32" height="30" focusable="false"><use href="/assets/doodles/doodles-sprite.svg#heart"/></svg>
-      <svg class="star far hs13" width="8" height="8" focusable="false"><use href="/assets/twinkle/twinkle-sprite.svg#dot-md"/></svg>
-      <svg class="star mid hs14" width="20" height="20" focusable="false"><use href="/assets/twinkle/twinkle-sprite.svg#twinkle-4pt-sm"/></svg>
-      <svg class="doodle flower near hs15" width="40" height="66" focusable="false"><use href="/assets/doodles/doodles-sprite.svg#flower"/></svg>
-      <svg class="doodle tuft near hs16" width="60" height="26" focusable="false"><use href="/assets/doodles/doodles-sprite.svg#tuft"/></svg>
-      <svg class="doodle tuft near hs17" width="60" height="26" focusable="false"><use href="/assets/doodles/doodles-sprite.svg#tuft"/></svg>
-      <svg class="doodle flower near hs18" width="40" height="66" focusable="false"><use href="/assets/doodles/doodles-sprite.svg#flower"/></svg>
+      <svg class="doodle heart mid hs10" width="32" height="30" focusable="false"><use href="/assets/doodles/doodles-sprite.svg#heart"/></svg>
+      <svg class="doodle cloud-sm far hs11" width="110" height="60" focusable="false"><use href="/assets/doodles/doodles-sprite.svg#cloud-sm"/></svg>
+      <svg class="star far hs12" width="6" height="6" focusable="false"><use href="/assets/twinkle/twinkle-sprite.svg#dot-sm"/></svg>
     </div>
-    <div class="wrap home-hero-inner">
+    <svg class="far-hill far-back" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path fill="currentColor" d="M0 320V150C120 120 250 104 400 128C560 154 660 196 820 176C980 156 1060 92 1210 84C1310 79 1390 96 1440 110V320Z"/></svg>
+    <svg class="far-hill far-front" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path fill="currentColor" d="M0 320V214C150 184 300 176 460 200C600 222 700 246 860 232C1020 218 1160 170 1300 168C1370 167 1420 176 1440 182V320Z"/></svg>
+    <svg class="front-hill" viewBox="0 0 1440 180" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path fill="currentColor" d="M0 180V70C150 44 330 40 520 62C720 86 900 100 1100 84C1260 72 1370 62 1440 64V180Z"/><path class="front-trail" fill="none" vector-effect="non-scaling-stroke" d="M120 132C300 118 420 146 600 136S900 112 1080 120S1320 128 1440 116"/></svg>
+    <div class="ground-decor" aria-hidden="true">
+      <svg class="doodle flower near gd1" width="40" height="66" focusable="false"><use href="/assets/doodles/doodles-sprite.svg#flower"/></svg>
+      <svg class="doodle tuft near gd2" width="60" height="26" focusable="false"><use href="/assets/doodles/doodles-sprite.svg#tuft"/></svg>
+      <svg class="doodle tuft near gd3" width="60" height="26" focusable="false"><use href="/assets/doodles/doodles-sprite.svg#tuft"/></svg>
+      <svg class="doodle flower near gd4" width="40" height="66" focusable="false"><use href="/assets/doodles/doodles-sprite.svg#flower"/></svg>
+      <svg class="doodle tuft near gd5" width="60" height="26" focusable="false"><use href="/assets/doodles/doodles-sprite.svg#tuft"/></svg>
+    </div>
+    <div class="wrap home-world-inner">
       <div class="hero-copy">
         <h1 id="hero-title">Calm <em>little adventures</em> for <span class="nowrap">ages 3–6.</span></h1>
         <p class="lede">Trace a glowing path, meet a friendly star, and play at your child's pace.</p>
@@ -86,13 +90,96 @@
           <a class="more more-down" href="#grown-ups">For grown-ups</a>
         </div>
       </div>
-      <div class="hero-stage">
-        <img class="hero-astro" src="/assets/games/tiny-trails-space/astro-stand-564.webp" srcset="/assets/games/tiny-trails-space/astro-stand-564.webp 564w, /assets/games/tiny-trails-space/astro-stand.webp 1128w" sizes="(max-width: 760px) 78vw, (max-width: 960px) 420px, 520px" alt="" width="564" height="597" fetchpriority="high">
+      <ul class="stops" aria-label="Our games">
+        <li class="stop game-tiny-trails-space has-crew" data-game-theme="space">
+          <a class="signpost" href="/games/tiny-trails-space/">
+            <span class="sign"><img class="stop-emblem" src="/assets/games/tiny-trails-space/planets/earth-120.webp" srcset="/assets/games/tiny-trails-space/planets/earth-120.webp 1x, /assets/games/tiny-trails-space/planets/earth-240.webp 2x" alt="" width="56" height="56"><span class="sign-name">Tiny Trails: Space</span></span>
+          </a>
+          <div class="stop-crew" aria-hidden="true">
+            <img class="critter" src="/assets/games/tiny-trails-space/explorers/astro-180.webp" srcset="/assets/games/tiny-trails-space/explorers/astro-180.webp 1x, /assets/games/tiny-trails-space/explorers/astro-360.webp 2x" alt="" width="107" height="180">
+            <img class="critter" src="/assets/games/tiny-trails-space/explorers/zog-180.webp" srcset="/assets/games/tiny-trails-space/explorers/zog-180.webp 1x, /assets/games/tiny-trails-space/explorers/zog-360.webp 2x" alt="" width="124" height="180">
+            <img class="critter" src="/assets/games/tiny-trails-space/explorers/zippy-180.webp" srcset="/assets/games/tiny-trails-space/explorers/zippy-180.webp 1x, /assets/games/tiny-trails-space/explorers/zippy-360.webp 2x" alt="" width="95" height="180">
+            <img class="critter" src="/assets/games/tiny-trails-space/explorers/rover-180.webp" srcset="/assets/games/tiny-trails-space/explorers/rover-180.webp 1x, /assets/games/tiny-trails-space/explorers/rover-360.webp 2x" alt="" width="156" height="180">
+            <img class="critter" src="/assets/games/tiny-trails-space/explorers/bolt-180.webp" srcset="/assets/games/tiny-trails-space/explorers/bolt-180.webp 1x, /assets/games/tiny-trails-space/explorers/bolt-360.webp 2x" alt="" width="103" height="180">
+            <img class="critter" src="/assets/games/tiny-trails-space/explorers/comet-180.webp" srcset="/assets/games/tiny-trails-space/explorers/comet-180.webp 1x, /assets/games/tiny-trails-space/explorers/comet-360.webp 2x" alt="" width="127" height="180">
+            <img class="critter" src="/assets/games/tiny-trails-space/explorers/luna-180.webp" srcset="/assets/games/tiny-trails-space/explorers/luna-180.webp 1x, /assets/games/tiny-trails-space/explorers/luna-360.webp 2x" alt="" width="118" height="180">
+          </div>
+        </li>
+      </ul>
+      <div class="home-front">
+        <div class="home-rosie">
+          <img src="/assets/mascot/rosie-wave-260-still.webp" srcset="/assets/mascot/rosie-wave-260-still.webp 260w, /assets/mascot/rosie-wave-386-still.webp 386w" sizes="(max-width: 760px) 116px, 193px" data-wave-srcset="/assets/mascot/rosie-wave-260.webp 260w, /assets/mascot/rosie-wave-386.webp 386w" alt="Rosie Ryno, a baby pink rhino, waving hello" width="260" height="337" fetchpriority="high">
+        </div>
+        <div class="friend friend-hill" aria-hidden="true">
+      <svg viewBox="0 0 120 160" width="120" height="160" focusable="false">
+        <g class="edge" fill="#FFF8EA" stroke="#FFF8EA" stroke-width="10" stroke-linejoin="round">
+          <path d="M44 80C42 110 40 136 38 162H82C80 136 78 110 76 80Z"/>
+          <ellipse cx="25" cy="54" rx="15" ry="7.5" transform="rotate(-24 25 54)"/>
+          <ellipse cx="95" cy="54" rx="15" ry="7.5" transform="rotate(24 95 54)"/>
+          <path d="M42 40L38 14M78 40L82 14" stroke-width="18" stroke-linecap="round"/>
+          <path d="M60 30C84 30 95 46 95 62C95 81 80 93 60 93C40 93 25 81 25 62C25 46 36 30 60 30Z"/>
+        </g>
+        <g stroke="#3A2833" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+          <path fill="#FFCF5C" d="M44 80C42 110 40 136 38 162H82C80 136 78 110 76 80Z"/>
+          <path fill="#F0A04B" stroke="none" d="M50 102c5-5 13-2 12 5s-10 8-13 3-2-5 1-8ZM66 120c4-4 11-1 10 5s-9 6-11 2-1-4 1-7ZM48 136c4-3 10 0 9 5s-8 6-10 2 0-5 1-7Z"/>
+          <ellipse fill="#FFCF5C" cx="25" cy="54" rx="15" ry="7.5" transform="rotate(-24 25 54)"/>
+          <ellipse fill="#FFCF5C" cx="95" cy="54" rx="15" ry="7.5" transform="rotate(24 95 54)"/>
+          <ellipse fill="#FFB3A2" stroke="none" cx="27" cy="54" rx="8" ry="3.4" transform="rotate(-24 27 54)"/>
+          <ellipse fill="#FFB3A2" stroke="none" cx="93" cy="54" rx="8" ry="3.4" transform="rotate(24 93 54)"/>
+          <path fill="none" stroke-width="7" d="M42 40L38 16M78 40L82 16"/>
+          <path fill="none" stroke="#FFCF5C" stroke-width="2.4" d="M42 40L38 16M78 40L82 16"/>
+          <circle fill="#C9773E" cx="38" cy="14" r="6"/>
+          <circle fill="#C9773E" cx="82" cy="14" r="6"/>
+          <path fill="#FFCF5C" d="M60 30C84 30 95 46 95 62C95 81 80 93 60 93C40 93 25 81 25 62C25 46 36 30 60 30Z"/>
+          <path fill="#F0A04B" stroke="none" d="M52 34c3-6 13-6 16 0-4 5-12 5-16 0Z"/>
+          <ellipse fill="#FFE7B0" cx="60" cy="79" rx="22" ry="13"/>
+          <ellipse fill="#3A2833" stroke="none" cx="53" cy="77" rx="2.3" ry="3"/>
+          <ellipse fill="#3A2833" stroke="none" cx="67" cy="77" rx="2.3" ry="3"/>
+          <path fill="none" stroke-width="2.6" d="M54 85Q60 89 66 85"/>
+          <ellipse fill="#3A2833" stroke="none" cx="47" cy="59" rx="5.4" ry="6.6"/>
+          <ellipse fill="#3A2833" stroke="none" cx="73" cy="59" rx="5.4" ry="6.6"/>
+          <circle fill="#FFFFFF" stroke="none" cx="49" cy="56.5" r="2"/>
+          <circle fill="#FFFFFF" stroke="none" cx="75" cy="56.5" r="2"/>
+          <ellipse fill="#FF9F8A" stroke="none" opacity="0.75" cx="35" cy="70" rx="6" ry="3.6"/>
+          <ellipse fill="#FF9F8A" stroke="none" opacity="0.75" cx="85" cy="70" rx="6" ry="3.6"/>
+        </g>
+      </svg>
+    </div>
+        <div class="friend friend-pond" aria-hidden="true">
+      <svg viewBox="0 0 220 124" width="220" height="124" focusable="false">
+        <defs><clipPath id="pond-fish-clip"><path d="M0 0H220V88C190 92 150 94 110 94S30 92 0 88Z"/></clipPath></defs>
+        <ellipse fill="#FFF8EA" stroke="#FFF8EA" stroke-width="10" cx="110" cy="88" rx="101" ry="29"/>
+        <ellipse fill="#8FD6E0" stroke="#3A2833" stroke-width="3.2" cx="110" cy="88" rx="100" ry="28"/>
+        <ellipse fill="#B7E8EE" cx="104" cy="92" rx="70" ry="15"/>
+        <g clip-path="url(#pond-fish-clip)">
+          <g class="fish">
+            <path fill="#FFF8EA" stroke="#FFF8EA" stroke-width="10" stroke-linejoin="round" d="M98 52Q110 30 126 50Q140 60 138 82Q136 104 112 104Q88 104 86 82Q85 62 98 52Z"/>
+            <g stroke="#3A2833" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+              <path fill="#FF6F4F" d="M98 54Q110 30 126 52"/>
+              <path fill="#FF8A65" d="M112 50C128 50 138 62 138 82C138 100 126 104 112 104C98 104 86 100 86 82C86 62 96 50 112 50Z"/>
+              <ellipse fill="#FFC6AC" stroke="none" cx="112" cy="88" rx="15" ry="10"/>
+              <circle fill="#FFFFFF" cx="102" cy="70" r="7"/>
+              <circle fill="#FFFFFF" cx="122" cy="70" r="7"/>
+              <circle fill="#3A2833" stroke="none" cx="103" cy="71" r="3.8"/>
+              <circle fill="#3A2833" stroke="none" cx="123" cy="71" r="3.8"/>
+              <circle fill="#FFFFFF" stroke="none" cx="104.4" cy="69.2" r="1.4"/>
+              <circle fill="#FFFFFF" stroke="none" cx="124.4" cy="69.2" r="1.4"/>
+              <path fill="none" stroke-width="2.6" d="M107 82Q112 86 117 82"/>
+              <ellipse fill="#FF9F8A" stroke="none" opacity="0.8" cx="94" cy="80" rx="4.5" ry="2.6"/>
+              <ellipse fill="#FF9F8A" stroke="none" opacity="0.8" cx="130" cy="80" rx="4.5" ry="2.6"/>
+            </g>
+          </g>
+        </g>
+        <path class="ripple" fill="none" stroke="#FFF8EA" stroke-width="3.4" stroke-linecap="round" d="M78 92Q112 100 146 92"/>
+        <path fill="none" stroke="#FFF8EA" stroke-width="2.6" stroke-linecap="round" d="M58 96Q66 99 74 97M150 97Q158 99 166 96"/>
+        <g stroke="#3A2833" stroke-width="2.6"><circle fill="#E9FAFB" cx="150" cy="50" r="5"/><circle fill="#E9FAFB" cx="160" cy="36" r="3.2"/></g>
+        <g stroke="#3A2833" stroke-width="3" stroke-linejoin="round"><path fill="#FFF8EA" stroke="#FFF8EA" stroke-width="9" d="M30 92C30 84 44 80 56 82S72 92 60 96 30 100 30 92Z"/><path fill="#6CC59A" d="M30 92C30 84 44 80 56 82L48 90 64 88C68 94 58 97 50 97S30 98 30 92Z"/></g>
+      </svg>
+    </div>
       </div>
     </div>
-    <svg class="hills" viewBox="0 0 1440 170" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="hill-back" d="M0 170V138C220 118 470 142 720 112C930 86 1120 34 1290 38C1360 40 1410 52 1440 60V170Z"/><path class="hill-front" fill="currentColor" d="M0 170V142C180 124 380 158 620 144C860 130 1010 152 1200 140C1310 133 1390 128 1440 134V170Z"/></svg>
   </section>
-  <section class="band feature-band game-tiny-trails-space" aria-labelledby="feature-title">
+  <section class="band feature-band game-tiny-trails-space" data-game-theme="space" aria-labelledby="feature-title">
     <div class="band-sky" aria-hidden="true">
       <svg class="doodle trail near fb1" width="240" height="90" focusable="false"><use href="/assets/doodles/doodles-sprite.svg#trail"/></svg>
       <svg class="star near fb2" width="52" height="52" focusable="false"><use href="/assets/twinkle/twinkle-sprite.svg#twinkle-4pt-md-glow"/></svg>
@@ -144,23 +231,10 @@
         </div>
       </div>
     </div>
+    <p class="privacy-line">No ads, no tracking, just calm play. <a class="nowrap" href="/privacy/">Privacy policy</a></p>
   </section>
-  <section class="section wrap meet-rosie" aria-labelledby="meet-rosie-title">
-    <div class="rosie-stage">
-      <div class="rosie-sky" aria-hidden="true">
-        <svg class="doodle heart mid mr1" width="32" height="30" focusable="false"><use href="/assets/doodles/doodles-sprite.svg#heart"/></svg>
-        <svg class="doodle heart far mr2" width="32" height="30" focusable="false"><use href="/assets/doodles/doodles-sprite.svg#heart"/></svg>
-        <svg class="star mid mr3" width="20" height="20" focusable="false"><use href="/assets/twinkle/twinkle-sprite.svg#twinkle-4pt-sm"/></svg>
-        <svg class="doodle flower near mr4" width="40" height="66" focusable="false"><use href="/assets/doodles/doodles-sprite.svg#flower"/></svg>
-        <svg class="doodle tuft near mr5" width="60" height="26" focusable="false"><use href="/assets/doodles/doodles-sprite.svg#tuft"/></svg>
-        <svg class="doodle tuft near mr6" width="60" height="26" focusable="false"><use href="/assets/doodles/doodles-sprite.svg#tuft"/></svg>
-        <svg class="star far mr7" width="8" height="8" focusable="false"><use href="/assets/twinkle/twinkle-sprite.svg#dot-md"/></svg>
-        <svg class="doodle flower near mr8" width="40" height="66" focusable="false"><use href="/assets/doodles/doodles-sprite.svg#flower"/></svg>
-      </div>
-      <div class="meet-rosie-art">
-      <img src="/assets/mascot/rosie-wave-260-still.webp" srcset="/assets/mascot/rosie-wave-260-still.webp 260w, /assets/mascot/rosie-wave-386-still.webp 386w" sizes="(max-width: 760px) 170px, 232px" data-wave-srcset="/assets/mascot/rosie-wave-260.webp 260w, /assets/mascot/rosie-wave-386.webp 386w" alt="Rosie Ryno, a baby pink rhino, waving hello" width="260" height="337" loading="lazy">
-    </div>
-    </div>
+  <section class="section wrap meet-rosie has-head" aria-labelledby="meet-rosie-title">
+    <img class="meet-rosie-head" src="/assets/mascot/head/rosie-head-128.webp" srcset="/assets/mascot/head/rosie-head-128.webp 128w, /assets/mascot/head/rosie-head-256.webp 256w" sizes="128px" alt="" width="128" height="128" loading="lazy">
     <div class="meet-rosie-copy">
       <h2 id="meet-rosie-title">Meet Rosie</h2>
       <p class="lede">Rosie Ryno is our baby pink rhino. She is the friendly face of PinkRyno Studios.</p>
@@ -196,7 +270,6 @@
       </nav>
     </div>
     <div class="footer-notes">
-      <p class="footer-privacy">No ads. No tracking. No accounts. <a class="nowrap" href="/privacy/">Privacy policy</a></p>
       <p class="footer-mail">Questions? <a href="mailto:support@pinkrynostudios.com" data-parent-gate>support@pinkrynostudios.com<span class="visually-hidden"> (opens your email app, a grown-up answers first)</span></a></p>
       <p class="fine">Made with care in Florida. © 2026 PinkRyno Studios.</p>
       <noscript><p class="fine">JavaScript is off. Every page still reads normally, and links that leave the site open directly.</p></noscript>
