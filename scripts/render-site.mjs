@@ -21,7 +21,7 @@
  * play button; play_enabled true without a play_url stops the build.
  *
  * Every picture comes from an art map: site.json "art" for site-wide art (Rosie,
- * favicons, logo, share image, hero, stars, icons) and each game's "art" in
+ * favicons, logo, share image, hero, stars, doodles, icons) and each game's "art" in
  * games.json. This script holds no image paths. An art entry that is null (or
  * left out) is an empty slot: the element or section is left out, with no
  * placeholder and no gap, and the build lists the empty slots as a warning.
@@ -107,31 +107,104 @@ const STAR_SIZES = {
   "dot-lg-glow": 30
 };
 
-// Home hero band: [symbol, depth]. Depth sets the drift time (far 120 s, mid
-// 90 s, near 60 s), and the drift is the only star motion. Positions are the
-// .s1, .s2, ... rules in site.css (the CSP forbids style attributes), and they
-// keep clear of the hero text and the hero art at every width. Large stars stay rare.
-const HERO_STARS = [
-  ["twinkle-4pt-lg-glow", "near"],
-  ["dot-sm", "far"],
+/* Storybook doodles: the clouds, sun, hearts, flowers, grass, birds, and dotted
+   trail that float on the cream pages. The keys are the doodle kinds in site.json
+   art.doodles, and each size is [width, height] in CSS px at the drawing's own
+   shape (site.css may scale a doodle, never stretch it). */
+const DOODLE_SIZES = {
+  cloud: [160, 84],
+  "cloud-sm": [110, 60],
+  sun: [120, 120],
+  heart: [32, 30],
+  flower: [40, 66],
+  tuft: [60, 26],
+  trail: [240, 90],
+  bird: [30, 14]
+};
+
+/* Each sky is a list of [kind, depth]: a star kind (art.stars) or a doodle kind
+   (art.doodles). Depth sets how slowly it drifts (far, mid, near); site.css gives
+   each kind its own gentle motion and stops it all under reduced motion. Positions
+   are the .<prefix>1, .<prefix>2, ... rules in site.css (the CSP forbids style
+   attributes), and they keep clear of the text and the characters at every width. */
+
+// Home hero: the sun, clouds, and sparkles in the sky, flowers and grass on Astro's hill.
+const HERO_SKY = [
+  ["sun", "near"],
+  ["cloud", "far"],
+  ["cloud-sm", "mid"],
+  ["bird", "mid"],
+  ["bird", "far"],
+  ["twinkle-4pt-md", "mid"],
   ["twinkle-4pt-sm", "mid"],
   ["dot-md", "far"],
-  ["dot-sm", "far"],
-  ["twinkle-4pt-md", "mid"],
   ["dot-lg", "mid"],
   ["dot-sm", "far"],
+  ["twinkle-4pt-lg-glow", "near"],
+  ["heart", "mid"],
   ["dot-md", "far"],
   ["twinkle-4pt-sm", "mid"],
-  ["dot-sm", "far"],
-  ["dot-lg-glow", "near"],
-  ["dot-md", "far"],
-  ["twinkle-4pt-sm", "mid"],
-  ["dot-md", "far"],
+  ["flower", "near"],
+  ["tuft", "near"],
+  ["tuft", "near"],
+  ["flower", "near"]
+];
+
+// The home game band: a dotted trail that ends at a twinkle, and a small cloud.
+const BAND_SKY = [
+  ["trail", "near"],
   ["twinkle-4pt-md-glow", "near"],
+  ["cloud-sm", "far"],
+  ["dot-md", "far"],
+  ["dot-sm", "far"],
+  ["twinkle-4pt-sm", "mid"]
+];
+
+// Around Rosie, wherever she stands (home Meet Rosie and About).
+const ROSIE_SKY = [
+  ["heart", "mid"],
+  ["heart", "far"],
+  ["twinkle-4pt-sm", "mid"],
+  ["flower", "near"],
+  ["tuft", "near"],
+  ["tuft", "near"],
+  ["dot-md", "far"],
+  ["flower", "near"]
+];
+
+// Around a character standing in a games index row.
+const ROW_SKY = [
+  ["twinkle-4pt-md", "mid"],
+  ["dot-md", "far"],
+  ["flower", "near"],
+  ["tuft", "near"],
+  ["tuft", "near"],
   ["dot-sm", "far"]
 ];
 
-// A few faint stars on the navy footer band (.f1, .f2, ... in site.css).
+// Page tops (games index, Support, Privacy, and About when Rosie's picture is empty):
+// a cloud, a bird, and a sparkle in the margin.
+const TOP_SKY = [
+  ["cloud-sm", "far"],
+  ["bird", "mid"],
+  ["twinkle-4pt-sm", "mid"],
+  ["dot-md", "far"],
+  ["sun", "near"]
+];
+
+// 404: Rosie among the clouds, with the trail she lost.
+const LOST_SKY = [
+  ["cloud", "far"],
+  ["cloud-sm", "mid"],
+  ["cloud-sm", "far"],
+  ["bird", "mid"],
+  ["twinkle-4pt-sm", "mid"],
+  ["trail", "near"],
+  ["dot-md", "far"],
+  ["twinkle-4pt-md", "mid"]
+];
+
+// A few faint stars on the footer's hills (.f1, .f2, ... in site.css).
 const FOOTER_STARS = [
   ["dot-sm", "far"],
   ["twinkle-4pt-sm", "mid"],
@@ -140,27 +213,34 @@ const FOOTER_STARS = [
   ["dot-sm", "far"]
 ];
 
-// indent is the indentation of the opening tag in the page source. A star whose
-// kind is empty in art.stars is left out; the others keep their position class.
-function starField(className, prefix, stars, indent) {
-  const items = stars.map(([kind, depth], index) => {
-    must(STAR_SIZES[kind], `Unknown star kind "${kind}". Use one of ${Object.keys(STAR_SIZES).join(", ")}.`);
-    const ref = art.stars[kind];
+// indent is the indentation of the opening tag in the page source. An item whose
+// kind is empty in art.stars or art.doodles is left out; the others keep their position class.
+function starField(className, prefix, items, indent) {
+  const tags = items.map(([kind, depth], index) => {
+    const isDoodle = Object.hasOwn(DOODLE_SIZES, kind);
+    must(isDoodle || STAR_SIZES[kind], `Unknown sky kind "${kind}". Use one of ${[...Object.keys(STAR_SIZES), ...Object.keys(DOODLE_SIZES)].join(", ")}.`);
+    const ref = isDoodle ? art.doodles[kind] : art.stars[kind];
     if (!ref) return "";
-    const size = STAR_SIZES[kind];
-    const cls = ["star", depth, prefix + (index + 1)].join(" ");
-    if (ref.use) return `<svg class="${cls}" width="${size}" height="${size}" focusable="false"><use href="${esc(ref.use)}"/></svg>`;
-    return `<img class="${cls}" src="${esc(ref.img)}" alt="" width="${size}" height="${size}">`;
+    const [width, height] = isDoodle ? DOODLE_SIZES[kind] : [STAR_SIZES[kind], STAR_SIZES[kind]];
+    const cls = [...(isDoodle ? ["doodle", kind] : ["star"]), depth, prefix + (index + 1)].join(" ");
+    if (ref.use) return `<svg class="${cls}" width="${width}" height="${height}" focusable="false"><use href="${esc(ref.use)}"/></svg>`;
+    return `<img class="${cls}" src="${esc(ref.img)}" alt="" width="${width}" height="${height}">`;
   }).filter(Boolean);
-  if (!items.length) return "";
+  if (!tags.length) return "";
   return `<div class="${className}" aria-hidden="true">
-${indent}  ${items.join(`\n${indent}  `)}
+${indent}  ${tags.join(`\n${indent}  `)}
 ${indent}</div>`;
 }
 
-/* The light planet edge at the bottom of the home hero, and the footer's rise. */
+/* The light planet edge at the bottom of a game page's hero, and the footer's rise. */
 const HORIZON = `<svg class="horizon" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path fill="currentColor" d="M0 90V66C250 22 500 4 720 4s470 18 720 62v24Z"/><path fill="none" stroke="#C9F6F4" stroke-width="3" stroke-opacity="0.75" vector-effect="non-scaling-stroke" d="M0 66C250 22 500 4 720 4s470 18 720 62"/></svg>`;
 const FOOTER_RISE = `<svg class="footer-rise" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path fill="currentColor" d="M0 48V34C300 6 1140 6 1440 34v14Z"/></svg>`;
+
+/* Soft, hand-drawn edges for the cream pages. Each fills with currentColor, so
+   site.css colours it as the band it leads into. HILLS ends the home hero: a
+   teal hill for Astro to stand on, then the butter band's wavy edge in front. */
+const HILLS = `<svg class="hills" viewBox="0 0 1440 170" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="hill-back" d="M0 170V138C220 118 470 142 720 112C930 86 1120 34 1290 38C1360 40 1410 52 1440 60V170Z"/><path class="hill-front" fill="currentColor" d="M0 170V142C180 124 380 158 620 144C860 130 1010 152 1200 140C1310 133 1390 128 1440 134V170Z"/></svg>`;
+const WAVE_DOWN = `<svg class="wave wave-down" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path fill="currentColor" d="M0 0H1440V30C1310 52 1170 62 1010 46C850 30 720 16 560 34C410 51 250 60 120 48C70 44 30 38 0 32Z"/></svg>`;
 
 function esc(value) {
   return String(value)
@@ -607,7 +687,7 @@ function artRefs(value, label, names) {
   return Object.fromEntries(names.map((name) => [name, artRef(value[name], `${label}.${name}`)]));
 }
 
-const ART_KEYS = ["rosie", "faviconIco", "favicon32", "favicon48", "appleTouch", "logo", "og", "hero", "aboutScene", "stars", "icons", "retired"];
+const ART_KEYS = ["rosie", "faviconIco", "favicon32", "favicon48", "appleTouch", "logo", "og", "hero", "aboutScene", "stars", "doodles", "icons", "retired"];
 
 // site.json "art": every site-wide picture. See "Art slots" in README.md.
 function loadArt(map) {
@@ -641,6 +721,7 @@ function loadArt(map) {
     hero: scene(map.hero, "site.json art.hero", { alt: false }),
     aboutScene: picture(map.aboutScene, "site.json art.aboutScene"),
     stars: artRefs(map.stars, "site.json art.stars", Object.keys(STAR_SIZES)),
+    doodles: artRefs(map.doodles, "site.json art.doodles", Object.keys(DOODLE_SIZES)),
     icons: artRefs(map.icons, "site.json art.icons", ICON_NAMES)
   };
 }
@@ -762,12 +843,13 @@ const PHONE = "(max-width: 760px)";
 const REDUCE = "(prefers-reduced-motion: reduce)";
 
 /* How wide a scene picture is drawn, for its sizes attribute. Keep in step with
-   site.css. Hero bands: from 761px to 960px the art sits above the text, 560px
-   tall at its own shape, at least as wide as the screen; wider, it is as tall
-   as the band (--hero-h: 540px, then 620px from 1200px). For the 16:9 Astro art
-   that is 996, 960, and 1103px, so a 1x screen never needs more than 1200px.
-   Phones always get srcSmall. Games index rows: half the content column,
-   cropped to 4:3 (scaled to its height, so 4:3 x 16:9 = 0.75 of the row width). */
+   site.css. Game page hero bands: from 761px to 960px the art sits above the
+   text, 560px tall at its own shape, at least as wide as the screen; wider, it is
+   as tall as the band (--hero-h: 540px, then 620px from 1200px). For the 16:9
+   Astro art that is 996, 960, and 1103px, so a 1x screen never needs more than
+   1200px. Phones always get srcSmall. Games index rows that fall back to a hero
+   scene: half the content column, cropped to 4:3 (scaled to its height, so
+   4:3 x 16:9 = 0.75 of the row width). */
 function heroSizes(pic) {
   const at = (height) => Math.round((height * pic.width) / pic.height);
   const stacked = at(560) >= 960 ? `${at(560)}px` : "100vw";
@@ -785,11 +867,6 @@ function scenePicture(pic, { cls = "", alt = "", sizes, lazy = false, priority =
       <source media="${PHONE}" srcset="${esc(pic.srcSmall)}">
       <img${className} src="${esc(pic.srcSmall)}" srcset="${esc(pic.srcSmall)} ${pic.widthSmall}w, ${esc(pic.src)} ${pic.width}w" sizes="${sizes}" alt="${esc(alt)}" width="${pic.width}" height="${pic.height}"${loading}${fetch}>
     </picture>`;
-}
-
-// True when two art entries show the same picture file.
-function samePicture(a, b) {
-  return Boolean(a && b && a.src === b.src);
 }
 
 // Rosie's height in the home Meet Rosie section, and the head's size when it stands in
@@ -1163,19 +1240,42 @@ function organization() {
 
 /* Pages ----------------------------------------------------------------- */
 
+// The game the home page, About, and Support talk about: the first live one.
+function featuredGame(visible) {
+  return visible.find((game) => game.status === "live") || visible[0];
+}
+
+/* A character cut out to stand on the page (art.hero): no box, no backdrop.
+   The browser picks srcSmall or src by drawn width and density. */
+function standingPicture(pic, { cls, sizes, lazy = false, priority = false }) {
+  if (!pic.srcSmall) return imgTag(pic, { cls, lazy, priority });
+  const loading = lazy ? ' loading="lazy"' : "";
+  const fetch = priority ? ' fetchpriority="high"' : "";
+  return `<img class="${cls}" src="${esc(pic.srcSmall)}" srcset="${esc(pic.srcSmall)} ${pic.widthSmall}w, ${esc(pic.src)} ${pic.width}w" sizes="${sizes}" alt="" width="${pic.widthSmall}" height="${pic.heightSmall}"${loading}${fetch}>`;
+}
+
+// How wide the standing character is drawn. Keep in step with .hero-astro and .game-row-art.stand img in site.css.
+const HERO_ASTRO_SIZES = "(max-width: 760px) 78vw, (max-width: 960px) 420px, 520px";
+const ROW_ASTRO_SIZES = "(max-width: 760px) 78vw, 440px";
+
 function pageHome(visible) {
-  const featured = visible.find((game) => game.status === "live") || visible[0];
+  const featured = featuredGame(visible);
   let heroCta = `<a class="btn" href="/games/">See the games</a>`;
   if (featured && featured.play_url) heroCta = `<a class="btn" href="${esc(featured.page)}">Play ${esc(featured.short_title)}</a>`;
   else if (featured) heroCta = `<a class="btn" href="${esc(featured.page)}">See ${esc(featured.title)}</a>`;
+  // art.hero is the featured game's character, standing in the hero, so the band
+  // below shows the game's own hero picture only when art.hero is empty.
+  const heroArt = art.hero;
   const feature = featured
-    ? `<section class="feature game-${esc(featured.id)}" aria-labelledby="feature-title">
-    ${gameFeature(featured, { level: 2, id: "feature-title", onPage: false, showHero: !samePicture(featured.art.hero, art.hero) })}
+    ? `<section class="band feature-band game-${esc(featured.id)}" aria-labelledby="feature-title">
+    ${starField("band-sky", "fb", BAND_SKY, "    ")}
+    ${gameFeature(featured, { level: 2, id: "feature-title", onPage: false, showHero: !heroArt })}
+    ${WAVE_DOWN}
   </section>`
     : "";
   const unlockTitle = featured && featured.price ? `One ${featured.price} unlock` : "One-time unlock";
   const facts = featured
-    ? `<section class="section wrap" id="grown-ups" aria-labelledby="grown-ups-title">
+    ? `<section class="section wrap grown-ups" id="grown-ups" aria-labelledby="grown-ups-title">
     <h2 id="grown-ups-title">For grown-ups</h2>
     <div class="facts">
       <div class="fact">
@@ -1202,30 +1302,33 @@ function pageHome(visible) {
     </div>
   </section>`
     : "";
-  // art.hero is the band's backdrop: Astro on the right, the text on its calm left side
-  // (on phones and tablets the art sits above the text). It is the page's largest picture.
-  const heroArt = art.hero;
   const rosie = meetRosieArt();
   const { fullName, name, species, pronouns } = mascot;
-  const main = `<section class="hero${heroArt ? " has-art" : ""}" aria-labelledby="hero-title">
-    ${heroArt ? scenePicture(heroArt, { cls: "hero-art", sizes: heroSizes(heroArt), priority: true }) : ""}
-    ${starField("starfield", "s", HERO_STARS, "    ")}
-    <div class="wrap hero-inner">
+  // The hero art is the page's largest picture, so it loads first.
+  const main = `<section class="home-hero${heroArt ? " has-art" : ""}" aria-labelledby="hero-title">
+    ${starField("hero-sky", "hs", HERO_SKY, "    ")}
+    <div class="wrap home-hero-inner">
       <div class="hero-copy">
-        <h1 id="hero-title">Calm little adventures for ages 3–6.</h1>
+        <h1 id="hero-title">Calm <em>little adventures</em> for <span class="nowrap">ages 3–6.</span></h1>
         <p class="lede">Trace a glowing path, meet a friendly star, and play at your child's pace.</p>
         <div class="cta-row">
           ${heroCta}
           ${featured ? `<a class="more more-down" href="#grown-ups">For grown-ups</a>` : ""}
         </div>
       </div>
+      ${heroArt ? `<div class="hero-stage">
+        ${standingPicture(heroArt, { cls: "hero-astro", sizes: HERO_ASTRO_SIZES, priority: true })}
+      </div>` : ""}
     </div>
-    ${HORIZON}
+    ${HILLS}
   </section>
   ${feature}
   ${facts}
   <section class="section wrap meet-rosie" aria-labelledby="meet-rosie-title">
-    ${rosie}
+    <div class="rosie-stage">
+      ${starField("rosie-sky", "mr", ROSIE_SKY, "      ")}
+      ${rosie}
+    </div>
     <div class="meet-rosie-copy">
       <h2 id="meet-rosie-title">Meet ${esc(name)}</h2>
       <p class="lede">${esc(fullName)} is our baby ${esc(species)}. ${esc(pronouns.subject)} is the friendly face of PinkRyno Studios.</p>
@@ -1244,16 +1347,23 @@ function pageHome(visible) {
 }
 
 // first marks the top row, whose picture is the largest one on the page.
-function gameRow(game, first) {
-  // Card art first, else the hero scene cropped to 4:3 around its right side. With neither, the row is text only.
+// featured is the game whose character art.hero shows.
+function gameRow(game, first, featured) {
+  /* Card art first. Else the featured game's character from art.hero, standing on
+     its own little hill. Else the game's hero scene, cropped to a soft round shape
+     around its right side. With none of them, the row is text only. */
   const card = game.art.card;
+  const stand = !card && game === featured ? art.hero : null;
   const hero = game.art.hero;
   let rowArt = "";
-  if (card || hero) {
-    const loading = { lazy: !first, priority: first };
-    const tag = card ? imgTag(card, loading) : scenePicture(hero, { sizes: ROW_SIZES, ...loading });
-    rowArt = `<a class="game-row-art${card ? "" : " scene"}" href="${esc(game.page)}" tabindex="-1" aria-hidden="true">${tag}</a>`;
-  }
+  const loading = { lazy: !first, priority: first };
+  if (card) rowArt = `<a class="game-row-art" href="${esc(game.page)}" tabindex="-1" aria-hidden="true">${imgTag(card, loading)}</a>`;
+  else if (stand) {
+    rowArt = `<a class="game-row-art stand" href="${esc(game.page)}" tabindex="-1" aria-hidden="true">
+        ${starField("row-sky", "gr", ROW_SKY, "        ")}
+        ${standingPicture(stand, { cls: "row-astro", sizes: ROW_ASTRO_SIZES, ...loading })}
+      </a>`;
+  } else if (hero) rowArt = `<a class="game-row-art scene" href="${esc(game.page)}" tabindex="-1" aria-hidden="true">${scenePicture(hero, { sizes: ROW_SIZES, ...loading })}</a>`;
   const iconTag = gameIcon(game, true);
   return `<article class="game-row game-${esc(game.id)}${rowArt ? " has-art" : ""}">
       ${rowArt}
@@ -1266,8 +1376,10 @@ function gameRow(game, first) {
 }
 
 function pageGames(visible) {
-  const rows = visible.length ? visible.map((game, index) => gameRow(game, index === 0)).join("\n    ") : `<p>Our first game is on its way.</p>`;
-  const main = `<section class="section wrap page-top">
+  const featured = featuredGame(visible);
+  const rows = visible.length ? visible.map((game, index) => gameRow(game, index === 0, featured)).join("\n    ") : `<p>Our first game is on its way.</p>`;
+  const main = `<section class="section wrap page-top games-top">
+    ${starField("top-sky", "ts", TOP_SKY, "    ")}
     <h1>Games</h1>
     <p class="lede">Calm games for ages 3 to 6, each one short, gentle, and easy to hand over.</p>
     <div class="game-rows">
@@ -1401,7 +1513,7 @@ function pageGame(game) {
 }
 
 function pageAbout(visible) {
-  const featured = visible.find((game) => game.status === "live") || visible[0];
+  const featured = featuredGame(visible);
   const gameLink = featured ? `\n        <p>${more(featured.page, "Meet " + featured.title)}</p>` : "";
   const sceneArt = art.aboutScene;
   const scene = sceneArt
@@ -1410,7 +1522,7 @@ function pageAbout(visible) {
   // Without Rosie the section drops the two-column .about grid, so the copy starts at the left edge.
   const rosie = rosieImg(art.rosieStatic, "", { priority: true });
   const main = `<section class="section wrap${rosie ? " about" : ""} page-top">
-    ${rosie ? `<div class="about-rosie">\n      ${rosie}\n    </div>` : ""}
+    ${rosie ? `<div class="about-rosie rosie-stage">\n      ${starField("rosie-sky", "ab", ROSIE_SKY, "      ")}\n      ${rosie}\n    </div>` : starField("top-sky", "ts", TOP_SKY, "    ")}
     <div class="about-copy prose">
       <h1>Hi from PinkRyno Studios</h1>
       <p class="lede">We're a tiny independent studio in Florida, making games for children ages 3 to 6. ${esc(mascot.fullName)}, our baby ${esc(mascot.species)}, is the face of the studio.</p>
@@ -1438,7 +1550,8 @@ function pagePrivacy() {
     `
     : "") + `<p>The support page answers common questions.</p>
     <p class="link-row">${more("/support/", "Help for grown-ups")}</p>`;
-  const main = `<article class="section wrap page-top">
+  const main = `<article class="section wrap page-top privacy">
+    ${starField("top-sky", "ts", TOP_SKY, "    ")}
     <div class="prose">
     <h1>Privacy policy</h1>
     <p class="effective">Effective ${POLICY_EFFECTIVE}. This policy covers the PinkRyno Studios website. Our games are coming soon to phones and tablets; we will update this policy before they launch, and it will describe how the apps handle information.</p>
@@ -1500,7 +1613,7 @@ function pagePrivacy() {
 }
 
 function pageSupport(visible) {
-  const featured = visible.find((game) => game.status === "live") || visible[0];
+  const featured = featuredGame(visible);
   const email = studio.supportEmail;
   const canPlay = anyPlayLink(visible);
   const storesLater = "Store details will be added here when our games launch as apps.";
@@ -1530,6 +1643,7 @@ function pageSupport(visible) {
     ? "Write to us at the address above and tell us the game, the device and browser, and what happened. Please do not send a child's name, photo, or precise location. A grown-up's first name is enough."
     : "Restarting the game fixes most hiccups.";
   const main = `<article class="section wrap page-top support">
+    ${starField("top-sky", "ts", TOP_SKY, "    ")}
     <div class="title-row">
       ${headImg("title-icon", false, 88, 64)}
       <h1>Help for grown-ups</h1>
@@ -1565,6 +1679,7 @@ function pageSupport(visible) {
 
 function pageNotFound() {
   const main = `<section class="section wrap lost page-top">
+    ${starField("lost-sky", "ls", LOST_SKY, "    ")}
     ${rosieImg(art.rosieLost, "lost-rosie", { priority: true })}
     <h1>This page floated off</h1>
     <p class="lede">${esc(mascot.name)} looked everywhere, but that page isn't here. The games are right where we left them.</p>
@@ -1581,7 +1696,7 @@ function pageNotFound() {
 }
 
 function themesCss(games) {
-  const lines = ["/* Generated from games.json accent colors. Used as the thin underline under each game title. */"];
+  const lines = ["/* Generated from games.json accent colors. Used as the little painted smile under each game title. */"];
   for (const game of games) {
     lines.push(`.game-${game.id}{--accent:${game.accent}}`);
   }

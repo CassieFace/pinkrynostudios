@@ -62,10 +62,10 @@
       }
     },
     "hero": {
-      "src": "/assets/games/tiny-trails-space/astro-hero.webp",
-      "srcSmall": "/assets/games/tiny-trails-space/astro-hero-1200.webp",
-      "width": 2400,
-      "height": 1350
+      "src": "/assets/games/tiny-trails-space/astro-stand.webp",
+      "srcSmall": "/assets/games/tiny-trails-space/astro-stand-564.webp",
+      "width": 1128,
+      "height": 1194
     },
     "aboutScene": null,
     "stars": {
@@ -77,6 +77,16 @@
       "twinkle-4pt-lg-glow": "/assets/twinkle/twinkle-sprite.svg#twinkle-4pt-lg-glow",
       "twinkle-4pt-md-glow": "/assets/twinkle/twinkle-sprite.svg#twinkle-4pt-md-glow",
       "dot-lg-glow": "/assets/twinkle/twinkle-sprite.svg#dot-lg-glow"
+    },
+    "doodles": {
+      "cloud": "/assets/doodles/doodles-sprite.svg#cloud",
+      "cloud-sm": "/assets/doodles/doodles-sprite.svg#cloud-sm",
+      "sun": "/assets/doodles/doodles-sprite.svg#sun",
+      "heart": "/assets/doodles/doodles-sprite.svg#heart",
+      "flower": "/assets/doodles/doodles-sprite.svg#flower",
+      "tuft": "/assets/doodles/doodles-sprite.svg#tuft",
+      "trail": "/assets/doodles/doodles-sprite.svg#trail",
+      "bird": "/assets/doodles/doodles-sprite.svg#bird"
     },
     "icons": {
       "trace": "/assets/icons/icons-sprite.svg#icon-trace",

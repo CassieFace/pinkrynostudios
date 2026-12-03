@@ -1,23 +1,54 @@
-/* PinkRyno Studios
-   Deep-space bands, a light page, and one sticker-style button.
-   Fonts are self-hosted. No third-party requests. */
+/* PinkRyno Studios: Sunny Storybook
+   Cream and butter pages, coral, teal, and sunshine accents, soft wavy edges,
+   and characters that stand right on the page. Fonts are self-hosted.
+   No third-party requests. */
 
 :root {
-  --ink: #2b1e4a;
-  --muted: #54487a;
-  --space: #241b45;
-  --page: #fbf8ff;
-  --band: #efe9ff;
-  --lavender: #e4dbff;
-  --butter: #ffe7a3;
-  --peach: #ffd0be;
-  --berry: #b5176a;
-  --link: #4c3fb8;
-  --on-space: #e9e3ff;
+  --cream: #fff8ea;
+  --butter: #ffedb5;
+  --butter-soft: #fff3cf;
+  --sun: #ffc93c;
+  --coral: #ff7f61;
+  --coral-deep: #e0634a;
+  --coral-ink: #c2412b;
+  --coral-soft: #ffd9cc;
+  --teal: #2bb3a3;
+  --teal-soft: #cdefe6;
+  --teal-ink: #0d6f67;
+  --pink-ink: #b83a66;
+  --pink-soft: #ffdce5;
+  --ink: #3a2833;
+  --ink-soft: #66505c;
+  --night: #211842;
+  --meadow: #0f5c56;
+  --meadow-back: #1d7b70;
+  --on-meadow: #fff3d6;
   --wrap: 1120px;
   --measure: 66ch;
-  --display: "Baloo 2", "Trebuchet MS", "Verdana", sans-serif;
+  --story: "Fraunces", "Georgia", "Times New Roman", serif;
+  --label: "Baloo 2", "Trebuchet MS", "Verdana", sans-serif;
   --body: "Nunito", "Segoe UI", system-ui, sans-serif;
+  --display: var(--story);
+}
+
+/* Fraunces (SOFT 100, WONK 1) is the storybook voice: every heading. Baloo 2 is
+   the chunky label voice: buttons, menus, tags. Nunito is the reading voice. */
+@font-face {
+  font-family: "Fraunces";
+  font-style: normal;
+  font-weight: 600 700;
+  font-display: swap;
+  src: url("/assets/fonts/fraunces-soft-latin-650.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Fraunces";
+  font-style: italic;
+  font-weight: 600 700;
+  font-display: swap;
+  src: url("/assets/fonts/fraunces-soft-latin-600-italic.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 @font-face {
@@ -49,11 +80,17 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; background: var(--cream); }
 
+/* A faint paper speckle, two offset dot grids so it never reads as a pattern. */
 body {
   margin: 0;
-  background: var(--page);
+  background-color: var(--cream);
+  background-image:
+    radial-gradient(rgba(178, 120, 58, 0.075) 0.9px, transparent 1.3px),
+    radial-gradient(rgba(178, 120, 58, 0.055) 0.9px, transparent 1.3px);
+  background-size: 23px 23px, 37px 37px;
+  background-position: 0 0, 11px 17px;
   color: var(--ink);
   font-family: var(--body);
   font-size: 1.0625rem;
@@ -61,51 +98,59 @@ body {
   overflow-x: clip;
 }
 
+/* Hills, suns, and clouds may run past the page edge; the page never scrolls sideways. */
+#page { overflow-x: clip; }
+
 img, svg { display: block; max-width: 100%; height: auto; }
 
 p, ul, ol { margin: 0 0 1rem; }
 
 h1, h2, h3 {
-  font-family: var(--display);
-  font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: -0.015em;
+  font-family: var(--story);
+  font-weight: 650;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
   text-wrap: balance;
   margin: 0 0 0.6rem;
 }
 
-h1 { font-size: clamp(2.4rem, 3.6vw + 1rem, 4.1rem); }
-h2 { font-size: clamp(1.75rem, 1.8vw + 1rem, 2.5rem); }
-h3 { font-size: 1.35rem; margin-bottom: 0.35rem; }
+h1 { font-size: clamp(2.55rem, 3.3vw + 1.2rem, 4.35rem); }
+h2 { font-size: clamp(1.95rem, 1.7vw + 1.15rem, 2.85rem); }
+h3 { font-size: 1.45rem; margin-bottom: 0.35rem; }
+
+h1 em, h2 em { font-style: italic; color: var(--coral-ink); }
 
 a {
-  color: var(--link);
+  color: var(--teal-ink);
   font-weight: 700;
-  text-underline-offset: 0.18em;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
 }
 
-a:hover { text-decoration-thickness: 2px; }
+a:hover { color: var(--coral-ink); }
 
 :focus { outline: none; }
 
 :focus-visible {
   outline: 3px solid var(--ink);
   outline-offset: 3px;
-  border-radius: 4px;
+  border-radius: 8px;
 }
 
 .wrap { width: min(var(--wrap), calc(100% - 32px)); margin-inline: auto; }
 
-.section { margin-top: 4.5rem; }
+.section { position: relative; margin-top: 5rem; }
 
 .page-top { margin-top: 2.5rem; }
 
-.lede { font-size: 1.2rem; max-width: 40ch; }
+.lede { font-size: 1.22rem; max-width: 40ch; color: var(--ink-soft); }
 
 .prose { max-width: var(--measure); }
 
 .visually-hidden,
 .nav-check { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+.nowrap { white-space: nowrap; }
 
 .skip {
   position: absolute;
@@ -113,12 +158,12 @@ a:hover { text-decoration-thickness: 2px; }
   top: 0;
   z-index: 100;
   transform: translateY(-140%);
-  padding: 12px 18px;
-  background: var(--butter);
+  padding: 12px 20px;
+  background: var(--sun);
   color: var(--ink);
-  border: 3px solid var(--ink);
-  border-radius: 0 0 16px 16px;
-  font-family: var(--display);
+  border-radius: 0 0 22px 22px;
+  font-family: var(--label);
+  font-weight: 800;
   text-decoration: none;
 }
 
@@ -128,36 +173,70 @@ a:hover { text-decoration-thickness: 2px; }
 
 /* Buttons and text links ------------------------------------------------ */
 
-.cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin: 1.4rem 0 0; }
+.cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 30px; margin: 1.6rem 0 0; }
 
+/* A slightly lopsided, painted pill that sits on its own darker edge. */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 54px;
-  padding: 12px 28px;
-  border: 3px solid var(--ink);
-  border-radius: 999px;
-  background: var(--berry);
-  color: #fff;
-  box-shadow: 4px 5px 0 var(--ink);
-  font-family: var(--display);
+  min-height: 56px;
+  padding: 12px 30px 13px;
+  border: 0;
+  border-radius: 30px 34px 31px 27px / 27px 30px 32px 29px;
+  background: var(--coral);
+  color: var(--ink);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.35), 0 5px 0 var(--coral-deep);
+  font-family: var(--label);
   font-weight: 800;
-  font-size: 1.2rem;
+  font-size: 1.22rem;
   line-height: 1.1;
   text-align: center;
   text-decoration: none;
   cursor: pointer;
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
 }
 
-.btn:hover { transform: translate(-1px, -2px); box-shadow: 5px 7px 0 var(--ink); }
+.btn:hover { color: var(--ink); background: #ff8d72; transform: translateY(-2px); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.35), 0 7px 0 var(--coral-deep); }
 
-.btn:active { transform: translate(3px, 4px); box-shadow: 1px 1px 0 var(--ink); }
+.btn:active { transform: translateY(4px); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.35), 0 1px 0 var(--coral-deep); }
+
+.btn:focus-visible { outline-offset: 5px; border-radius: 999px; }
 
 .btn-mail { font-size: 1.1rem; overflow-wrap: anywhere; }
 
-.more { display: inline-flex; align-items: center; gap: 0.5em; min-height: 44px; font-weight: 800; }
+.more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  min-height: 44px;
+  font-family: var(--label);
+  font-weight: 800;
+  font-size: 1.12em;
+  line-height: 1.2;
+  text-decoration-color: rgba(13, 111, 103, 0.35);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.28em;
+}
+
+.more:hover { text-decoration-style: wavy; text-decoration-color: currentColor; text-decoration-thickness: 2px; }
+
+.more::after {
+  content: "";
+  flex: none;
+  width: 0.42em;
+  height: 0.42em;
+  border-top: 3px solid currentColor;
+  border-right: 3px solid currentColor;
+  border-radius: 2px;
+  transform: rotate(45deg);
+  transition: transform 0.18s ease;
+}
+
+.more:hover::after { transform: translateX(3px) rotate(45deg); }
+
+.more-down::after,
+.more-down:hover::after { transform: translateY(-0.15em) rotate(135deg); }
 
 /* A link on its own row under a paragraph. Links stay out of running text so
    every tap target is at least 44 px tall without stretching the lines. */
@@ -165,75 +244,82 @@ a:hover { text-decoration-thickness: 2px; }
 
 .link-row a { display: inline-flex; align-items: center; min-height: 44px; }
 
-.more::after {
-  content: "";
-  width: 0.45em;
-  height: 0.45em;
-  border-top: 2.5px solid currentColor;
-  border-right: 2.5px solid currentColor;
-  transform: rotate(45deg);
-}
-
-.more-down::after { transform: translateY(-0.15em) rotate(135deg); }
-
 .btn-text {
   min-height: 48px;
   padding: 0 10px;
   border: 0;
   background: none;
-  color: var(--link);
-  font-family: var(--display);
+  color: var(--teal-ink);
+  font-family: var(--label);
   font-weight: 800;
   font-size: 1.15rem;
   text-decoration: underline;
-  text-underline-offset: 0.18em;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
   cursor: pointer;
 }
 
+.btn-text:hover { color: var(--coral-ink); text-decoration-style: wavy; }
+
 /* Header ---------------------------------------------------------------- */
 
-.site-header { position: relative; z-index: 40; background: var(--page); }
+.site-header { position: relative; z-index: 40; }
 
-.header-inner { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 76px; }
+.header-inner { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 88px; }
 
-.brand { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; color: var(--ink); text-decoration: none; }
+.brand { display: inline-flex; align-items: center; gap: 12px; min-height: 48px; color: var(--ink); text-decoration: none; }
 
-.brand-icon { width: 48px; height: 48px; }
+.brand:hover { color: var(--ink); }
+
+.brand-icon { width: 48px; height: 48px; transform: rotate(-6deg); transition: transform 0.25s ease; }
+
+.brand:hover .brand-icon { transform: rotate(6deg) scale(1.06); }
 
 .brand-name {
-  font-family: var(--display);
-  font-weight: 800;
-  font-size: 1.45rem;
+  font-family: var(--story);
+  font-weight: 650;
+  font-size: 1.5rem;
   line-height: 1;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
 }
 
-.brand-pink { color: var(--berry); }
+.brand-pink { color: var(--pink-ink); }
 
-.nav-links { display: flex; align-items: center; gap: 6px; }
+.nav-links { display: flex; align-items: center; gap: 4px; }
 
-.nav-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; color: var(--ink); font-weight: 700; text-decoration: none; }
+.nav-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  color: var(--ink);
+  font-family: var(--label);
+  font-weight: 800;
+  font-size: 1.12rem;
+  text-decoration: none;
+}
 
-.nav-links a:hover,
+.nav-links a:hover { color: var(--coral-ink); }
+
 .nav-links a[aria-current="page"] {
-  text-decoration: underline;
-  text-decoration-thickness: 3px;
-  text-underline-offset: 0.45em;
+  text-decoration: underline wavy var(--coral);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 9px;
 }
-
-.nav-links a[aria-current="page"] { text-decoration-color: var(--berry); }
 
 .nav-toggle {
   display: none;
   align-items: center;
   justify-content: center;
-  min-width: 64px;
+  min-width: 84px;
   min-height: 48px;
-  padding: 0 8px;
+  padding: 0 18px;
+  border-radius: 26px 28px 25px 29px / 24px 27px 26px 25px;
+  background: var(--butter);
   color: var(--ink);
-  font-family: var(--display);
+  font-family: var(--label);
   font-weight: 800;
-  font-size: 1.15rem;
+  font-size: 1.12rem;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
@@ -243,25 +329,27 @@ a:hover { text-decoration-thickness: 2px; }
 
 .nav-check:checked + .nav-toggle .when-open { display: inline; }
 
-.nav-check:focus-visible + .nav-toggle { outline: 3px solid var(--ink); outline-offset: 2px; border-radius: 4px; }
+.nav-check:focus-visible + .nav-toggle { outline: 3px solid var(--ink); outline-offset: 3px; }
 
-/* Home hero: deep-space band with a drifting star field ----------------- */
+/* Sky doodles and stars ------------------------------------------------- */
 
-.hero { position: relative; overflow: hidden; isolation: isolate; background: var(--space); color: var(--page); }
+/* A sky layer sits behind its section's text and characters and never takes
+   clicks. The .<prefix>N rules below place each piece. */
+.hero-sky,
+.band-sky,
+.rosie-sky,
+.row-sky,
+.top-sky,
+.lost-sky,
+.footer-stars { position: absolute; z-index: 0; inset: 0; pointer-events: none; }
 
-/* TWINKLE-SET stars. Each drifts out and back (alternate), so it never jumps;
-   near ones take 60 s, far ones 120 s. The .s and .f rules place them. */
-.starfield,
-.footer-stars { position: absolute; z-index: -1; inset: 0; overflow: hidden; pointer-events: none; }
+.star,
+.doodle { position: absolute; max-width: none; }
 
-.star {
-  position: absolute;
-  max-width: none;
-  will-change: transform;
-  animation: star-drift var(--drift, 90s) ease-in-out infinite alternate;
-}
+/* Stars drift out and back (alternate), so they never jump. */
+.star { animation: star-drift var(--drift, 90s) ease-in-out infinite alternate; }
 
-.star.far { --drift: 120s; opacity: 0.7; }
+.star.far { --drift: 120s; opacity: 0.8; }
 
 .star.near { --drift: 60s; }
 
@@ -271,135 +359,568 @@ a:hover { text-decoration-thickness: 2px; }
 
 @keyframes star-drift {
   from { transform: translate3d(0, 0, 0) rotate(0deg); }
-  to { transform: translate3d(-36px, 18px, 0) rotate(12deg); }
+  to { transform: translate3d(-30px, 16px, 0) rotate(14deg); }
 }
 
-/* Hero stars sit clear of the text and the art, over their whole drift (36px
-   left, 18px down). Wide screens: offsets from the centre line, which the text
-   column follows. */
-.s1 { left: calc(50% - 700px); top: 7%; }
-.s2 { left: calc(50% - 400px); top: 3%; }
-.s3 { left: calc(50% - 90px); top: 9%; }
-.s4 { left: calc(50% - 240px); top: 2.5%; }
-.s5 { left: calc(50% - 600px); top: 34%; }
-.s6 { left: calc(50% - 40px); top: 38%; }
-.s7 { left: calc(50% - 610px); top: 64%; }
-.s8 { left: calc(50% + 10px); top: 60%; }
-.s9 { left: calc(50% - 60px); top: 80%; }
-.s10 { left: calc(50% - 640px); top: 84%; }
-.s11 { left: calc(50% - 380px); top: 82%; }
-.s12 { left: calc(50% - 160px); top: 1.5%; }
-.s13 { left: calc(50% - 650px); top: 46%; }
-.s14 { left: 50%; top: 18%; }
-.s15 { left: calc(50% - 520px); top: 2.5%; }
-.s16 { left: calc(50% - 660px); top: 56%; }
-.s17 { left: 97%; top: 30%; }
+/* Each doodle has its own small motion: clouds drift, the sun rocks, hearts bob,
+   flowers and grass sway from their roots, birds glide. */
+.doodle.cloud,
+.doodle.cloud-sm { animation: cloud-drift 46s ease-in-out infinite alternate; }
 
-/* Narrower margins: no room for the glow stars. */
-@media (max-width: 1359px) {
-  .s1, .s16 { display: none; }
+.doodle.cloud.far,
+.doodle.cloud-sm.far { animation-duration: 64s; animation-delay: -20s; }
+
+.doodle.sun { animation: sun-rock 9s ease-in-out infinite alternate; }
+
+.doodle.heart { animation: heart-bob 3.6s ease-in-out infinite alternate; }
+
+.doodle.heart.far { animation-delay: -1.8s; animation-duration: 4.4s; }
+
+.doodle.flower,
+.doodle.tuft { transform-origin: 50% 100%; animation: sway 4.5s ease-in-out infinite alternate; }
+
+.doodle.tuft { animation-duration: 3.6s; animation-delay: -1.2s; }
+
+.doodle.bird { animation: glide 13s ease-in-out infinite alternate; }
+
+.doodle.bird.far { animation-duration: 17s; animation-delay: -6s; }
+
+@keyframes cloud-drift { to { transform: translate3d(42px, 0, 0); } }
+@keyframes sun-rock { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
+@keyframes heart-bob { from { transform: translate3d(0, 0, 0) rotate(-6deg); } to { transform: translate3d(0, -10px, 0) rotate(6deg); } }
+@keyframes sway { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
+@keyframes glide { to { transform: translate3d(26px, -10px, 0); } }
+
+/* Home hero: a sunny meadow, Astro on his hill -------------------------- */
+
+.home-hero {
+  --hills-h: 170px;
+  --under-header: 88px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin-top: calc(-1 * var(--under-header));
+  padding-top: var(--under-header);
+  background: radial-gradient(ellipse 46% 62% at 100% 0%, rgba(255, 210, 92, 0.45), transparent 70%);
 }
 
-@media (max-width: 1599px) {
-  .s17 { display: none; }
+.home-hero-inner {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 520px);
+  align-items: end;
+  gap: 24px 40px;
+  min-height: 640px;
+  padding-top: 16px;
 }
 
-/* 540px band: the headline starts higher and the art is closer. */
-@media (max-width: 1199px) {
-  .s8, .s12 { display: none; }
+.home-hero .hero-copy { align-self: center; padding-bottom: calc(var(--hills-h) - 10px); }
+
+.home-hero h1 { max-width: 11.5ch; margin-bottom: 1.1rem; }
+
+.home-hero .lede { max-width: 32ch; }
+
+.hero-stage { position: relative; margin-bottom: 64px; }
+
+/* A soft shadow on the hill where the trail rests. */
+.hero-stage::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 6%;
+  right: 4%;
+  bottom: -6px;
+  height: 64px;
+  background: radial-gradient(closest-side, rgba(15, 92, 86, 0.28), transparent);
 }
 
-@media (max-width: 1023px) {
-  .s14 { display: none; }
+.hero-astro {
+  width: 520px;
+  filter: drop-shadow(0 2px 0 rgba(58, 40, 51, 0.16));
+  animation: float 6s ease-in-out infinite alternate;
 }
 
-/* Up to 960px the star layer covers only the centred copy. Headline stars
-   count from its top, button stars from its foot. */
-@media (max-width: 960px) {
-  .hero .star { display: none; }
+@keyframes float { to { transform: translate3d(0, -10px, 0); } }
 
-  .hero .s2,
-  .hero .s3,
-  .hero .s4,
-  .hero .s6,
-  .hero .s7,
-  .hero .s9,
-  .hero .s10 { display: block; }
+.hills { position: absolute; z-index: 1; left: 0; bottom: -1px; width: 100%; height: var(--hills-h); color: var(--butter); }
 
-  .hero .s3 { left: calc(50% - 200px); top: 30px; }
-  .hero .s4 { left: calc(50% + 200px); top: 60px; }
-  .hero .s2 { left: calc(50% - 200px); top: 150px; }
-  .hero .s6 { left: calc(50% + 250px); top: 175px; }
-  .hero .s7 { left: calc(50% - 260px); top: 200px; }
-  .hero .s9 { left: calc(50% + 256px); top: auto; bottom: 110px; }
-  .hero .s10 { left: calc(50% - 280px); top: auto; bottom: 100px; }
+.hill-back { fill: var(--teal-soft); }
+
+/* Hero sky, wide screens: offsets from the centre line, which the copy follows. */
+.hs1 { width: 190px; height: 190px; left: calc(100% - 128px); top: 30px; }
+.hs2 { left: calc(50% - 716px); top: 92px; width: 140px; height: 74px; }
+.hs3 { left: calc(50% - 70px); top: 360px; }
+.hs4 { left: calc(50% - 150px); top: 158px; }
+.hs5 { left: calc(50% - 96px); top: 192px; width: 22px; height: 10px; }
+.hs6 { left: calc(50% - 30px); top: 268px; }
+.hs7 { left: calc(50% - 650px); top: 388px; }
+.hs8 { left: calc(50% - 330px); top: 122px; }
+.hs9 { left: calc(50% + 600px); top: 338px; }
+.hs10 { left: calc(50% - 690px); top: 558px; }
+.hs11 { left: calc(50% + 560px); top: 448px; }
+.hs12 { left: calc(50% - 150px); top: 608px; }
+.hs13 { left: calc(50% + 10px); top: 648px; }
+.hs14 { left: calc(50% + 330px); top: 106px; }
+.hs15 { left: 91%; bottom: 112px; }
+.hs16 { left: 85%; bottom: 120px; }
+.hs17 { left: 61%; bottom: 52px; }
+.hs18 { left: 66%; bottom: 46px; width: 32px; height: 53px; }
+
+/* Below 1400px the margins are too narrow for the corner sun and the far-left
+   cloud: the sun moves down beside Saturn's ring, clear of the menu. */
+@media (max-width: 1399px) {
+  .hs1 { width: 124px; height: 124px; left: calc(100% - 78px); top: 104px; }
+  .hs2 { display: none; }
 }
 
-/* Phones: the buttons stack. */
-@media (max-width: 430px) {
-  .hero .s6,
-  .hero .s9 { display: none; }
+/* Home game band: butter, with soft wavy edges ------------------------- */
 
-  .hero .s5,
-  .hero .s13,
-  .hero .s15 { display: block; }
+.band { position: relative; isolation: isolate; background: var(--butter); }
 
-  .hero .s3 { left: calc(50% - 175px); top: 20px; }
-  .hero .s4 { left: calc(50% + 150px); top: 50px; }
-  .hero .s2 { left: calc(50% - 150px); top: 105px; }
-  .hero .s7 { left: calc(50% + 150px); top: 95px; }
-  .hero .s10 { left: calc(50% - 170px); bottom: 142px; }
-  .hero .s13 { left: calc(50% + 166px); top: auto; bottom: 150px; }
-  .hero .s5 { left: calc(50% + 110px); top: auto; bottom: 68px; }
-  .hero .s15 { left: calc(50% - 115px); top: auto; bottom: 62px; }
+.wave { position: absolute; z-index: 0; left: 0; width: 100%; height: 70px; color: var(--butter); }
+
+.wave-down { top: calc(100% - 1px); }
+
+.feature-band { padding: 26px 0 96px; }
+
+.feature-band > .wrap { position: relative; z-index: 1; }
+
+.feature-band + .section { margin-top: calc(5rem + 40px); }
+
+.fb1 { left: calc(50% - 470px); top: calc(100% - 118px); }
+.fb2 { left: calc(50% - 262px); top: calc(100% - 118px); }
+.fb3 { left: calc(50% + 590px); top: 10px; }
+.fb4 { left: calc(50% - 40px); top: 40px; }
+.fb5 { left: calc(50% + 520px); top: 210px; }
+.fb6 { left: calc(50% - 640px); top: 40px; }
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 24px 64px;
+  align-items: center;
 }
 
-/* Footer stars: the layer covers only empty space (lower right; on phones the
-   bottom padding), so it never sits under footer text or near the Rosie head. */
-.footer-stars { inset: auto 0 0 auto; width: 32%; height: 55%; }
+/* A game's hero scene in the home band (only when site.json art.hero is empty): a soft round crop. */
+.feature-art { width: min(100%, 460px); margin-bottom: 20px; border-radius: 48% 52% 46% 54% / 54% 48% 52% 46%; }
 
-.footer-stars .star { opacity: 0.45; }
+/* A game icon (games.json art.icon) above the game title. */
+.game-icon { width: 72px; margin-bottom: 16px; }
 
-.f1 { left: 12%; top: 35%; }
-.f2 { left: 50%; top: 50%; }
-.f3 { left: 81%; top: 27%; }
-.f4 { left: 31%; top: 76%; }
-.f5 { left: 84%; top: 75%; }
+.feature-title { font-size: clamp(2.6rem, 3.6vw + 1rem, 4.3rem); margin-bottom: 0.4rem; }
 
-@media (max-width: 760px) {
-  .footer-stars { width: 55%; height: 40px; }
+.feature-title a { color: var(--ink); text-decoration: none; }
 
-  .f2, .f5 { display: none; }
+.feature-title a:hover { color: var(--ink); text-decoration: underline wavy var(--coral); text-decoration-thickness: 3px; text-underline-offset: 0.16em; }
 
-  .f1 { left: 20%; top: 25%; }
-  .f3 { left: 56%; top: 10%; }
-  .f4 { left: 86%; top: 40%; }
+/* The game's accent colour (themes.css) as a little painted smile under its title. */
+.accent-title::after {
+  content: "";
+  display: block;
+  width: 120px;
+  height: 16px;
+  margin-top: 4px;
+  border-bottom: 6px solid var(--accent, var(--coral));
+  border-radius: 0 0 60% 50% / 0 0 100% 100%;
+  transform: rotate(-2deg);
 }
 
-.hero-inner { padding-top: 40px; }
+.feature-tagline {
+  font-family: var(--story);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.5rem;
+  line-height: 1.3;
+  max-width: 24ch;
+  margin: 0.8rem 0 0;
+  color: var(--ink-soft);
+}
 
-.hero-copy { padding-bottom: 96px; }
+.feature-body > p:first-child { font-size: 1.15rem; }
 
-.hero h1 { max-width: 12ch; margin-bottom: 1rem; }
+.meta { font-weight: 700; color: var(--ink-soft); margin: 0; }
 
-.hero .lede { color: var(--on-space); max-width: 34ch; }
+/* The one status tag: a live game with nothing to play yet (no play_url, no store link). */
+.status-soon {
+  display: inline-block;
+  margin-right: 0.4em;
+  padding: 0.05em 0.75em 0.1em;
+  border-radius: 14px 16px 13px 17px / 13px 15px 16px 14px;
+  background: var(--sun);
+  color: var(--ink);
+  font-family: var(--label);
+  font-weight: 800;
+  white-space: nowrap;
+  transform: rotate(-2deg);
+}
 
-.hero .btn { box-shadow: 4px 5px 0 #8b7cff; }
+.size-note, .store-line { margin: 1rem 0 0; color: var(--ink-soft); }
 
-.hero .btn:hover { box-shadow: 5px 7px 0 #8b7cff; }
+.feature .cta-row + .size-note { margin-top: 1.1rem; }
 
-.hero .btn:active { box-shadow: 1px 1px 0 #8b7cff; }
+.store-link { display: inline-flex; align-items: center; min-height: 44px; }
 
-.hero .more { color: var(--butter); }
+.crumbs { margin: 0 0 28px; font-size: 0.95rem; color: var(--ink-soft); }
 
-.hero :focus-visible { outline-color: var(--butter); }
+.crumbs a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; }
 
-/* Hero art: the subject on the right, a calm left side for the text. Wider
-   than 960px it is as tall as the band, right-aligned in a centred 1440px frame;
-   a narrower band crops its left side. It fades in at its edges (no seam) and
-   sits 24/90 of the horizon's height up, the horizon's lowest edge, so the
-   horizon clears the subject. heroSizes() in render-site.mjs follows --hero-h. */
-.hero { --hero-h: 540px; --horizon-h: clamp(36px, 6.5vw, 96px); display: flex; flex-direction: column; justify-content: center; min-height: var(--hero-h); }
+/* Icons, facts, lists ---------------------------------------------------- */
+
+/* ICON-SET sticker icons sit on a soft painted blob, never in a box. */
+.icon {
+  width: 64px;
+  height: 64px;
+  flex: none;
+  padding: 6px;
+  border-radius: 58% 42% 52% 48% / 48% 56% 44% 52%;
+  background: var(--butter);
+  transform: rotate(-4deg);
+}
+
+.fact:nth-child(2) .icon,
+.plays li:nth-child(2) .icon,
+.split-item:nth-child(2) .icon { background: var(--teal-soft); transform: rotate(5deg); }
+
+.fact:nth-child(3) .icon,
+.plays li:nth-child(3) .icon { background: var(--pink-soft); transform: rotate(-2deg); }
+
+.plays li:nth-child(4) .icon { background: var(--coral-soft); transform: rotate(3deg); }
+
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 48px; margin-top: 2.2rem; }
+
+.fact,
+.split-item { display: flex; align-items: flex-start; gap: 18px; }
+
+/* Centre the first line of the heading on the icon. With no icon, there is no offset. */
+.fact .icon + div h3 { margin-top: 15px; }
+
+.fact p { margin: 0; max-width: 34ch; }
+
+.plays { list-style: none; padding: 0; margin: 2.2rem 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 56px; }
+
+.plays li { display: flex; align-items: flex-start; gap: 18px; max-width: 46ch; }
+
+.plays .icon + span { padding-top: 16px; }
+
+.split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 64px; }
+
+.split-item { max-width: 52ch; }
+
+.split h2 { font-size: clamp(1.7rem, 1.2vw + 1.1rem, 2.25rem); }
+
+.split .icon + div h2 { margin-top: 12px; }
+
+.screens {
+  list-style: none;
+  padding: 0 0 8px;
+  margin: 1.5rem 0 0;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(82%, 400px);
+  gap: 24px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+}
+
+.screens li { scroll-snap-align: start; }
+
+.screens li:nth-child(odd) { transform: rotate(-1.5deg); }
+
+.screens li:nth-child(even) { transform: rotate(1.5deg); }
+
+.screens img { width: 100%; border-radius: 42% 38% 40% 44% / 12% 14% 12% 14%; }
+
+/* Meet Rosie, About: Rosie stands on the page ---------------------------- */
+
+/* Rosie's stage: a sunny wash behind her, a little hill under her feet, and her
+   doodles around. Her picture is never boxed. */
+.rosie-stage { position: relative; isolation: isolate; flex: none; display: flex; justify-content: center; padding: 20px 40px 28px; }
+
+.rosie-stage::before {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  left: 50%;
+  top: 2%;
+  width: 340px;
+  height: 340px;
+  transform: translateX(-46%);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 214, 112, 0.62), rgba(255, 226, 150, 0.32) 62%, rgba(255, 237, 181, 0));
+}
+
+.rosie-stage::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  bottom: 8px;
+  width: 290px;
+  height: 58px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 40%, #bfe8dd, var(--teal-soft) 72%);
+}
+
+.rosie-stage > .meet-rosie-art,
+.rosie-stage > img,
+.rosie-stage > .meet-rosie-head { position: relative; z-index: 1; }
+
+.meet-rosie { display: flex; align-items: center; justify-content: center; gap: 40px; }
+
+.meet-rosie-art img { width: auto; height: 300px; }
+
+.meet-rosie-head { width: 128px; height: 128px; flex: none; }
+
+.meet-rosie-copy h2 { margin-bottom: 0.5rem; }
+
+.meet-rosie-copy .lede { margin-bottom: 0.4rem; }
+
+.meet-rosie-copy p:last-child { margin: 0; }
+
+.mr1 { right: 18px; top: 40px; }
+.mr2 { right: 54px; top: 2px; width: 22px; height: 21px; }
+.mr3 { left: 26px; top: 46px; }
+.mr4 { left: 22px; bottom: 26px; }
+.mr5 { left: 52px; bottom: 16px; }
+.mr6 { right: 34px; bottom: 18px; }
+.mr7 { left: 6px; top: 140px; }
+.mr8 { right: 14px; bottom: 26px; width: 32px; height: 53px; }
+
+/* Games index ----------------------------------------------------------- */
+
+.games-top h1,
+.privacy h1,
+.about h1 { position: relative; }
+
+.game-rows { margin-top: 2rem; }
+
+.game-row { position: relative; padding: 24px 0 36px; }
+
+.game-row + .game-row { margin-top: 24px; }
+
+/* Rows after the first are joined by a dotted trail, not a rule. */
+.game-row + .game-row::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: radial-gradient(circle, var(--coral) 2px, transparent 2.5px) 0 50% / 14px 6px repeat-x;
+  opacity: 0.6;
+}
+
+.game-row.has-art { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 56px; align-items: center; }
+
+.game-row-art { position: relative; display: block; }
+
+.game-row-art img { width: 100%; }
+
+/* The featured game's character on its own hill. */
+.game-row-art.stand { isolation: isolate; display: flex; justify-content: center; padding: 10px 20px 34px; }
+
+.game-row-art.stand::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 2%;
+  right: 2%;
+  bottom: 6px;
+  height: 30%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 36%, #bfe8dd, var(--teal-soft) 72%);
+}
+
+.game-row-art .row-astro { position: relative; z-index: 1; width: 440px; filter: drop-shadow(0 2px 0 rgba(58, 40, 51, 0.16)); }
+
+.gr1 { left: 6%; top: 20%; }
+.gr2 { left: 14%; top: 8%; }
+.gr3 { left: 7%; bottom: 20%; }
+.gr4 { left: 14%; bottom: 14%; }
+.gr5 { right: 8%; bottom: 16%; }
+.gr6 { right: 4%; top: 30%; }
+
+/* A row that falls back to a game's hero scene: a soft round crop around its subject. */
+.game-row-art.scene img { aspect-ratio: 4 / 3; object-fit: cover; object-position: 100% 50%; border-radius: 48% 52% 46% 54% / 54% 48% 52% 46%; }
+
+.game-row h2 a { color: var(--ink); text-decoration: none; }
+
+.game-row h2 a:hover { color: var(--ink); text-decoration: underline wavy var(--coral); text-decoration-thickness: 3px; text-underline-offset: 0.16em; }
+
+.game-row .feature-tagline { margin: 0.6rem 0 0.8rem; }
+
+.game-row-text > p:last-child { margin: 0.6rem 0 0; }
+
+/* Page-top skies (games index, About without Rosie, Support, Privacy): in the
+   right margin, clear of the copy column. */
+.top-sky { inset: -20px 0 auto; height: 220px; }
+
+.ts1 { right: 2%; top: 30px; }
+.ts2 { right: 18%; top: 34px; }
+.ts3 { right: 10%; top: 150px; }
+.ts4 { right: 26%; top: 120px; }
+.ts5 { display: none; }
+
+.games-top .ts5 { display: block; right: -6px; top: 92px; width: 96px; height: 96px; }
+
+.games-top .ts1 { right: 13%; top: 12px; }
+
+.games-top .ts2 { right: 30%; top: 46px; }
+
+/* About, support, privacy, 404 ------------------------------------------ */
+
+.about { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 32px 72px; align-items: center; }
+
+.about-rosie { padding: 30px 54px 40px; }
+
+.about-rosie::before { width: 420px; height: 420px; top: -2%; }
+
+.about-rosie::after { width: 340px; height: 66px; bottom: 16px; }
+
+.about-rosie img { width: min(340px, 64vw); }
+
+.ab1 { right: 20px; top: 54px; }
+.ab2 { right: 60px; top: 12px; width: 22px; height: 21px; }
+.ab3 { left: 34px; top: 60px; }
+.ab4 { left: 28px; bottom: 34px; }
+.ab5 { left: 60px; bottom: 26px; }
+.ab6 { right: 44px; bottom: 26px; }
+.ab7 { left: 10px; top: 170px; }
+.ab8 { right: 18px; bottom: 34px; width: 32px; height: 53px; }
+
+.about-scene { width: 100%; border-radius: 46% 54% 48% 52% / 14% 12% 16% 12%; }
+
+.title-row { position: relative; z-index: 1; display: flex; align-items: center; gap: 18px; margin-bottom: 1rem; }
+
+.title-row h1 { margin: 0; }
+
+.title-icon { width: 88px; height: 88px; flex: none; transform: rotate(-6deg); }
+
+.support .contact { position: relative; z-index: 1; max-width: var(--measure); }
+
+.support .contact .btn { margin-top: 0.3rem; }
+
+.faq-title { margin-top: 3.5rem; }
+
+/* FAQ answers are separated by dotted trails, like the one in Tiny Trails. */
+.faq {
+  --dots: radial-gradient(circle, rgba(13, 111, 103, 0.45) 1.8px, transparent 2.3px) 0 100% / 13px 6px repeat-x;
+  max-width: var(--measure);
+  margin-top: 1rem;
+}
+
+.faq details { padding-bottom: 4px; background: var(--dots); }
+
+.faq summary {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 64px;
+  padding: 14px 56px 14px 0;
+  list-style: none;
+  font-family: var(--story);
+  font-weight: 650;
+  font-size: 1.32rem;
+  line-height: 1.25;
+  cursor: pointer;
+}
+
+.faq summary:hover { color: var(--coral-ink); }
+
+.faq summary::-webkit-details-marker { display: none; }
+
+/* A plus that turns into a minus, on a little sun-yellow blob. */
+.faq summary::before,
+.faq summary::after {
+  content: "";
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  width: 16px;
+  height: 3.5px;
+  margin-top: -1.75px;
+  border-radius: 2px;
+  background: var(--ink);
+  transition: transform 0.2s ease;
+}
+
+.faq summary::after { transform: rotate(90deg); }
+
+.faq details[open] summary::after { transform: rotate(0deg); }
+
+.faq summary { background: radial-gradient(circle 19px at calc(100% - 20px) 50%, var(--sun) 96%, transparent 100%) no-repeat; }
+
+.faq details p { margin: 0 0 1rem; }
+
+.faq details p:last-child { margin-bottom: 1.4rem; }
+
+.effective { color: var(--ink-soft); }
+
+.intro { font-size: 1.2rem; }
+
+.toc { margin: 2rem 0 0.5rem; }
+
+.toc h2 { font-size: 1.4rem; }
+
+.toc ol { margin: 0; padding-left: 1.7em; columns: 2; column-gap: 48px; }
+
+.toc li { break-inside: avoid; }
+
+.toc li::marker { color: var(--coral-ink); font-family: var(--label); font-weight: 800; }
+
+.toc a { display: flex; align-items: center; min-height: 44px; padding: 4px 0; line-height: 1.3; }
+
+.prose h2 { margin-top: 2.6rem; }
+
+.privacy .prose h2:not(#toc-title) { font-size: clamp(1.6rem, 0.8vw + 1.25rem, 2.05rem); }
+
+.privacy .prose,
+.support > :not(.top-sky),
+.about-copy { position: relative; z-index: 1; }
+
+.lost { position: relative; isolation: isolate; text-align: center; padding-top: 10px; }
+
+.lost > :not(.lost-sky) { position: relative; z-index: 1; }
+
+.lost-rosie { width: min(260px, 58vw); margin: 0 auto 1rem; animation: float 5s ease-in-out infinite alternate; }
+
+.lost .lede { margin-inline: auto; }
+
+.lost-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 32px; }
+
+.lost-sky { inset: -30px 0 auto; height: 420px; }
+
+.ls1 { left: calc(50% - 470px); top: 40px; }
+.ls2 { left: calc(50% + 230px); top: 20px; }
+.ls3 { left: calc(50% - 430px); top: 250px; width: 80px; height: 44px; }
+.ls4 { left: calc(50% - 280px); top: 30px; }
+.ls5 { left: calc(50% - 200px); top: 210px; }
+.ls6 { left: calc(50% + 96px); top: 176px; }
+.ls7 { left: calc(50% - 350px); top: 290px; }
+.ls8 { left: calc(50% + 310px); top: 176px; }
+
+/* Game page: a storybook night for Tiny Trails ---------------------------- */
+
+/* The band is the colour of the Tiny Trails art's sky, so the art meets it with no
+   seam; it fades in at its left edge. Puffy clouds hang from the cream header,
+   and a cream hill with a sunrise rim closes the band. heroSizes() in
+   render-site.mjs follows --hero-h. */
+.hero { --hero-h: 540px; --horizon-h: clamp(36px, 6.5vw, 96px); position: relative; overflow: hidden; isolation: isolate; display: flex; flex-direction: column; justify-content: center; min-height: var(--hero-h); background: var(--night); color: var(--cream); }
+
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 34px;
+  background:
+    radial-gradient(circle at 50% 0, var(--cream) 22px, transparent 23px) 0 0 / 76px 34px repeat-x,
+    radial-gradient(circle at 50% 0, var(--cream) 15px, transparent 16px) 38px 0 / 76px 34px repeat-x;
+}
 
 .hero-art {
   position: absolute;
@@ -427,9 +948,203 @@ a:hover { text-decoration-thickness: 2px; }
   }
 }
 
-/* Up to 960px the art sits above the centred text and fades into the band.
-   A band without art keeps the same text layout, so the stars fit both. */
+.hero-inner { position: relative; z-index: 1; padding-top: 40px; }
+
+.hero-copy { padding-bottom: 96px; }
+
+.hero h1 { max-width: 12ch; margin-bottom: 1rem; color: var(--cream); }
+
+.hero .feature-tagline { color: var(--butter); }
+
+.hero :focus-visible { outline-color: var(--sun); }
+
+.horizon { position: absolute; z-index: 0; left: 0; bottom: -1px; width: 100%; height: var(--horizon-h, clamp(36px, 6.5vw, 96px)); color: var(--cream); }
+
+.horizon path + path { stroke: var(--sun); stroke-opacity: 0.9; }
+
+.game-hero .crumbs-row { position: relative; z-index: 2; padding-top: 30px; }
+
+.game-hero .crumbs { margin: 0; color: var(--on-meadow); }
+
+.game-hero .crumbs a { color: var(--butter); }
+
+.game-hero .crumbs a:hover { color: #fff; }
+
+.game-hero .hero-inner { margin-block: auto; padding-top: 12px; }
+
+.game-hero h1 { max-width: 12ch; margin-bottom: 0.4rem; }
+
+.feature { position: relative; padding: 28px 0 72px; }
+
+.feature-after-hero { padding: 8px 0 24px; }
+
+.feature-after-hero .feature-body { max-width: var(--measure); }
+
+.feature-page { padding-top: 12px; }
+
+/* Parental gate --------------------------------------------------------- */
+
+.gate[hidden] { display: none !important; }
+
+.gate { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 20px; }
+
+.gate-backdrop { position: absolute; inset: 0; background: rgba(58, 40, 51, 0.55); }
+
+.gate-panel {
+  position: relative;
+  width: min(100%, 460px);
+  max-height: calc(100vh - 40px);
+  overflow: auto;
+  padding: 30px 28px 26px;
+  background: var(--butter-soft);
+  border-radius: 46px 38px 50px 36px / 40px 48px 38px 46px;
+  box-shadow: 0 6px 0 var(--sun), 0 24px 60px rgba(58, 40, 51, 0.3);
+}
+
+.gate-title { font-family: var(--story); font-weight: 650; font-size: 1.75rem; line-height: 1.15; margin: 0 0 0.5rem; }
+
+.gate-form label { display: flex; align-items: center; min-height: 44px; margin-bottom: 4px; font-family: var(--label); font-weight: 800; font-size: 1.3rem; line-height: 1.2; }
+
+.gate-form input {
+  width: 100%;
+  min-height: 54px;
+  padding: 8px 16px;
+  border: 3px solid var(--ink-soft);
+  border-radius: 22px 18px 24px 16px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+}
+
+.gate-form input:focus-visible { outline: 3px solid var(--teal-ink); outline-offset: 2px; border-color: var(--ink); }
+
+.gate-error { margin: 8px 0 0; color: var(--coral-ink); font-weight: 700; }
+
+.gate-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 20px; }
+
+body.gate-open { overflow: hidden; }
+
+/* Footer: an evening meadow --------------------------------------------- */
+
+.site-footer { position: relative; isolation: isolate; margin-top: 8rem; background: var(--meadow); color: var(--on-meadow); }
+
+.footer-rise { position: absolute; left: 0; bottom: calc(100% - 1px); width: 100%; height: 56px; color: var(--meadow); }
+
+/* A second, lighter hill rolls in behind the first. */
+.site-footer::before,
+.site-footer::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  bottom: 100%;
+  height: 86px;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  background: var(--meadow-back);
+}
+
+.site-footer::before { left: -8%; width: 52%; }
+
+.site-footer::after { right: -10%; width: 42%; height: 74px; background: #2a9184; }
+
+/* Fireflies over the meadow. The layer covers only empty space (lower right; on
+   phones the bottom padding), so it never sits under footer text or the Rosie head. */
+.footer-stars { inset: auto 0 0 auto; width: 32%; height: 55%; }
+
+.footer-stars .star { opacity: 0.75; }
+
+.f1 { left: 12%; top: 35%; }
+.f2 { left: 50%; top: 50%; }
+.f3 { left: 81%; top: 27%; }
+.f4 { left: 31%; top: 76%; }
+.f5 { left: 84%; top: 75%; }
+
+.footer-inner { position: relative; z-index: 1; display: grid; gap: 22px; padding: 30px 0 44px; }
+
+.footer-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; }
+
+.footer-brand { display: flex; align-items: center; gap: 14px; }
+
+.footer-icon { width: 64px; height: 64px; transform: rotate(-6deg); }
+
+.footer-name { margin: 0; font-family: var(--story); font-weight: 650; font-size: 1.6rem; line-height: 1.1; color: var(--butter); }
+
+.footer-tagline { margin: 0; color: var(--on-meadow); }
+
+.footer-links { display: flex; flex-wrap: wrap; gap: 0 6px; margin: 0; padding: 0; list-style: none; }
+
+.footer-links a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 10px; font-family: var(--label); font-weight: 800; font-size: 1.08rem; }
+
+.site-footer a { color: #fff; text-decoration-color: rgba(255, 243, 214, 0.5); }
+
+.site-footer a:hover { color: var(--butter); text-decoration-color: currentColor; text-decoration-style: wavy; }
+
+.site-footer :focus-visible { outline-color: var(--sun); }
+
+.footer-notes {
+  display: grid;
+  gap: 4px;
+  padding-top: 20px;
+  background: radial-gradient(circle, rgba(255, 243, 214, 0.38) 1.6px, transparent 2.1px) 0 0 / 13px 6px repeat-x;
+}
+
+.footer-notes p { margin: 0; }
+
+.footer-notes a { display: inline-flex; align-items: center; min-height: 44px; }
+
+.footer-privacy { font-weight: 700; }
+
+.fine { font-size: 0.95rem; color: var(--on-meadow); }
+
+/* Narrower desktops ----------------------------------------------------- */
+
+@media (max-width: 1199px) {
+  .home-hero-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 440px); min-height: 580px; }
+
+  .hero-astro { width: 440px; }
+
+  .hs7 { left: 1%; }
+  .hs10 { left: 1%; }
+  .hs9, .hs11 { display: none; }
+  .hs14 { left: calc(50% + 250px); }
+
+  .fb3, .fb5 { display: none; }
+  .fb6 { left: 1%; }
+}
+
+/* Tablets: the hero stacks, copy first, Astro on his hill below. */
 @media (max-width: 960px) {
+  .home-hero { --hills-h: 130px; }
+
+  .home-hero-inner { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-top: 24px; text-align: center; }
+
+  .home-hero .hero-copy { padding-bottom: 0; }
+
+  .home-hero h1,
+  .home-hero .lede { margin-inline: auto; }
+
+  .home-hero .cta-row { justify-content: center; }
+
+  .hero-stage { justify-self: center; margin-bottom: 40px; }
+
+  .hero-astro { width: 420px; }
+
+  .hero-sky .star,
+  .hero-sky .doodle { display: none; }
+
+  .hero-sky :is(.hs1, .hs2, .hs3, .hs4, .hs6, .hs9, .hs12, .hs15, .hs16, .hs17) { display: block; }
+
+  .hs1 { width: 130px; height: 130px; left: calc(100% - 84px); top: 70px; }
+  .hs2 { left: 3%; top: auto; bottom: 330px; }
+  .hs3 { left: auto; right: 4%; top: auto; bottom: 200px; }
+  .hs4 { left: 10%; top: auto; bottom: 450px; }
+  .hs6 { left: 12%; top: auto; bottom: 230px; }
+  .hs9 { left: auto; right: 10%; top: auto; bottom: 400px; }
+  .hs12 { left: auto; right: 14%; top: auto; bottom: 470px; }
+  .hs15 { left: 90%; bottom: 78px; }
+  .hs16 { left: 84%; bottom: 84px; }
+  .hs17 { left: 6%; bottom: 40px; }
+
+  /* The game page band: the art sits above the centred text and fades into the night. */
   .hero { display: block; min-height: 0; }
 
   .hero-inner { padding-top: 20px; text-align: center; }
@@ -447,353 +1162,29 @@ a:hover { text-decoration-thickness: 2px; }
     right: auto;
     width: 100%;
     height: min(75vw, 560px);
-    -webkit-mask-image: linear-gradient(180deg, #000 80%, transparent);
-    mask-image: linear-gradient(180deg, #000 80%, transparent);
+    -webkit-mask-image: linear-gradient(180deg, transparent, #000 10%, #000 80%, transparent);
+    mask-image: linear-gradient(180deg, transparent, #000 10%, #000 80%, transparent);
   }
 
-  .hero.has-art .starfield { top: min(75vw, 560px); }
-
   .hero.has-art .hero-inner { padding-top: 4px; }
+
+  .game-hero .crumbs-row { padding-top: 34px; }
 }
-
-/* Game page hero band: breadcrumb on top, title and tagline beside the art. */
-.game-hero .crumbs-row { position: relative; }
-
-.game-hero .crumbs { margin: 0; padding-top: 12px; color: var(--on-space); }
-
-.game-hero .crumbs a { color: #fff; }
-
-.game-hero .hero-inner { margin-block: auto; padding-top: 12px; }
-
-.game-hero h1 { max-width: 12ch; margin-bottom: 0.9rem; }
-
-.game-hero .feature-tagline { color: var(--on-space); }
-
-.feature-after-hero { padding: 4px 0 64px; }
-
-.feature-after-hero .feature-body { max-width: var(--measure); }
-
-.horizon { position: absolute; z-index: 0; left: 0; bottom: -1px; width: 100%; height: var(--horizon-h, clamp(36px, 6.5vw, 96px)); color: var(--band); }
-
-/* Game feature: text-led, on the soft planet band ----------------------- */
-
-.feature { background: var(--band); padding: 28px 0 72px; }
-
-.feature-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-  gap: 24px 64px;
-  align-items: center;
-}
-
-.feature-art { width: min(100%, 460px); margin-bottom: 20px; }
-
-/* A game icon (games.json art.icon) above the game title. */
-.game-icon { width: 72px; margin-bottom: 16px; }
-
-.feature-title { font-size: clamp(2.6rem, 3.8vw + 1rem, 4.4rem); margin-bottom: 0.9rem; }
-
-.feature-title a { color: var(--ink); text-decoration: none; }
-
-.feature-title a:hover { text-decoration: underline; text-decoration-thickness: 3px; }
-
-.accent-title::after {
-  content: "";
-  display: block;
-  width: 88px;
-  height: 6px;
-  margin-top: 14px;
-  border-radius: 3px;
-  background: var(--accent, var(--lavender));
-}
-
-.feature-tagline { font-family: var(--display); font-weight: 800; font-size: 1.45rem; line-height: 1.3; max-width: 24ch; margin: 0; }
-
-.feature-body > p:first-child { font-size: 1.15rem; }
-
-.meta { font-weight: 700; color: var(--muted); margin: 0; }
-
-/* The one status tag: a live game with nothing to play yet (no play_url, no store link). */
-.status-soon {
-  display: inline-block;
-  margin-right: 0.35em;
-  padding: 0.1em 0.7em;
-  border-radius: 999px;
-  background: var(--peach);
-  color: var(--ink);
-  font-weight: 800;
-  white-space: nowrap;
-}
-
-.size-note, .store-line { margin: 1rem 0 0; color: var(--muted); }
-
-.feature .cta-row + .size-note { margin-top: 1.1rem; }
-
-.feature-page { padding-top: 12px; }
-
-.crumbs { margin: 0 0 28px; font-size: 0.95rem; color: var(--muted); }
-
-.crumbs a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; }
-
-.store-link { display: inline-flex; align-items: center; min-height: 44px; }
-
-/* Facts, lists, columns ------------------------------------------------- */
-
-/* ICON-SET sticker icons sit beside their text, unboxed. */
-.icon { width: 56px; height: 56px; flex: none; }
-
-.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 40px; margin-top: 2rem; }
-
-.fact,
-.split-item { display: flex; align-items: flex-start; gap: 16px; }
-
-/* Centre the first line of the heading on the icon. With no icon, there is no offset. */
-.fact .icon + div h3 { margin-top: 13px; }
-
-.fact p { margin: 0; max-width: 34ch; }
-
-/* Meet Rosie: below the fold, away from the hero art. Rosie stands on the page
-   beside her text (above it, centred, on phones), with no box, panel, or stars.
-   Her height and the head size match MEET_ROSIE_* in render-site.mjs. */
-.meet-rosie { display: flex; align-items: center; justify-content: center; gap: 48px; }
-
-.meet-rosie-art { flex: none; }
-
-.meet-rosie-art img { width: auto; height: 300px; }
-
-.meet-rosie-head { width: 128px; height: 128px; flex: none; }
-
-.meet-rosie-copy h2 { margin-bottom: 0.5rem; }
-
-.meet-rosie-copy .lede { margin-bottom: 0.4rem; }
-
-.meet-rosie-copy p:last-child { margin: 0; }
-
-.plays { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 56px; }
-
-.plays li { display: flex; align-items: flex-start; gap: 16px; max-width: 46ch; }
-
-.plays .icon + span { padding-top: 13px; }
-
-.split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 64px; }
-
-.split-item { max-width: 52ch; }
-
-.split h2 { font-size: clamp(1.6rem, 1.2vw + 1rem, 2.1rem); }
-
-.split .icon + div h2 { margin-top: 10px; }
-
-.screens {
-  list-style: none;
-  padding: 0 0 8px;
-  margin: 1.5rem 0 0;
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: min(82%, 400px);
-  gap: 20px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-}
-
-.screens li { scroll-snap-align: start; }
-
-.screens img { width: 100%; border: 3px solid var(--ink); border-radius: 22px; }
-
-/* Games index ----------------------------------------------------------- */
-
-.game-rows { margin-top: 2.5rem; border-top: 2px solid var(--lavender); }
-
-.game-row { padding: 36px 0; border-bottom: 2px solid var(--lavender); }
-
-.game-row.has-art { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 48px; align-items: center; }
-
-.game-row-art img { width: 100%; }
-
-/* A hero scene in a games index row, cropped to 4:3 around its subject. */
-.game-row-art.scene img { aspect-ratio: 4 / 3; object-fit: cover; object-position: 100% 50%; border: 3px solid var(--ink); border-radius: 22px; }
-
-.game-row h2 a { color: var(--ink); text-decoration: none; }
-
-.game-row h2 a:hover { text-decoration: underline; }
-
-.game-row .feature-tagline { margin-bottom: 0.6rem; }
-
-.game-row-text > p:last-child { margin: 0.4rem 0 0; }
-
-/* About, support, privacy, 404 ------------------------------------------ */
-
-.about { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 32px 64px; align-items: center; }
-
-.about-rosie img { width: min(300px, 60vw); }
-
-.about-scene { width: 100%; }
-
-.title-row { display: flex; align-items: center; gap: 16px; margin-bottom: 1rem; }
-
-.title-row h1 { margin: 0; }
-
-.title-icon { width: 88px; height: 88px; flex: none; }
-
-.support .contact { max-width: var(--measure); }
-
-.support .contact .btn { margin-top: 0.2rem; }
-
-.faq-title { margin-top: 3.5rem; }
-
-.faq { max-width: var(--measure); margin-top: 1rem; border-top: 2px solid var(--lavender); }
-
-.faq details { border-bottom: 2px solid var(--lavender); }
-
-.faq summary {
-  position: relative;
-  display: flex;
-  align-items: center;
-  min-height: 60px;
-  padding: 12px 44px 12px 0;
-  list-style: none;
-  font-family: var(--display);
-  font-weight: 800;
-  font-size: 1.25rem;
-  line-height: 1.25;
-  cursor: pointer;
-}
-
-.faq summary::-webkit-details-marker { display: none; }
-
-.faq summary::after {
-  content: "";
-  position: absolute;
-  right: 10px;
-  top: 50%;
-  width: 0.5em;
-  height: 0.5em;
-  border-right: 3px solid var(--berry);
-  border-bottom: 3px solid var(--berry);
-  transform: translateY(-70%) rotate(45deg);
-  transition: transform 0.2s ease;
-}
-
-.faq details[open] summary::after { transform: translateY(-20%) rotate(-135deg); }
-
-.faq details p { margin: 0 0 1rem; }
-
-.faq details p:last-child { margin-bottom: 1.4rem; }
-
-.effective { color: var(--muted); }
-
-.intro { font-size: 1.2rem; }
-
-.toc { margin: 2rem 0 0.5rem; }
-
-.toc h2 { font-size: 1.35rem; }
-
-.toc ol { margin: 0; padding-left: 1.7em; columns: 2; column-gap: 48px; }
-
-.toc li { break-inside: avoid; }
-
-.toc a { display: flex; align-items: center; min-height: 44px; padding: 4px 0; line-height: 1.3; }
-
-.prose h2 { margin-top: 2.4rem; }
-
-.lost { text-align: center; }
-
-.lost-rosie { width: min(240px, 56vw); margin: 0 auto 1rem; }
-
-.lost .lede { margin-inline: auto; }
-
-.lost-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 32px; }
-
-/* Parental gate --------------------------------------------------------- */
-
-.gate[hidden] { display: none !important; }
-
-.gate { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 20px; }
-
-.gate-backdrop { position: absolute; inset: 0; background: rgba(36, 27, 69, 0.62); }
-
-.gate-panel {
-  position: relative;
-  width: min(100%, 440px);
-  max-height: calc(100vh - 40px);
-  overflow: auto;
-  padding: 24px 22px 22px;
-  background: #fff;
-  border: 3px solid var(--ink);
-  border-radius: 28px;
-}
-
-.gate-title { font-family: var(--display); font-weight: 800; font-size: 1.7rem; line-height: 1.15; margin: 0 0 0.5rem; }
-
-.gate-form label { display: flex; align-items: center; min-height: 44px; margin-bottom: 4px; font-family: var(--display); font-weight: 800; font-size: 1.3rem; line-height: 1.2; }
-
-.gate-form input {
-  width: 100%;
-  min-height: 52px;
-  padding: 8px 14px;
-  border: 3px solid var(--ink);
-  border-radius: 14px;
-  background: var(--page);
-  color: var(--ink);
-  font: inherit;
-}
-
-.gate-error { margin: 8px 0 0; color: var(--berry); font-weight: 700; }
-
-.gate-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 18px; }
-
-body.gate-open { overflow: hidden; }
-
-/* Footer ---------------------------------------------------------------- */
-
-.site-footer { position: relative; isolation: isolate; margin-top: 7rem; background: var(--space); color: var(--page); }
-
-.footer-rise { position: absolute; left: 0; bottom: calc(100% - 1px); width: 100%; height: 40px; color: var(--space); }
-
-.footer-inner { display: grid; gap: 22px; padding: 36px 0 44px; }
-
-.footer-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; }
-
-.footer-brand { display: flex; align-items: center; gap: 14px; }
-
-.footer-icon { width: 64px; height: 64px; }
-
-.footer-name { margin: 0; font-family: var(--display); font-weight: 800; font-size: 1.5rem; line-height: 1.1; color: var(--butter); }
-
-.footer-tagline { margin: 0; color: var(--on-space); }
-
-.footer-links { display: flex; flex-wrap: wrap; gap: 0 6px; margin: 0; padding: 0; list-style: none; }
-
-.footer-links a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 10px; }
-
-.site-footer a { color: #fff; }
-
-.site-footer :focus-visible { outline-color: var(--butter); }
-
-.footer-notes { display: grid; gap: 4px; padding-top: 18px; border-top: 1px solid rgba(228, 219, 255, 0.22); }
-
-.footer-notes p { margin: 0; }
-
-.footer-notes a { display: inline-flex; align-items: center; min-height: 44px; }
-
-.footer-privacy { font-weight: 700; }
-
-.nowrap { white-space: nowrap; }
-
-.fine { font-size: 0.95rem; color: var(--on-space); }
 
 /* Phones ---------------------------------------------------------------- */
 
 @media (max-width: 760px) {
-  .section { margin-top: 3.5rem; }
+  .section { margin-top: 3.75rem; }
 
-  .header-inner { min-height: 68px; }
+  .header-inner { min-height: 72px; }
 
   .brand-icon { width: 44px; height: 44px; }
 
-  .brand-name { font-size: 1.3rem; }
+  .brand-name { font-size: 1.32rem; }
 
   .nav-toggle { display: inline-flex; }
 
+  /* The open menu: a cream sheet with a scalloped hem. */
   .nav-links {
     display: none;
     position: absolute;
@@ -803,18 +1194,60 @@ body.gate-open { overflow: hidden; }
     flex-direction: column;
     align-items: stretch;
     gap: 0;
-    padding: 4px 16px 16px;
-    background: var(--page);
-    box-shadow: 0 18px 24px rgba(43, 30, 74, 0.12);
+    padding: 4px 24px 10px;
+    background: var(--cream);
+    filter: drop-shadow(0 10px 12px rgba(58, 40, 51, 0.14));
+  }
+
+  .nav-links::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    height: 18px;
+    background: radial-gradient(circle at 50% 0, var(--cream) 17px, transparent 18px) 50% 0 / 36px 18px repeat-x;
   }
 
   .nav-check:checked ~ .nav-links { display: flex; }
 
-  .nav-links a { min-height: 52px; padding: 0 4px; font-size: 1.15rem; }
+  .nav-links a { min-height: 54px; padding: 0 4px; font-size: 1.25rem; }
 
-  .hero-copy { padding-bottom: 64px; }
+  .nav-links a[aria-current="page"] { text-underline-offset: 7px; }
+
+  .home-hero { --hills-h: 100px; --under-header: 72px; }
+
+  .home-hero h1 { max-width: 10.5ch; }
+
+  .hero-stage { margin-bottom: 26px; }
+
+  .hero-astro { width: min(78vw, 340px); }
+
+  .hs1 { width: 104px; height: 104px; left: calc(100% - 62px); top: 84px; }
+  .hs2 { width: 110px; height: 58px; left: -36px; bottom: 260px; }
+  .hs3 { width: 80px; height: 44px; right: -18px; bottom: 150px; }
+  .hs4 { left: 8%; bottom: 360px; }
+  .hs6 { left: 6%; bottom: 140px; }
+  .hs9 { right: 8%; bottom: 330px; }
+  .hs12 { right: 6%; bottom: 382px; width: 26px; height: 24px; }
+  .hs15 { left: 88%; bottom: 52px; width: 32px; height: 53px; }
+  .hs16 { left: 78%; bottom: 58px; width: 46px; height: 20px; }
+  .hs17 { left: 4%; bottom: 26px; width: 46px; height: 20px; }
+
+  .feature-band { padding: 16px 0 76px; }
+
+  .wave { height: 44px; }
+
+  .feature-band + .section { margin-top: calc(3.75rem + 24px); }
+
+  .fb1 { width: 180px; height: 68px; left: 12px; top: calc(100% - 80px); }
+  .fb2 { width: 44px; height: 44px; left: 166px; top: calc(100% - 82px); }
+  .fb4 { left: auto; right: 10%; top: 24px; }
+  .fb6 { left: auto; right: 4%; top: 64px; }
 
   .feature { padding: 16px 0 56px; }
+
+  .feature-after-hero { padding: 4px 0 8px; }
 
   .feature-page { padding-top: 4px; }
 
@@ -825,37 +1258,105 @@ body.gate-open { overflow: hidden; }
   .game-row.has-art,
   .about { grid-template-columns: minmax(0, 1fr); }
 
-  .feature-grid { gap: 20px; }
+  .feature-grid { gap: 14px; }
 
-  .feature-tagline { font-size: 1.3rem; }
+  .feature-tagline { font-size: 1.32rem; }
 
-  .facts { gap: 28px; }
+  .facts { gap: 30px; }
 
-  .icon { width: 48px; height: 48px; }
+  .icon { width: 56px; height: 56px; padding: 5px; }
 
   .fact,
   .split-item,
   .plays li { gap: 14px; }
 
-  .fact .icon + div h3 { margin-top: 10px; }
+  .fact .icon + div h3 { margin-top: 12px; }
 
-  .plays .icon + span { padding-top: 9px; }
+  .plays .icon + span { padding-top: 12px; }
 
-  .split .icon + div h2 { margin-top: 6px; }
+  .split .icon + div h2 { margin-top: 8px; }
 
-  .about-rosie img { width: min(220px, 56vw); margin-inline: auto; }
-
-  .title-icon { width: 64px; height: 64px; }
-
-  .toc ol { columns: 1; }
-
-  .meet-rosie { flex-direction: column; gap: 8px; text-align: center; }
+  .meet-rosie { flex-direction: column; gap: 6px; text-align: center; }
 
   .meet-rosie-art img { height: 220px; }
 
   .meet-rosie-copy .lede { margin-inline: auto; }
 
-  .footer-rise { height: 24px; }
+  .rosie-stage { padding: 10px 34px 22px; }
+
+  .rosie-stage::before { width: 230px; height: 230px; }
+
+  .rosie-stage::after { width: 240px; height: 46px; bottom: 8px; }
+
+  .mr1 { right: 12px; top: 24px; }
+  .mr7 { top: 100px; }
+  .mr4 { left: 14px; bottom: 16px; width: 32px; height: 53px; }
+  .mr8 { right: 8px; bottom: 16px; }
+
+  .game-row-art.stand { padding: 0 6px 26px; }
+
+  .game-row-art .row-astro { width: min(78vw, 340px); }
+
+  .about { gap: 8px; }
+
+  .about-rosie { justify-self: center; padding: 16px 36px 30px; }
+
+  .about-rosie::before { width: 250px; height: 250px; }
+
+  .about-rosie::after { width: 250px; height: 50px; bottom: 12px; }
+
+  .about-rosie img { width: min(240px, 60vw); margin-inline: auto; }
+
+  .ab7 { top: 110px; }
+
+  .title-icon { width: 64px; height: 64px; }
+
+  .toc ol { columns: 1; }
+
+  .top-sky { height: 120px; }
+
+  .ts1 { right: -24px; top: 4px; width: 80px; height: 44px; }
+  .ts2, .ts3, .ts4 { display: none; }
+
+  .games-top .ts5 { right: -30px; top: -10px; width: 76px; height: 76px; }
+
+  .games-top .ts1 { right: 18%; top: 26px; }
+
+  .games-top .ts2 { display: block; right: 42%; top: 8px; }
+
+  .ls1 { left: -40px; top: 10px; width: 120px; height: 63px; }
+  .ls2 { left: auto; right: -30px; top: 30px; }
+  .ls3 { left: auto; right: 6%; top: 210px; }
+  .ls4 { left: 30%; top: 0; }
+  .ls5 { left: 10%; top: 190px; }
+  .ls6 { display: none; }
+  .ls7 { left: 6%; top: 250px; }
+  .ls8 { left: auto; right: 16%; top: 150px; }
+
+  .hero::before {
+    height: 26px;
+    background:
+      radial-gradient(circle at 50% 0, var(--cream) 16px, transparent 17px) 0 0 / 56px 26px repeat-x,
+      radial-gradient(circle at 50% 0, var(--cream) 11px, transparent 12px) 28px 0 / 56px 26px repeat-x;
+  }
+
+  .hero-copy { padding-bottom: 64px; }
+
+  .site-footer { margin-top: 6.5rem; }
+
+  .footer-rise { height: 32px; }
+
+  .site-footer::before { height: 52px; width: 64%; }
+
+  .site-footer::after { height: 44px; width: 52%; }
+
+  .footer-stars { width: 55%; height: 40px; }
+
+  .f2, .f5 { display: none; }
+
+  .f1 { left: 20%; top: 25%; }
+  .f3 { left: 56%; top: 10%; }
+  .f4 { left: 86%; top: 40%; }
 }
 
 @media (min-width: 761px) {
@@ -867,28 +1368,37 @@ body.gate-open { overflow: hidden; }
   .wrap { width: min(var(--wrap), calc(100% - 64px)); }
 }
 
+/* Reduced motion: nothing drifts, rocks, bobs, or floats, and hovers do not move. */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 
-  .star { animation: none; }
-
-  .btn,
-  .faq summary::after { transition: none; }
+  *,
+  *::before,
+  *::after { animation: none !important; transition: none !important; }
 
   .btn:hover,
   .btn:active { transform: none; }
 }
 
 @media (forced-colors: active) {
-  .btn { border-color: ButtonText; box-shadow: none; }
+  .btn,
+  .nav-toggle,
+  .status-soon { border: 2px solid ButtonText; box-shadow: none; }
 
-  .accent-title::after { background: CanvasText; }
+  .accent-title::after { border-color: CanvasText; }
+
+  .icon { background: none; }
+
+  .faq summary::before,
+  .faq summary::after { background: CanvasText; }
 }
 
 @media print {
-  .site-header, .skip, .gate, .hero-art, .starfield, .footer-stars, .horizon, .footer-rise { display: none !important; }
+  .site-header, .skip, .gate, .hero-art, .hero-sky, .band-sky, .rosie-sky, .row-sky, .top-sky, .lost-sky, .footer-stars, .horizon, .hills, .wave, .footer-rise { display: none !important; }
 
-  .hero, .site-footer { background: #fff; color: #000; }
+  body, .hero, .band, .site-footer { background: #fff; color: #000; }
+
+  .site-footer::before, .site-footer::after, .hero::before, .rosie-stage::before, .rosie-stage::after { display: none; }
 
   .btn { box-shadow: none; }
 }
