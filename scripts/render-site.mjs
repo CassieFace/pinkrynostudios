@@ -139,29 +139,17 @@ const DOODLE_SIZES = {
    are the .<prefix>1, .<prefix>2, ... rules in site.css (the CSP forbids style
    attributes), and they keep clear of the text and the characters at every width. */
 
-// Home hero sky, behind the hills: the sun, clouds, birds, and a few sparkles.
+// Home hero sky above the hills, around the headline: the sun, a cloud, birds, and a few
+// sparkles. It stays put; the clouds over the hills pan with the landscape.
 const HERO_SKY = [
   ["sun", "near"],
   ["cloud", "far"],
-  ["cloud-sm", "mid"],
   ["bird", "mid"],
   ["bird", "far"],
   ["twinkle-4pt-md", "mid"],
   ["twinkle-4pt-sm", "mid"],
   ["dot-md", "far"],
-  ["dot-lg", "mid"],
-  ["heart", "mid"],
-  ["cloud-sm", "far"],
-  ["dot-sm", "far"]
-];
-
-// Home hero ground, in front of the front hill: flowers and grass by Rosie and the pond.
-const GROUND_DECOR = [
-  ["flower", "near"],
-  ["tuft", "near"],
-  ["tuft", "near"],
-  ["flower", "near"],
-  ["tuft", "near"]
+  ["dot-lg", "mid"]
 ];
 
 /* A theme's decor list is its world sky, drawn in the game page's sky band:
@@ -266,15 +254,8 @@ ${indent}</div>`;
 const FOOTER_RISE = `<svg class="footer-rise" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path fill="currentColor" d="M0 48V34C300 6 1140 6 1440 34v14Z"/></svg>`;
 
 /* Soft, hand-drawn edges for the cream pages. Each fills with currentColor or a
-   class, so site.css colours it. The home hero's rolling hills come in three
-   depths: two far hills, each game stop's own hilltop (drawn by site.css under
-   the stop), and the butter front hill that runs on into the game band, with a
-   dotted trail along it. Each
-   stretches to the screen width at a fixed height, so a crest at a given share
-   of the width is always at the same height. */
-const FAR_HILL_BACK = `<svg class="far-hill far-back" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path fill="currentColor" d="M0 320V150C120 120 250 104 400 128C560 154 660 196 820 176C980 156 1060 92 1210 84C1310 79 1390 96 1440 110V320Z"/></svg>`;
-const FAR_HILL_FRONT = `<svg class="far-hill far-front" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path fill="currentColor" d="M0 320V214C150 184 300 176 460 200C600 222 700 246 860 232C1020 218 1160 170 1300 168C1370 167 1420 176 1440 182V320Z"/></svg>`;
-const FRONT_HILL = `<svg class="front-hill" viewBox="0 0 1440 180" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path fill="currentColor" d="M0 180V70C150 44 330 40 520 62C720 86 900 100 1100 84C1260 72 1370 62 1440 64V180Z"/><path class="front-trail" fill="none" vector-effect="non-scaling-stroke" d="M120 132C300 118 420 146 600 136S900 112 1080 120S1320 128 1440 116"/></svg>`;
+   class, so site.css colours it. The home landscape's hills are drawn by ridge()
+   to its length (see homeLand). */
 const WAVE_DOWN = `<svg class="wave wave-down" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path fill="currentColor" d="M0 0H1440V30C1310 52 1170 62 1010 46C850 30 720 16 560 34C410 51 250 60 120 48C70 44 30 38 0 32Z"/></svg>`;
 
 /* A game world's hills, under its sky band: the theme's far and near hill
@@ -284,11 +265,11 @@ const WORLD_HILLS = `<svg class="world-hills" viewBox="0 0 1440 160" preserveAsp
 
 /* The home page's "coming soon" friends (site.json homeFriends): unnamed, drawn
    in the explorers' sticker style (plum ink line, cream die-cut edge). The
-   .edge group repeats each outer shape in cream under the drawing. Decorative.
-   "hill" is a little giraffe peeking over the front hill from behind it; "pond"
-   is a fish peeking out of a pond on the front hill. */
+   .edge group repeats each outer shape in cream under the drawing. Each stands
+   on the home landscape as a character button, whose text names it. "hill" is
+   a little giraffe peeking over a hill; "pond" is a fish peeking out of a pond. */
 const INK = "#3A2833";
-const FRIEND_HILL = `<div class="friend friend-hill" aria-hidden="true">
+const FRIEND_HILL = `<span class="friend friend-hill" aria-hidden="true">
       <svg viewBox="0 0 120 160" width="120" height="160" focusable="false">
         <g class="edge" fill="#FFF8EA" stroke="#FFF8EA" stroke-width="10" stroke-linejoin="round">
           <path d="M44 80C42 110 40 136 38 162H82C80 136 78 110 76 80Z"/>
@@ -322,8 +303,8 @@ const FRIEND_HILL = `<div class="friend friend-hill" aria-hidden="true">
           <ellipse fill="#FF9F8A" stroke="none" opacity="0.75" cx="85" cy="70" rx="6" ry="3.6"/>
         </g>
       </svg>
-    </div>`;
-const FRIEND_POND = `<div class="friend friend-pond" aria-hidden="true">
+    </span>`;
+const FRIEND_POND = `<span class="friend friend-pond" aria-hidden="true">
       <svg viewBox="0 0 220 124" width="220" height="124" focusable="false">
         <defs><clipPath id="pond-fish-clip"><path d="M0 0H220V88C190 92 150 94 110 94S30 92 0 88Z"/></clipPath></defs>
         <ellipse fill="#FFF8EA" stroke="#FFF8EA" stroke-width="10" cx="110" cy="88" rx="101" ry="29"/>
@@ -353,8 +334,40 @@ const FRIEND_POND = `<div class="friend friend-pond" aria-hidden="true">
         <g stroke="${INK}" stroke-width="2.6"><circle fill="#E9FAFB" cx="150" cy="50" r="5"/><circle fill="#E9FAFB" cx="160" cy="36" r="3.2"/></g>
         <g stroke="${INK}" stroke-width="3" stroke-linejoin="round"><path fill="#FFF8EA" stroke="#FFF8EA" stroke-width="9" d="M30 92C30 84 44 80 56 82S72 92 60 96 30 100 30 92Z"/><path fill="#6CC59A" d="M30 92C30 84 44 80 56 82L48 90 64 88C68 94 58 97 50 97S30 98 30 92Z"/></g>
       </svg>
-    </div>`;
-const FRIENDS = { hill: FRIEND_HILL, pond: FRIEND_POND };
+    </span>`;
+// Each friend's drawing, its button text, what the live region says when the
+// camera arrives, and the little sign that pops up (no names, no promises).
+const FRIENDS = {
+  hill: { picture: FRIEND_HILL, label: "Walk to the giraffe peeking over the hill", say: "You walked to the giraffe. It is just peeking over the hill.", sign: "Peekaboo!" },
+  pond: { picture: FRIEND_POND, label: "Walk to the fish peeking out of the pond", say: "You walked to the fish. It is just peeking out of the pond.", sign: "Blub blub!" }
+};
+
+/* One rolling ridge for a home hills layer, as an SVG path in a viewBox `width`
+   units wide and `height` tall: rounded humps about `every` units apart, crests
+   between y = high and y = low, meeting in valleys near y = valley. The humps
+   vary in a fixed pattern (seed), so the same data always draws the same hills. */
+function ridge(width, height, every, high, low, valley, seed) {
+  const pick = (i, k) => ((i * 7 + seed * 5 + k * 3) % 5) / 4;
+  let x = 0;
+  let i = 0;
+  let d = `M0 ${height}V${valley}`;
+  while (x < width - 1) {
+    const step = Math.min(width - x, Math.round(every * (0.75 + 0.5 * pick(i, 1))));
+    const top = Math.round(high + (low - high) * pick(i, 2));
+    const end = x + step >= width - 1 ? valley : Math.round(valley - (valley - low) * 0.35 * pick(i, 3));
+    d += `C${x + Math.round(step * 0.3)} ${top} ${x + Math.round(step * 0.7)} ${top} ${x + step} ${end}`;
+    x += step;
+    i++;
+  }
+  return d + `V${height}Z`;
+}
+
+// A gentle wavy line along the home ground for the dotted trail, in the same viewBox units.
+function trailPath(width, y, every) {
+  let d = `M0 ${y}`;
+  for (let x = 0, i = 0; x < width; x += every, i++) d += `Q${x + every / 2} ${y + (i % 2 ? 9 : -9)} ${x + every} ${y}`;
+  return d;
+}
 
 function esc(value) {
   return String(value)
@@ -1126,25 +1139,28 @@ function scenePicture(pic, { cls = "", alt = "", sizes, lazy = false, priority =
     </picture>`;
 }
 
-// Rosie's height on the home hills (desktop and phones). Keep in step with
-// .home-rosie img in site.css. The head's size in the Meet Rosie line below.
-const HOME_ROSIE_HEIGHT = 250;
-const HOME_ROSIE_PHONE_HEIGHT = 150;
+// Rosie's height on the home landscape (desktop and phones). Keep in step with
+// --rosie-h in site.css (.land). The head's size in the Meet Rosie line below.
+const HOME_ROSIE_HEIGHT = 220;
+const HOME_ROSIE_PHONE_HEIGHT = 140;
 const MEET_ROSIE_HEAD = 128;
 
 // Rosie is never drawn larger than her file at 1x, so a new set that is too small stops the build.
 function coversHeight(height, needed, label) {
-  must(height >= needed, `${label} is ${height} px tall, but the home hills draw it ${needed} px tall. Export it at least ${needed} px tall.`);
+  must(height >= needed, `${label} is ${height} px tall, but the home landscape draws it ${needed} px tall. Export it at least ${needed} px tall.`);
 }
 
-/* Rosie on the home hills, at the start of the trail: art.rosie.animated, else
-   art.rosie.static, else nothing (the hills then hold the game stops alone).
-   The animated slot renders only its stills (srcset of stillSmall and still, so
-   she is sharp at 1x and 2x). That is the first load, and the whole picture
-   without JavaScript or under reduced motion. The wave files sit only in
-   data-wave-srcset, which mirrors the still srcset 1:1 (the same widths in the
-   same order, under the same sizes), so the wave is never smaller than the still
-   the browser chose. ROSIE_WAVE_SCRIPT swaps it in once the page has loaded. */
+/* Rosie at the start of the home landscape: art.rosie.animated, else
+   art.rosie.static, else nothing (the landscape then starts at the first game
+   stop). She stands inside her character button, whose text names her, so her
+   picture's alt is empty there. The animated slot renders only its stills
+   (srcset of stillSmall and still, so she is sharp at 1x and 2x). That is the
+   first load, and the whole picture without JavaScript or under reduced motion.
+   The wave files sit only in data-wave-srcset, which mirrors the still srcset
+   1:1 (the same widths in the same order, under the same sizes), so the wave is
+   never smaller than the still the browser chose. ROSIE_WAVE_SCRIPT swaps it in
+   once the page has loaded. Her still is the page's largest picture, so it
+   loads first. */
 function homeRosieArt() {
   const anim = art.rosieAnimated;
   if (anim) {
@@ -1155,21 +1171,19 @@ function homeRosieArt() {
     const at = (height) => Math.round((height * anim.large.width) / anim.large.height);
     const sizes = `${PHONE} ${at(HOME_ROSIE_PHONE_HEIGHT)}px, ${at(HOME_ROSIE_HEIGHT)}px`;
     const set = (key) => pairs.map((pair) => `${esc(pair[key])} ${pair.width}w`).join(", ");
-    return `<div class="home-rosie">
-          <img src="${esc(first.still)}" srcset="${set("still")}" sizes="${sizes}" data-wave-srcset="${set("anim")}" alt="${esc(anim.alt)}" width="${first.width}" height="${first.height}" fetchpriority="high">
-        </div>`;
+    return `<img class="rosie" src="${esc(first.still)}" srcset="${set("still")}" sizes="${sizes}" data-wave-srcset="${set("anim")}" alt="" width="${first.width}" height="${first.height}" fetchpriority="high">`;
   }
   if (art.rosieStatic) {
     coversHeight(art.rosieStatic.height, HOME_ROSIE_HEIGHT, "site.json art.rosie.static.src");
-    return `<div class="home-rosie">${rosieImg(art.rosieStatic, "", { priority: true })}</div>`;
+    return imgTag(art.rosieStatic, { cls: "rosie", priority: true });
   }
   return "";
 }
 
 /* The home page's only inline script, emitted only with art.rosie.animated.
    After the page has loaded, it swaps Rosie's still for her wave the first time
-   she comes within 200px of the screen (at once, as she stands on the home
-   hills), so the wave is never part of the first load. Once the still has loaded, wave() finds the still the browser chose
+   she comes within 200px of the screen (at once, as she stands at the start of
+   the home landscape), so the wave is never part of the first load. Once the still has loaded, wave() finds the still the browser chose
    (img.currentSrc) in the still srcset and sets srcset to the one wave at the same
    position, which checkRendered() guarantees has the same width. So the wave is
    always the same file width as the still on screen, at every density, and never
@@ -1378,10 +1392,11 @@ function scriptHash(text) {
 // path is the page's public URL path, or null for 404.html: Pages serves that
 // file at any missing URL, so it gets no canonical or og:url.
 // script is an optional inline script. script-src stays 'self' plus that script's
-// hash, never 'unsafe-inline'.
-function layout({ title, description, path, current, robots, main, structured, image, script = "" }) {
+// hash, never 'unsafe-inline'. scripts lists extra script files on this site that
+// only this page loads (after site.js), like the home landscape's hills.js.
+function layout({ title, description, path, current, robots, main, structured, image, script = "", scripts = [] }) {
   const scriptSrc = script ? `'self' ${scriptHash(script)}` : "'self'";
-  const inlineScript = script ? `\n<script>${script}</script>` : "";
+  const inlineScript = (script ? `\n<script>${script}</script>` : "") + scripts.map((src) => `\n<script src="${esc(src)}"></script>`).join("");
   const canonical = path ? `<link rel="canonical" href="${SITE + path}">\n` : "";
   const ogUrl = path ? `<meta property="og:url" content="${SITE + path}">\n` : "";
   // With no share image at all, the og:image tags are left out and the card is the small one.
@@ -1544,23 +1559,117 @@ function themeAttr(game) {
   return game.theme ? ` data-game-theme="${esc(game.theme.id)}"` : "";
 }
 
-/* One stop on the home hills for each game, in games.json order: a signpost on
-   its own hilltop that links to the game's page, with the theme's emblem stuck
-   on the sign and the theme's critters (those not marked "home": false)
-   gathered in front of it. The critters are decorative here; the sign names the
-   game. A game without a theme gets the signpost alone. */
-function homeStop(game) {
-  const theme = game.theme;
-  const crew = theme ? theme.art.critters.filter((pic) => pic.home) : [];
-  const emblem = theme && theme.emblem ? imgTag({ ...theme.emblem, width: 56, height: Math.round((56 * theme.emblem.height) / theme.emblem.width) }, { cls: "stop-emblem" }) : "";
-  return `<li class="stop game-${esc(game.id)}${crew.length ? " has-crew" : ""}"${themeAttr(game)}>
-          <a class="signpost" href="${esc(game.page)}">
-            <span class="sign">${emblem}<span class="sign-name">${esc(game.title)}</span></span>
-          </a>${crew.length ? `
-          <div class="stop-crew" aria-hidden="true">
-            ${crew.map((pic) => critterImg(pic)).join("\n            ")}
-          </div>` : ""}
-        </li>`;
+/* The home landscape: one wide, continuous strip of hills under the headline
+   that pans sideways, edge to edge. Along it, left to right: Rosie at the start
+   of the trail; then for each game, in games.json order, its stop (a signpost
+   that links to its page) and its theme's critters (those not marked
+   "home": false); then the "coming soon" friends (site.json homeFriends).
+   Every character is a button with a hidden sign beside it: its game's stop
+   (Rosie's leads to the studio; the friends' signs only say hello).
+   assets/js/hills.js enables the buttons, walks the camera to the one a visitor
+   picks, shows its sign, and says where it is in the live region. Without
+   JavaScript the buttons stay disabled, the strip still scrolls (touch,
+   trackpad, or arrow keys once it has focus), and the signposts and the plain
+   list of game links under it work as links. The hills are drawn to the
+   strip's length, so another game makes the landscape longer. */
+const LAND_UNIT = 100;
+
+// The theme's emblem on a sign, drawn size px wide. Decorative: the sign's words name the game.
+function signEmblem(theme, size) {
+  if (!theme || !theme.emblem) return "";
+  return imgTag({ ...theme.emblem, width: size, height: Math.round((size * theme.emblem.height) / theme.emblem.width) }, { cls: "sign-emblem" });
+}
+
+// A doodle from art.doodles at its own size, placed by the flex row it sits in. "" when the kind is empty.
+function doodleTag(kind) {
+  const ref = art.doodles[kind];
+  if (!ref) return "";
+  const [width, height] = DOODLE_SIZES[kind];
+  if (ref.use) return `<svg class="doodle ${kind}" width="${width}" height="${height}" focusable="false"><use href="${esc(ref.use)}"/></svg>`;
+  return `<img class="doodle ${kind}" src="${esc(ref.img)}" alt="" width="${width}" height="${height}">`;
+}
+
+// One character on the landscape: its button (named by its text) and the sign it reveals.
+function walkerSpot({ cls, attrs = "", picture, label, say, sign, extra = "" }) {
+  return `<li class="spot ${cls}"${attrs}>
+            <button class="walker" type="button" data-say="${esc(say)}" disabled>${picture}<span class="visually-hidden">${esc(label)}</span></button>${extra}
+            <p class="arrive" hidden>${sign}</p>
+          </li>`;
+}
+
+function homeLand(visible) {
+  const spots = [];
+  const rosie = homeRosieArt();
+  if (rosie) {
+    spots.push(walkerSpot({
+      cls: "spot-rosie",
+      picture: rosie,
+      label: `Walk to ${mascot.name}, the studio's baby ${mascot.species}`,
+      say: `You walked to ${mascot.name}, at the start of the trail.`,
+      sign: `<span class="arrive-name">${esc(mascot.name)}</span> <a class="arrive-link" href="/about/">Meet the studio</a>`
+    }));
+  }
+  for (const game of visible) {
+    const theme = game.theme;
+    spots.push(`<li class="spot spot-stop game-${esc(game.id)}"${themeAttr(game)}>
+            <a class="signpost" href="${esc(game.page)}"><span class="sign">${signEmblem(theme, 56)}<span class="sign-name">${esc(game.title)}</span></span></a>
+          </li>`);
+    for (const pic of theme ? theme.art.critters.filter((critter) => critter.home) : []) {
+      spots.push(walkerSpot({
+        cls: `spot-critter game-${esc(game.id)}`,
+        attrs: themeAttr(game),
+        picture: critterImg(pic),
+        label: `Walk to ${pic.name}, from ${game.title}`,
+        say: `You walked to ${pic.name}, at the ${game.title} stop.`,
+        sign: `<span class="arrive-name">${esc(pic.name)}</span> <a class="arrive-link" href="${esc(game.page)}">${signEmblem(theme, 40)}<span>${esc(game.title)}</span></a>`
+      }));
+    }
+  }
+  for (const key of homeFriends) {
+    const friend = FRIENDS[key];
+    spots.push(walkerSpot({
+      cls: `spot-friend spot-${key}`,
+      picture: friend.picture,
+      label: friend.label,
+      say: friend.say,
+      sign: `<span class="arrive-name">${esc(friend.sign)}</span>`,
+      extra: key === "hill" ? `\n            <span class="mound" aria-hidden="true"></span>` : ""
+    }));
+  }
+  const width = Math.max(spots.length, 6) * LAND_UNIT;
+  const layer = (cls, height, inner) => `<svg class="${cls}" viewBox="0 0 ${width} ${height}" preserveAspectRatio="none" aria-hidden="true" focusable="false">${inner}</svg>`;
+  const clouds = Array.from({ length: Math.ceil(spots.length / 3) + 1 }, (_, i) => doodleTag(i % 2 ? "cloud-sm" : "cloud")).filter(Boolean);
+  const flora = Array.from({ length: spots.length * 2 }, (_, i) => doodleTag(i % 3 === 1 ? "flower" : "tuft")).filter(Boolean);
+  const list = visible.length
+    ? `
+  <nav class="land-list" aria-labelledby="land-list-title">
+    <div class="wrap">
+      <p class="land-list-title" id="land-list-title">Stops on the trail</p>
+      <ul>
+        ${visible.map((game) => `<li>${more(game.page, game.title)}</li>`).join("\n        ")}
+      </ul>
+    </div>
+  </nav>`
+    : "";
+  return `<div class="land" data-land data-back-say="Back at the start of the trail.">
+    <div class="wrap land-ui">
+      <p class="land-hint" hidden>Tap a friend to walk over and say hi.</p>
+      <button class="land-back" type="button" hidden>Back to the start</button>
+    </div>
+    <div class="land-scroller" role="region" aria-label="The hills, with our friends and game stops" tabindex="0">
+      <div class="land-camera">
+        ${clouds.length ? `<div class="land-depth land-clouds" aria-hidden="true">${clouds.join("")}</div>` : ""}
+        ${layer("land-depth land-far", 300, `<path fill="currentColor" d="${ridge(width, 300, 230, 40, 120, 190, 1)}"/>`)}
+        ${layer("land-depth land-mid", 200, `<path fill="currentColor" d="${ridge(width, 200, 160, 24, 84, 132, 2)}"/>`)}
+        ${layer("land-ground", 140, `<path fill="currentColor" d="${ridge(width, 140, 270, 24, 38, 46, 3)}"/><path class="land-trail" fill="none" vector-effect="non-scaling-stroke" d="${trailPath(width, 96, 160)}"/>`)}
+        ${flora.length ? `<div class="land-flora" aria-hidden="true">${flora.join("")}</div>` : ""}
+        <ul class="land-spots" aria-label="Along the trail">
+          ${spots.join("\n          ")}
+        </ul>
+      </div>
+    </div>
+    <p class="visually-hidden land-status" aria-live="polite"></p>
+  </div>${list}`;
 }
 
 function pageHome(visible) {
@@ -1610,22 +1719,11 @@ function pageHome(visible) {
     <h2 id="grown-ups-title">For grown-ups</h2>
     ${line}
   </section>`;
-  const rosie = homeRosieArt();
   const head = headImg("meet-rosie-head", true, MEET_ROSIE_HEAD);
   const { fullName, name, species, pronouns } = mascot;
-  const stops = visible.map(homeStop);
-  const friend = (key) => (homeFriends.includes(key) ? FRIENDS[key] : "");
-  /* The home world: a sunny sky over rolling hills. Back to front: the sky, the
-     two far hills, each game stop's hilltop, the hill friend (peeking over the
-     front hill from behind it), the butter front hill with its dotted trail, then
-     the flowers, Rosie, the pond friend, and every stop's signpost and critters.
-     Rosie's still is the page's largest picture, so it loads first. */
-  const main = `<section class="home-world${stops.length > 1 ? " stops-many" : ""}${rosie ? " has-rosie" : ""}" aria-labelledby="hero-title">
+  // The headline over the sunny sky, then the wide landscape of hills (homeLand).
+  const main = `<section class="home-world" aria-labelledby="hero-title">
     ${starField("hero-sky", "hs", HERO_SKY, "    ")}
-    ${FAR_HILL_BACK}
-    ${FAR_HILL_FRONT}
-    ${FRONT_HILL}
-    ${starField("ground-decor", "gd", GROUND_DECOR, "    ")}
     <div class="wrap home-world-inner">
       <div class="hero-copy">
         <h1 id="hero-title">Calm <em>little adventures</em> for <span class="nowrap">ages 3–6.</span></h1>
@@ -1635,15 +1733,8 @@ function pageHome(visible) {
           <a class="more more-down" href="#grown-ups">For grown-ups</a>
         </div>
       </div>
-      ${stops.length ? `<ul class="stops" aria-label="Our games">
-        ${stops.join("\n        ")}
-      </ul>` : ""}
-      <div class="home-front">
-        ${rosie}
-        ${friend("hill")}
-        ${friend("pond")}
-      </div>
     </div>
+    ${homeLand(visible)}
   </section>
   ${feature}
   ${facts}
@@ -1662,7 +1753,8 @@ function pageHome(visible) {
     current: "home",
     main,
     structured: organization(),
-    script: art.rosieAnimated ? ROSIE_WAVE_SCRIPT : ""
+    script: art.rosieAnimated ? ROSIE_WAVE_SCRIPT : "",
+    scripts: ["/assets/js/hills.js"]
   });
 }
 
