@@ -1,15 +1,23 @@
 Font software in this folder
 
+Fraunces
+Copyright 2020 The Fraunces Project Authors (https://github.com/undercasetype/Fraunces)
+
 Baloo 2
 Copyright 2019 The Baloo 2 Project Authors (https://github.com/EkType/Baloo2)
 
 Nunito
 Copyright 2014 The Nunito Project Authors (https://github.com/googlefonts/nunito)
 
-Both fonts are licensed under the SIL Open Font License, Version 1.1.
+All three fonts are licensed under the SIL Open Font License, Version 1.1.
 The full license text is in OFL.txt (shipped with these files).
 
-These are Latin-subset WOFF2 files taken from the Fontsource packages
-@fontsource/baloo-2 and @fontsource/nunito, version 5.3.0.
-The website loads them from this folder. It does not request Google Fonts
+The Baloo 2 and Nunito files are Latin-subset WOFF2 files taken from the
+Fontsource packages @fontsource/baloo-2 and @fontsource/nunito, version 5.3.0.
+
+The Fraunces files are static instances of the Google Fonts variable fonts
+(Fraunces[SOFT,WONK,opsz,wght] and its italic), made with fontTools at
+SOFT 100, WONK 1, opsz 72 (weight 650 roman, weight 600 italic) and subset
+to the same Latin range as the Fontsource files.
+The website loads all of them from this folder. It does not request Google Fonts
 or any other font host.

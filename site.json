@@ -4,7 +4,7 @@
     "address": null,
     "supportEmail": "support@pinkrynostudios.com"
   },
-  "privacyLine": "No ads. No tracking. No accounts.",
+  "privacyLine": "No ads, no tracking, just calm play.",
   "mascot": {
     "name": "Rosie",
     "fullName": "Rosie Ryno",
@@ -14,6 +14,129 @@
       "possessive": "her"
     },
     "species": "pink rhino"
+  },
+  "homePeeker": "giraffe",
+  "themes": {
+    "space": {
+      "enabled": true,
+      "sky": ["#1E1745", "#2C2160", "#43357F", "#6A4F98"],
+      "horizon": ["#C9809F", "#F4AE9C", "#FFD6A8"],
+      "skyInk": "#FFF8EA",
+      "skyInkSoft": "#FFE7A8",
+      "hills": {
+        "far": "#8A6CB0",
+        "near": "#5B4790"
+      },
+      "ground": "#E6DEF8",
+      "accent": "#8B7CFF",
+      "emblem": "planet-earth",
+      "crewTitle": "Meet the explorers",
+      "decor": [
+        ["twinkle-4pt-md-glow", "near"],
+        ["dot-md", "far"],
+        ["twinkle-4pt-sm", "mid"],
+        ["planet-moon", "mid", 58],
+        ["dot-lg-glow", "mid"],
+        ["twinkle-4pt-md", "mid"],
+        ["planet-sun", "near", 116],
+        ["dot-sm", "far"],
+        ["twinkle-4pt-sm", "far"],
+        ["dot-md", "far"]
+      ],
+      "art": {
+        "decor": {
+          "planet-earth": {
+            "src": "/assets/games/tiny-trails-space/planets/earth-120.webp",
+            "src2x": "/assets/games/tiny-trails-space/planets/earth-240.webp"
+          },
+          "planet-moon": {
+            "src": "/assets/games/tiny-trails-space/planets/moon-120.webp",
+            "src2x": "/assets/games/tiny-trails-space/planets/moon-240.webp"
+          },
+          "planet-sun": {
+            "src": "/assets/games/tiny-trails-space/planets/sun-120.webp",
+            "src2x": "/assets/games/tiny-trails-space/planets/sun-240.webp"
+          }
+        },
+        "critters": [
+          {
+            "name": "Astro",
+            "src": "/assets/games/tiny-trails-space/explorers/astro-180.webp",
+            "src2x": "/assets/games/tiny-trails-space/explorers/astro-360.webp",
+            "alt": "A little astronaut with curly pink hair in a round glass helmet"
+          },
+          {
+            "name": "Zog",
+            "src": "/assets/games/tiny-trails-space/explorers/zog-180.webp",
+            "src2x": "/assets/games/tiny-trails-space/explorers/zog-360.webp",
+            "alt": "A round green alien with two bobbly antennae"
+          },
+          {
+            "name": "Zippy",
+            "src": "/assets/games/tiny-trails-space/explorers/zippy-180.webp",
+            "src2x": "/assets/games/tiny-trails-space/explorers/zippy-360.webp",
+            "alt": "A smiling white rocket with a round blue window"
+          },
+          {
+            "name": "Rover",
+            "src": "/assets/games/tiny-trails-space/explorers/rover-180.webp",
+            "src2x": "/assets/games/tiny-trails-space/explorers/rover-360.webp",
+            "alt": "A friendly moon buggy with a blue visor face"
+          },
+          {
+            "name": "Bolt",
+            "src": "/assets/games/tiny-trails-space/explorers/bolt-180.webp",
+            "src2x": "/assets/games/tiny-trails-space/explorers/bolt-360.webp",
+            "alt": "A blue robot with a heart on its chest"
+          },
+          {
+            "name": "Comet",
+            "src": "/assets/games/tiny-trails-space/explorers/comet-180.webp",
+            "src2x": "/assets/games/tiny-trails-space/explorers/comet-360.webp",
+            "alt": "A puppy in a space helmet and a green suit"
+          },
+          {
+            "name": "Luna",
+            "src": "/assets/games/tiny-trails-space/explorers/luna-180.webp",
+            "src2x": "/assets/games/tiny-trails-space/explorers/luna-360.webp",
+            "alt": "A grey tabby kitten in a space helmet and a lilac suit"
+          },
+          {
+            "name": "Mystery",
+            "src": "/assets/games/tiny-trails-space/explorers/mystery-180.webp",
+            "src2x": "/assets/games/tiny-trails-space/explorers/mystery-360.webp",
+            "alt": "A dark flying saucer shape with a question mark: a mystery explorer, still a secret"
+          }
+        ]
+      }
+    },
+    "ocean": {
+      "enabled": false,
+      "note": "Example only: no game uses it and no page shows it. Copy it for a new world, set enabled to true, fill in its art, and give the game \"theme\": \"<id>\". See README, Game worlds.",
+      "sky": ["#0E4A6B", "#135A7A", "#1A6782"],
+      "horizon": ["#5FBFC9", "#A9E5E0", "#E2F7EF"],
+      "skyInk": "#FFF8EA",
+      "skyInkSoft": "#FFE7A8",
+      "hills": {
+        "far": "#3E9DAA",
+        "near": "#1F7A88"
+      },
+      "ground": "#D3F1EE",
+      "accent": "#2BB3A3",
+      "emblem": null,
+      "crewTitle": "Meet the sea friends",
+      "decor": [
+        ["dot-lg-glow", "mid"],
+        ["dot-md", "far"],
+        ["dot-sm", "far"],
+        ["cloud-sm", "far"],
+        ["dot-md", "mid"]
+      ],
+      "art": {
+        "decor": {},
+        "critters": []
+      }
+    }
   },
   "art": {
     "rosie": {
@@ -61,12 +184,6 @@
         "alt": "PinkRyno Studios. Rosie Ryno, a baby pink rhino, waves beside a smiling little astronaut on a glowing trail among the planets."
       }
     },
-    "hero": {
-      "src": "/assets/games/tiny-trails-space/astro-hero.webp",
-      "srcSmall": "/assets/games/tiny-trails-space/astro-hero-1200.webp",
-      "width": 2400,
-      "height": 1350
-    },
     "aboutScene": null,
     "stars": {
       "twinkle-4pt-md": "/assets/twinkle/twinkle-sprite.svg#twinkle-4pt-md",
@@ -78,6 +195,16 @@
       "twinkle-4pt-md-glow": "/assets/twinkle/twinkle-sprite.svg#twinkle-4pt-md-glow",
       "dot-lg-glow": "/assets/twinkle/twinkle-sprite.svg#dot-lg-glow"
     },
+    "doodles": {
+      "cloud": "/assets/doodles/doodles-sprite.svg#cloud",
+      "cloud-sm": "/assets/doodles/doodles-sprite.svg#cloud-sm",
+      "sun": "/assets/doodles/doodles-sprite.svg#sun",
+      "heart": "/assets/doodles/doodles-sprite.svg#heart",
+      "flower": "/assets/doodles/doodles-sprite.svg#flower",
+      "tuft": "/assets/doodles/doodles-sprite.svg#tuft",
+      "trail": "/assets/doodles/doodles-sprite.svg#trail",
+      "bird": "/assets/doodles/doodles-sprite.svg#bird"
+    },
     "icons": {
       "trace": "/assets/icons/icons-sprite.svg#icon-trace",
       "planet": "/assets/icons/icons-sprite.svg#icon-planet",
@@ -87,9 +214,6 @@
       "key": "/assets/icons/icons-sprite.svg#icon-key",
       "hand": "/assets/icons/icons-sprite.svg#icon-hand"
     },
-    "retired": [
-      "/assets/games/tiny-trails-space/hero.webp",
-      "/assets/games/tiny-trails-space/source/tt-hero-astro-3.png"
-    ]
+    "retired": ["/assets/games/tiny-trails-space/hero.webp", "/assets/games/tiny-trails-space/source/tt-hero-astro-3.png"]
   }
 }
